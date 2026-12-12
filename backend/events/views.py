@@ -1,4 +1,5 @@
 from django.db import transaction
+from django.db.models.deletion import ProtectedError
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status
 from rest_framework.exceptions import NotFound, ValidationError
@@ -12,6 +13,7 @@ from rest_framework.mixins import DestroyModelMixin
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
 from rest_framework.response import Response
 
+from events.exceptions import EventDeletionConflict
 from events.filters import EventFilter
 from events.models import Event
 from events.serializers import (
@@ -62,7 +64,11 @@ class EventDetailView(DestroyModelMixin, UpdateAPIView):
 
     @transaction.atomic
     def delete(self, request, *args, **kwargs):
-        return self.destroy(request, *args, **kwargs)
+        try:
+            return self.destroy(request, *args, **kwargs)
+
+        except ProtectedError as exc:
+            raise EventDeletionConflict() from exc
 
 
 class EventAddSeatsView(GenericAPIView):
