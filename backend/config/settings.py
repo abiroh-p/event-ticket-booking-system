@@ -117,6 +117,12 @@ REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
     ],
+    "DEFAULT_THROTTLE_RATES": {
+        "auth_login": env("AUTH_LOGIN_RATE", default="10/min"),
+        "auth_register": env("AUTH_REGISTER_RATE", default="5/min"),
+        "auth_refresh": env("AUTH_REFRESH_RATE", default="30/min"),
+    },
+    "NUM_PROXIES": env.int("DJANGO_NUM_PROXIES", default=0),
     "DEFAULT_SCHEMA_CLASS": ("drf_spectacular.openapi.AutoSchema"),
 }
 
