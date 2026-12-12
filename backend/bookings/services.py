@@ -71,5 +71,58 @@ class CancellationInventoryOverflowError(Exception):
     pass
 
 
+@transaction.atomic
 def cancel_booking(*, user, booking_id: int) -> Booking:
-    raise NotImplementedError
+    event_id = Booking.objects.values_list(
+        "event_id",
+        flat=True,
+    ).get(
+        pk=booking_id,
+        user_id=user.pk,
+    )
+
+    event = Event.objects.select_for_update().get(pk=event_id)
+
+    booking = Booking.objects.select_for_update().get(
+        pk=booking_id,
+        user_id=user.pk,
+        event_id=event.pk,
+    )
+
+    if booking.status == Booking.Status.CANCELLED:
+        raise BookingAlreadyCancelledError("This booking has already been cancelled.")
+
+    now = timezone.now()
+
+    if event.starts_at <= now:
+        raise BookingNotCancellableError(
+            "Bookings cannot be cancelled after the event has started."
+        )
+
+    restored_inventory = event.seats_available + booking.tickets
+
+    if restored_inventory > MAX_SEATS:
+        raise CancellationInventoryOverflowError(
+            "Cancelling this booking would exceed the maximum supported seat inventory."
+        )
+
+    event.seats_available = restored_inventory
+
+    event.save(
+        update_fields=[
+            "seats_available",
+            "updated_at",
+        ]
+    )
+
+    booking.status = Booking.Status.CANCELLED
+    booking.cancelled_at = now
+
+    booking.save(
+        update_fields=[
+            "status",
+            "cancelled_at",
+        ]
+    )
+
+    return booking
