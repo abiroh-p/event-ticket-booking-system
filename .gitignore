@@ -31,3 +31,6 @@ dist/
 Thumbs.db
 # Generated coverage JSON report
 /backend/coverage.json
+
+# Frontend test coverage
+/frontend/coverage/
