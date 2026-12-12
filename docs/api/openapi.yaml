@@ -1,0 +1,1098 @@
+openapi: 3.0.3
+info:
+  title: Event Ticket Booking API
+  version: 1.0.0
+  description: REST API for event management and ticket booking.
+paths:
+  /api/auth/login:
+    post:
+      operationId: auth_login_create
+      description: Authenticate using email and password and obtain JWT access and
+        refresh tokens.
+      summary: Authenticate a user
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: Invalid input or business rule violation.
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Authentication required or invalid credentials or token.
+        '429':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Request rate limit exceeded. Retry after the indicated delay.
+  /api/auth/me:
+    get:
+      operationId: auth_me_retrieve
+      description: Return the authenticated user's profile.
+      summary: Retrieve authenticated user
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Authentication required or invalid credentials or token.
+  /api/auth/refresh:
+    post:
+      operationId: auth_refresh_create
+      description: Exchange a valid refresh token for a new access token.
+      summary: Refresh an access token
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefreshResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: Invalid input or business rule violation.
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Authentication required or invalid credentials or token.
+        '429':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Request rate limit exceeded. Retry after the indicated delay.
+  /api/auth/register:
+    post:
+      operationId: auth_register_create
+      description: Create a customer account using a unique email address and a valid
+        password.
+      summary: Register a customer
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Registration'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Registration'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Registration'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Registration'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: Invalid input or business rule violation.
+        '429':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Request rate limit exceeded. Retry after the indicated delay.
+  /api/bookings/{id}/cancel:
+    post:
+      operationId: bookings_cancel_create
+      description: Only the booking owner can cancel a confirmed booking before the
+        event starts. Cancellation restores ticket inventory atomically and cannot
+        be repeated.
+      summary: Cancel a booking
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - bookings
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: Invalid input or business rule violation.
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Authentication required or invalid credentials or token.
+        '404':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Requested resource does not exist or is inaccessible.
+        '409':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Operation conflicts with business integrity constraints.
+  /api/bookings/me:
+    get:
+      operationId: bookings_me_list
+      description: Return the authenticated user's bookings, including confirmed and
+        cancelled records, ordered from newest to oldest.
+      summary: Retrieve personal booking history
+      tags:
+      - bookings
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BookingHistory'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Authentication required or invalid credentials or token.
+  /api/events:
+    get:
+      operationId: events_list
+      description: Return upcoming events ordered by their start time.
+      summary: List upcoming events
+      tags:
+      - events
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Authentication required or invalid credentials or token.
+    post:
+      operationId: events_create
+      description: Requires an authenticated administrator. Create an event with a
+        unique event code and initial ticket inventory.
+      summary: Create an event
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Event'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Event'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Event'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: Invalid input or business rule violation.
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Authentication required or invalid credentials or token.
+        '403':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Insufficient permissions to perform this operation.
+  /api/events/{id}:
+    put:
+      operationId: events_update
+      description: Requires an authenticated administrator. Update event details without
+        directly changing available seat inventory. Use the add-seats operation to
+        increase inventory.
+      summary: Update an event
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EventUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EventUpdate'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventUpdate'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: Invalid input or business rule violation.
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Authentication required or invalid credentials or token.
+        '403':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Insufficient permissions to perform this operation.
+        '404':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Requested resource does not exist or is inaccessible.
+    delete:
+      operationId: events_destroy
+      description: Requires an authenticated administrator. Delete an event only if
+        it has no booking history.
+      summary: Delete an event
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - events
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Authentication required or invalid credentials or token.
+        '403':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Insufficient permissions to perform this operation.
+        '404':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Requested resource does not exist or is inaccessible.
+        '409':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Operation conflicts with business integrity constraints.
+  /api/events/{id}/add-seats:
+    post:
+      operationId: events_add_seats_create
+      description: Requires an authenticated administrator. Increase available seat
+        inventory transactionally using a positive integer quantity. Return the updated
+        event resource.
+      summary: Add seats to an event
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddSeats'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AddSeats'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AddSeats'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: Invalid input or business rule violation.
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Authentication required or invalid credentials or token.
+        '403':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Insufficient permissions to perform this operation.
+        '404':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Requested resource does not exist or is inaccessible.
+  /api/events/{id}/book:
+    post:
+      operationId: events_book_create
+      description: Book a positive integer number of tickets for an upcoming event.
+        Inventory is reduced atomically and the ticket price is preserved in the booking.
+      summary: Book event tickets
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookEvent'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BookEvent'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BookEvent'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: Invalid input or business rule violation.
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Authentication required or invalid credentials or token.
+        '404':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Requested resource does not exist or is inaccessible.
+  /api/events/search:
+    get:
+      operationId: events_search_list
+      description: Filter upcoming events by name, venue, category, date range or
+        ticket price range.
+      summary: Search upcoming events
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          enum:
+          - concert
+          - conference
+          - other
+          - sports
+          - theatre
+        description: |-
+          * `concert` - Concert
+          * `conference` - Conference
+          * `sports` - Sports
+          * `theatre` - Theatre
+          * `other` - Other
+      - in: query
+        name: date_from
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: date_to
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: max_price
+        schema:
+          type: number
+      - in: query
+        name: min_price
+        schema:
+          type: number
+      - in: query
+        name: name
+        schema:
+          type: string
+      - in: query
+        name: venue
+        schema:
+          type: string
+      tags:
+      - events
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: Invalid input or business rule violation.
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                required:
+                - detail
+          description: Authentication required or invalid credentials or token.
+components:
+  schemas:
+    AddSeats:
+      type: object
+      properties:
+        seats:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+      required:
+      - seats
+    BookEvent:
+      type: object
+      properties:
+        tickets:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+      required:
+      - tickets
+    Booking:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+        event:
+          type: integer
+          readOnly: true
+        tickets:
+          type: integer
+          readOnly: true
+        unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+        total_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          readOnly: true
+        booked_at:
+          type: string
+          format: date-time
+          readOnly: true
+        cancelled_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - booked_at
+      - cancelled_at
+      - event
+      - id
+      - status
+      - tickets
+      - total_price
+      - unit_price
+      - user
+    BookingEvent:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        event_code:
+          type: string
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        venue:
+          type: string
+          readOnly: true
+        category:
+          allOf:
+          - $ref: '#/components/schemas/CategoryEnum'
+          readOnly: true
+        starts_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - category
+      - event_code
+      - id
+      - name
+      - starts_at
+      - venue
+    BookingHistory:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+        event:
+          type: integer
+          readOnly: true
+        tickets:
+          type: integer
+          readOnly: true
+        unit_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          readOnly: true
+        total_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          readOnly: true
+        booked_at:
+          type: string
+          format: date-time
+          readOnly: true
+        cancelled_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        event_details:
+          allOf:
+          - $ref: '#/components/schemas/BookingEvent'
+          readOnly: true
+      required:
+      - booked_at
+      - cancelled_at
+      - event
+      - event_details
+      - id
+      - status
+      - tickets
+      - total_price
+      - unit_price
+      - user
+    CategoryEnum:
+      enum:
+      - concert
+      - conference
+      - sports
+      - theatre
+      - other
+      type: string
+      description: |-
+        * `concert` - Concert
+        * `conference` - Conference
+        * `sports` - Sports
+        * `theatre` - Theatre
+        * `other` - Other
+    Event:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        event_code:
+          type: string
+          maxLength: 50
+        name:
+          type: string
+          maxLength: 200
+        venue:
+          type: string
+          maxLength: 255
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        starts_at:
+          type: string
+          format: date-time
+        ticket_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        seats_available:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - category
+      - created_at
+      - event_code
+      - id
+      - name
+      - seats_available
+      - starts_at
+      - ticket_price
+      - updated_at
+      - venue
+    EventUpdate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        event_code:
+          type: string
+          maxLength: 50
+        name:
+          type: string
+          maxLength: 200
+        venue:
+          type: string
+          maxLength: 255
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        starts_at:
+          type: string
+          format: date-time
+        ticket_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        seats_available:
+          type: integer
+          minimum: 0
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - category
+      - created_at
+      - event_code
+      - id
+      - name
+      - starts_at
+      - ticket_price
+      - updated_at
+      - venue
+    LoginResponse:
+      type: object
+      properties:
+        access:
+          type: string
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+    RefreshResponse:
+      type: object
+      properties:
+        access:
+          type: string
+      required:
+      - access
+    Registration:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+      required:
+      - email
+      - id
+      - password
+    StatusEnum:
+      enum:
+      - confirmed
+      - cancelled
+      type: string
+      description: |-
+        * `confirmed` - Confirmed
+        * `cancelled` - Cancelled
+    TokenObtainPair:
+      type: object
+      properties:
+        email:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - email
+      - password
+      - refresh
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          writeOnly: true
+      required:
+      - access
+      - refresh
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        first_name:
+          type: string
+          readOnly: true
+        last_name:
+          type: string
+          readOnly: true
+        is_staff:
+          type: boolean
+          readOnly: true
+          title: Staff status
+          description: Designates whether the user can log into this admin site.
+      required:
+      - email
+      - first_name
+      - id
+      - is_staff
+      - last_name
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

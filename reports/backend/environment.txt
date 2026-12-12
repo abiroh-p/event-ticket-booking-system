@@ -1,0 +1,102 @@
+===== VERIFICATION TIMESTAMP =====
+2026-12-12T11:02:05Z
+
+===== SOURCE COMMIT =====
+d0fa7a65d721b97e882d178780c85b2de12d2349
+
+===== OPERATING SYSTEM =====
+Linux 6.8.0-1070-azure x86_64
+
+===== PYTHON =====
+Python 3.13.18
+
+===== UV =====
+uv 0.13.14 (x86_64-unknown-linux-gnu)
+
+===== DJANGO =====
+5.2.20
+
+===== PYTEST =====
+pytest 9.2.0
+
+===== RUFF =====
+ruff 0.17.7
+
+===== POSTGRESQL SERVER =====
+8 objects imported automatically (use -v 2 for details).
+
+17.12
+
+===== INSTALLED PYTHON PACKAGES =====
+Package                       Version
+----------------------------- --------
+asgiref                       3.13.0
+attrs                         26.1.0
+coverage                      7.18.0
+django                        5.2.20
+django-cors-headers           4.9.0
+django-environ                0.14.0
+django-filter                 26.2
+djangorestframework           3.18.3
+djangorestframework-simplejwt 5.5.1
+drf-spectacular               0.30.0
+inflection                    0.6.1
+iniconfig                     2.3.1
+jsonschema                    4.26.0
+jsonschema-specifications     2025.9.1
+packaging                     26.4
+pluggy                        1.7.0
+psycopg                       3.3.10
+psycopg-binary                3.3.10
+pygments                      2.21.0
+pyjwt                         2.15.1
+pytest                        9.2.0
+pytest-cov                    7.1.0
+pytest-django                 4.14.0
+pyyaml                        6.0.4
+referencing                   0.37.0
+rpds-py                       2026.9.1
+ruff                          0.17.7
+sqlparse                      0.6.1
+uritemplate                   4.2.0
+
+===== DEPENDENCY FILE CHECKSUMS =====
+b17896ed6b9f332166c7fa70dbc9b541f5887295a9caff7a44be220723043822  pyproject.toml
+64ec174ae2ca034011ef9614afdd4bc18b02a90cf159a4c4e5030403d9b858cf  uv.lock
+
+===== DATABASE MIGRATIONS =====
+accounts
+ [X] 0001_initial
+ [X] 0002_alter_user_options_and_more
+ [X] 0003_alter_user_options
+admin
+ [X] 0001_initial
+ [X] 0002_logentry_remove_auto_add
+ [X] 0003_logentry_add_action_flag_choices
+auth
+ [X] 0001_initial
+ [X] 0002_alter_permission_name_max_length
+ [X] 0003_alter_user_email_max_length
+ [X] 0004_alter_user_username_opts
+ [X] 0005_alter_user_last_login_null
+ [X] 0006_require_contenttypes_0002
+ [X] 0007_alter_validators_add_error_messages
+ [X] 0008_alter_user_username_max_length
+ [X] 0009_alter_user_last_name_max_length
+ [X] 0010_alter_group_name_max_length
+ [X] 0011_update_proxy_permissions
+ [X] 0012_alter_user_first_name_max_length
+bookings
+ [X] 0001_initial
+ [X] 0002_alter_booking_tickets_alter_booking_total_price_and_more
+ [X] 0003_booking_bookings_unit_price_upper_bound_and_more
+contenttypes
+ [X] 0001_initial
+ [X] 0002_remove_content_type_name
+events
+ [X] 0001_initial
+ [X] 0002_alter_event_event_code_alter_event_ticket_price_and_more
+ [X] 0003_alter_event_event_code_and_more
+ [X] 0004_event_events_ticket_price_upper_bound
+sessions
+ [X] 0001_initial

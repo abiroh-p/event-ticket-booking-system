@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /workspaces/event-ticket-booking-system/backend/.venv/bin/python
+cachedir: .pytest_cache
+django: version: 5.2.20, settings: config.settings (from ini)
+rootdir: /workspaces/event-ticket-booking-system/backend
+configfile: pyproject.toml
+testpaths: accounts, events, bookings, tests
+plugins: cov-7.1.0, django-4.14.0
+collecting ... collected 449 items / 419 deselected / 30 selected
+
+accounts/tests/test_concurrency.py::test_concurrent_registration_creates_only_one_user PASSED [  3%]
+events/tests/test_add_seats_concurrency.py::test_concurrent_seat_additions_do_not_lose_inventory PASSED [  6%]
+events/tests/test_add_seats_concurrency.py::test_concurrent_seat_additions_cannot_overflow_inventory PASSED [ 10%]
+events/tests/test_concurrency.py::test_concurrent_duplicate_event_creation PASSED [ 13%]
+events/tests/test_update_concurrency.py::test_concurrent_updates_reject_duplicate_event_code PASSED [ 16%]
+events/tests/test_update_concurrency.py::test_metadata_update_does_not_overwrite_changed_inventory PASSED [ 20%]
+bookings/tests/test_booking_concurrency.py::test_concurrent_bookings_with_sufficient_inventory PASSED [ 23%]
+bookings/tests/test_booking_concurrency.py::test_concurrent_bookings_cannot_oversell PASSED [ 26%]
+bookings/tests/test_booking_concurrency.py::test_only_one_customer_can_book_last_ticket PASSED [ 30%]
+bookings/tests/test_booking_concurrency.py::test_high_contention_does_not_oversell PASSED [ 33%]
+bookings/tests/test_booking_concurrency.py::test_concurrent_bookings_can_exhaust_inventory_exactly PASSED [ 36%]
+bookings/tests/test_cancellation_concurrency.py::test_concurrent_cancellation_restores_inventory_once PASSED [ 40%]
+bookings/tests/test_cancellation_concurrency.py::test_high_contention_cancellation_restores_inventory_once PASSED [ 43%]
+bookings/tests/test_cancellation_concurrency.py::test_concurrent_cancellation_of_distinct_bookings PASSED [ 46%]
+bookings/tests/test_cancellation_concurrency.py::test_different_customers_can_cancel_concurrently PASSED [ 50%]
+bookings/tests/test_cancellation_concurrency.py::test_unauthorized_concurrent_cancellation_cannot_modify_booking PASSED [ 53%]
+bookings/tests/test_cancellation_lock_contention.py::test_cancellation_rechecks_time_after_waiting_for_lock PASSED [ 56%]
+bookings/tests/test_concurrent_cancellation_operations.py::test_concurrent_cancellation_and_booking PASSED [ 60%]
+bookings/tests/test_concurrent_cancellation_operations.py::test_concurrent_cancellation_and_sold_out_booking PASSED [ 63%]
+bookings/tests/test_concurrent_cancellation_operations.py::test_concurrent_cancellation_and_seat_addition PASSED [ 66%]
+bookings/tests/test_concurrent_cancellation_operations.py::test_concurrent_cancellation_and_capacity_boundary[2147483642-5-200] PASSED [ 70%]
+bookings/tests/test_concurrent_cancellation_operations.py::test_concurrent_cancellation_and_capacity_boundary[2147483647-1-400] PASSED [ 73%]
+bookings/tests/test_concurrent_cancellation_operations.py::test_concurrent_cancellation_and_price_update PASSED [ 76%]
+bookings/tests/test_concurrent_cancellation_operations.py::test_concurrent_cancellation_and_event_deletion PASSED [ 80%]
+bookings/tests/test_concurrent_event_operations.py::test_concurrent_booking_and_seat_addition PASSED [ 83%]
+bookings/tests/test_concurrent_event_operations.py::test_concurrent_booking_and_price_update PASSED [ 86%]
+bookings/tests/test_concurrent_event_operations.py::test_concurrent_booking_and_metadata_update PASSED [ 90%]
+bookings/tests/test_concurrent_event_operations.py::test_concurrent_booking_and_event_deletion PASSED [ 93%]
+bookings/tests/test_lock_contention.py::test_booking_reads_latest_inventory_after_waiting_for_lock PASSED [ 96%]
+bookings/tests/test_lock_contention.py::test_booking_rechecks_event_time_after_waiting_for_lock PASSED [100%]
+
+===================== 30 passed, 419 deselected in 19.06s ======================

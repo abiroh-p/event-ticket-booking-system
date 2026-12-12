@@ -1,0 +1,53 @@
+........................................................................ [ 16%]
+........................................................................ [ 32%]
+........................................................................ [ 48%]
+........................................................................ [ 64%]
+........................................................................ [ 80%]
+........................................................................ [ 96%]
+.................                                                        [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                      Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------
+accounts/admin.py            15      0      0      0   100%
+accounts/apps.py              4      0      0      0   100%
+accounts/db_errors.py         7      0      0      0   100%
+accounts/forms.py            10      0      0      0   100%
+accounts/managers.py         23      0      6      0   100%
+accounts/models.py           12      0      0      0   100%
+accounts/serializers.py      39      0      4      0   100%
+accounts/urls.py              3      0      0      0   100%
+accounts/views.py            29      0      0      0   100%
+bookings/admin.py            11      0      0      0   100%
+bookings/apps.py              4      0      0      0   100%
+bookings/exceptions.py        6      0      0      0   100%
+bookings/models.py           22      0      0      0   100%
+bookings/serializers.py      22      0      0      0   100%
+bookings/services.py         48      0     12      0   100%
+bookings/urls.py              3      0      0      0   100%
+bookings/views.py            55      0      0      0   100%
+common/admin.py               9      0      0      0   100%
+common/fields.py              6      0      2      0   100%
+common/schema.py              6      0      0      0   100%
+config/settings.py           40      0      0      0   100%
+config/urls.py                5      0      0      0   100%
+events/admin.py              10      0      0      0   100%
+events/apps.py                4      0      0      0   100%
+events/choices.py             7      0      0      0   100%
+events/constants.py           4      0      0      0   100%
+events/db_errors.py           7      0      0      0   100%
+events/exceptions.py          6      0      0      0   100%
+events/filters.py            27      0      4      0   100%
+events/models.py             23      0      0      0   100%
+events/querysets.py           5      0      0      0   100%
+events/serializers.py        44      0      8      0   100%
+events/services.py           20      0      4      0   100%
+events/urls.py                4      0      0      0   100%
+events/views.py              69      0      2      0   100%
+---------------------------------------------------------------------
+TOTAL                       609      0     42      0   100%
+
+5 empty files skipped.
+Coverage JSON written to file ../reports/backend/coverage.json
+449 passed in 96.54s (0:01:36)
