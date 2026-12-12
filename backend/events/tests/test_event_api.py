@@ -209,3 +209,112 @@ def test_event_creation_accepts_valid_boundary_values(
 
     assert response.status_code == status.HTTP_201_CREATED
     assert Event.objects.count() == 1
+
+
+@pytest.fixture
+def authenticated_api_client(api_client, user):
+    token = AccessToken.for_user(user)
+
+    api_client.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
+
+    return api_client
+
+
+@pytest.mark.django_db
+def test_authenticated_user_can_list_events(authenticated_api_client, event_payload):
+    event = Event.objects.create(**event_payload)
+
+    response = authenticated_api_client.get(EVENTS_URL)
+
+    assert response.status_code == status.HTTP_200_OK
+    assert len(response.data) == 1
+    assert response.data[0]["id"] == event.pk
+
+
+@pytest.mark.django_db
+def test_admin_can_list_events(admin_api_client, event_payload):
+    Event.objects.create(**event_payload)
+
+    response = admin_api_client.get(EVENTS_URL)
+
+    assert response.status_code == status.HTTP_200_OK
+    assert len(response.data) == 1
+
+
+@pytest.mark.django_db
+def test_unauthenticated_user_cannot_list_events(api_client):
+    response = api_client.get(EVENTS_URL)
+
+    assert response.status_code == status.HTTP_401_UNAUTHORIZED
+
+
+@pytest.mark.django_db
+def test_event_list_excludes_past_events(authenticated_api_client, event_payload):
+    upcoming_event = Event.objects.create(**event_payload)
+
+    event_payload.update(
+        {
+            "event_code": "PAST-001",
+            "starts_at": timezone.now() - timedelta(days=1),
+        }
+    )
+
+    Event.objects.create(**event_payload)
+
+    response = authenticated_api_client.get(EVENTS_URL)
+
+    assert response.status_code == status.HTTP_200_OK
+    assert len(response.data) == 1
+    assert response.data[0]["id"] == upcoming_event.pk
+
+
+@pytest.mark.django_db
+def test_event_list_includes_sold_out_upcoming_events(
+    authenticated_api_client, event_payload
+):
+    event_payload["seats_available"] = 0
+
+    event = Event.objects.create(**event_payload)
+
+    response = authenticated_api_client.get(EVENTS_URL)
+
+    assert response.status_code == status.HTTP_200_OK
+    assert len(response.data) == 1
+    assert response.data[0]["id"] == event.pk
+    assert response.data[0]["seats_available"] == 0
+
+
+@pytest.mark.django_db
+def test_event_list_returns_empty_list_when_no_events_exist(
+    authenticated_api_client,
+):
+    response = authenticated_api_client.get(EVENTS_URL)
+
+    assert response.status_code == status.HTTP_200_OK
+    assert response.data == []
+
+
+@pytest.mark.django_db
+def test_events_are_ordered_by_start_time(authenticated_api_client, event_payload):
+    now = timezone.now()
+
+    event_payload["starts_at"] = now + timedelta(days=30)
+    later_event = Event.objects.create(**event_payload)
+
+    event_payload.update(
+        {
+            "event_code": "CONCERT-002",
+            "starts_at": now + timedelta(days=5),
+        }
+    )
+
+    earlier_event = Event.objects.create(**event_payload)
+
+    response = authenticated_api_client.get(EVENTS_URL)
+
+    assert response.status_code == status.HTTP_200_OK
+
+    assert [event["id"] for event in response.data] == [
+        earlier_event.pk,
+        later_event.pk,
+    ]
