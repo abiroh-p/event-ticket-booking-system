@@ -31,3 +31,5 @@ dist/
 .DS_Store
 Thumbs.db
 EOF
+# Generated coverage JSON report
+/backend/coverage.json
