@@ -3,14 +3,11 @@ from decimal import Decimal
 from django.core.validators import MinValueValidator
 from django.db import models
 
+from events.choices import EventCategory
+
 
 class Event(models.Model):
-    class Category(models.TextChoices):
-        CONCERT = "concert", "Concert"
-        CONFERENCE = "conference", "Conference"
-        SPORTS = "sports", "Sports"
-        THEATRE = "theatre", "Theatre"
-        OTHER = "other", "Other"
+    Category = EventCategory
 
     event_code = models.CharField(
         max_length=50,
@@ -22,7 +19,7 @@ class Event(models.Model):
 
     category = models.CharField(
         max_length=20,
-        choices=Category.choices,
+        choices=EventCategory.choices,
     )
 
     starts_at = models.DateTimeField()
@@ -45,15 +42,7 @@ class Event(models.Model):
                 name="events_non_negative_ticket_price",
             ),
             models.CheckConstraint(
-                condition=models.Q(
-                    category__in=[
-                        "concert",
-                        "conference",
-                        "sports",
-                        "theatre",
-                        "other",
-                    ]
-                ),
+                condition=models.Q(category__in=EventCategory.values),
                 name="events_valid_category",
             ),
         ]
