@@ -1,12 +1,14 @@
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.exceptions import NotFound, ValidationError
-from rest_framework.generics import GenericAPIView
+from rest_framework.generics import GenericAPIView, ListAPIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
+from bookings.models import Booking
 from bookings.serializers import (
     BookEventSerializer,
+    BookingHistorySerializer,
     BookingSerializer,
 )
 from bookings.services import (
@@ -53,4 +55,19 @@ class BookEventView(GenericAPIView):
                 context=self.get_serializer_context(),
             ).data,
             status=status.HTTP_201_CREATED,
+        )
+
+
+class BookingHistoryView(ListAPIView):
+    serializer_class = BookingHistorySerializer
+    permission_classes = [IsAuthenticated]
+    http_method_names = ["get", "head", "options"]
+    pagination_class = None
+    filter_backends = []
+
+    def get_queryset(self):
+        return (
+            Booking.objects.filter(user=self.request.user)
+            .select_related("event")
+            .order_by("-booked_at", "-id")
         )
