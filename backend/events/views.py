@@ -1,16 +1,25 @@
 from django.db import transaction
 from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import status
+from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.generics import (
+    GenericAPIView,
     ListAPIView,
     ListCreateAPIView,
     UpdateAPIView,
 )
 from rest_framework.mixins import DestroyModelMixin
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
+from rest_framework.response import Response
 
 from events.filters import EventFilter
 from events.models import Event
-from events.serializers import EventSerializer, EventUpdateSerializer
+from events.serializers import (
+    AddSeatsSerializer,
+    EventSerializer,
+    EventUpdateSerializer,
+)
+from events.services import InventoryOverflowError, add_event_seats
 
 
 class EventListCreateView(ListCreateAPIView):
@@ -54,3 +63,34 @@ class EventDetailView(DestroyModelMixin, UpdateAPIView):
     @transaction.atomic
     def delete(self, request, *args, **kwargs):
         return self.destroy(request, *args, **kwargs)
+
+
+class EventAddSeatsView(GenericAPIView):
+    queryset = Event.objects.all()
+    serializer_class = AddSeatsSerializer
+    permission_classes = [IsAdminUser]
+    http_method_names = ["post", "options"]
+
+    def post(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        try:
+            event = add_event_seats(
+                event_id=self.kwargs["pk"],
+                seats=serializer.validated_data["seats"],
+            )
+
+        except Event.DoesNotExist as exc:
+            raise NotFound("Event not found.") from exc
+
+        except InventoryOverflowError as exc:
+            raise ValidationError({"seats": str(exc)}) from exc
+
+        return Response(
+            EventSerializer(
+                event,
+                context=self.get_serializer_context(),
+            ).data,
+            status=status.HTTP_200_OK,
+        )
