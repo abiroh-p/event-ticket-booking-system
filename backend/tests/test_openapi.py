@@ -161,3 +161,134 @@ def test_schema_contains_event_components(schema):
         "EventUpdate",
         "AddSeats",
     }.issubset(components)
+
+
+EXPECTED_RESPONSES = [
+    ("/api/auth/register", "post", {"201", "400", "429"}),
+    ("/api/auth/login", "post", {"200", "400", "401", "429"}),
+    ("/api/auth/refresh", "post", {"200", "400", "401", "429"}),
+    ("/api/auth/me", "get", {"200", "401"}),
+    ("/api/events", "get", {"200", "401"}),
+    ("/api/events", "post", {"201", "400", "401", "403"}),
+    ("/api/events/search", "get", {"200", "400", "401"}),
+    (
+        "/api/events/{id}",
+        "put",
+        {"200", "400", "401", "403", "404"},
+    ),
+    (
+        "/api/events/{id}",
+        "delete",
+        {"204", "401", "403", "404", "409"},
+    ),
+    (
+        "/api/events/{id}/add-seats",
+        "post",
+        {"200", "400", "401", "403", "404"},
+    ),
+    (
+        "/api/events/{id}/book",
+        "post",
+        {"201", "400", "401", "404"},
+    ),
+    ("/api/bookings/me", "get", {"200", "401"}),
+    (
+        "/api/bookings/{id}/cancel",
+        "post",
+        {"200", "400", "401", "404", "409"},
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("path", "method", "expected_responses"),
+    EXPECTED_RESPONSES,
+)
+def test_operation_documents_expected_responses(
+    schema, path, method, expected_responses
+):
+    responses = schema["paths"][path][method]["responses"]
+
+    missing = expected_responses - set(responses)
+
+    assert not missing, (
+        f"{method.upper()} {path} is missing responses: {sorted(missing)}"
+    )
+
+
+@pytest.mark.parametrize(
+    ("path", "status_code", "component"),
+    [
+        (
+            "/api/events/{id}/add-seats",
+            "200",
+            "Event",
+        ),
+        (
+            "/api/events/{id}/book",
+            "201",
+            "Booking",
+        ),
+    ],
+)
+def test_action_response_returns_correct_resource(schema, path, status_code, component):
+    response_schema = schema["paths"][path]["post"]["responses"][status_code][
+        "content"
+    ]["application/json"]["schema"]
+
+    assert response_schema["$ref"] == (f"#/components/schemas/{component}")
+
+
+def test_cancellation_does_not_require_request_body(schema):
+    operation = schema["paths"]["/api/bookings/{id}/cancel"]["post"]
+
+    assert "requestBody" not in operation
+
+    response_schema = operation["responses"]["200"]["content"]["application/json"][
+        "schema"
+    ]
+
+    assert response_schema["$ref"] == ("#/components/schemas/Booking")
+
+
+@pytest.mark.parametrize(
+    ("component", "field"),
+    [
+        ("BookEvent", "tickets"),
+        ("AddSeats", "seats"),
+    ],
+)
+def test_quantity_fields_are_documented_as_integers(schema, component, field):
+    component_schema = schema["components"]["schemas"][component]
+
+    quantity = component_schema["properties"][field]
+
+    assert quantity["type"] == "integer"
+    assert quantity["minimum"] == 1
+    assert quantity["maximum"] == 2147483647
+    assert field in component_schema["required"]
+
+
+@pytest.mark.parametrize(
+    ("path", "method"),
+    [
+        ("/api/events", "post"),
+        ("/api/events/{id}", "put"),
+        ("/api/events/{id}", "delete"),
+        ("/api/events/{id}/add-seats", "post"),
+    ],
+)
+def test_administrator_operations_document_access_requirement(schema, path, method):
+    operation = schema["paths"][path][method]
+
+    description = operation.get("description", "").lower()
+
+    assert "administrator" in description
+
+
+def test_cancellation_documents_ownership_requirement(schema):
+    operation = schema["paths"]["/api/bookings/{id}/cancel"]["post"]
+
+    description = operation.get("description", "").lower()
+
+    assert "owner" in description
