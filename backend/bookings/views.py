@@ -1,4 +1,4 @@
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import status
 from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.generics import GenericAPIView, ListAPIView
@@ -21,6 +21,7 @@ from bookings.services import (
     book_event,
     cancel_booking,
 )
+from common.schema import error_responses
 from events.models import Event
 
 
@@ -30,8 +31,17 @@ class BookEventView(GenericAPIView):
     http_method_names = ["post", "options"]
 
     @extend_schema(
+        summary="Book event tickets",
+        description=(
+            "Book a positive integer number of tickets for "
+            "an upcoming event. Inventory is reduced atomically "
+            "and the ticket price is preserved in the booking."
+        ),
         request=BookEventSerializer,
-        responses={201: BookingSerializer},
+        responses={
+            201: BookingSerializer,
+            **error_responses(400, 401, 404),
+        },
     )
     def post(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
@@ -63,6 +73,20 @@ class BookEventView(GenericAPIView):
         )
 
 
+@extend_schema_view(
+    get=extend_schema(
+        summary="Retrieve personal booking history",
+        description=(
+            "Return the authenticated user's bookings, including "
+            "confirmed and cancelled records, ordered from newest "
+            "to oldest."
+        ),
+        responses={
+            200: BookingHistorySerializer(many=True),
+            **error_responses(401),
+        },
+    ),
+)
 class BookingHistoryView(ListAPIView):
     serializer_class = BookingHistorySerializer
     permission_classes = [IsAuthenticated]
@@ -84,8 +108,17 @@ class BookingCancelView(GenericAPIView):
     http_method_names = ["post", "options"]
 
     @extend_schema(
+        summary="Cancel a booking",
+        description=(
+            "Only the booking owner can cancel a confirmed booking "
+            "before the event starts. Cancellation restores ticket "
+            "inventory atomically and cannot be repeated."
+        ),
         request=None,
-        responses={200: BookingSerializer},
+        responses={
+            200: BookingSerializer,
+            **error_responses(400, 401, 404, 409),
+        },
     )
     def post(self, request, *args, **kwargs):
         try:
