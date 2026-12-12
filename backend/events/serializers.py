@@ -36,3 +36,53 @@ class EventSerializer(serializers.ModelSerializer):
                 ) from exc
 
             raise
+
+
+class EventUpdateSerializer(EventSerializer):
+    seats_available = serializers.IntegerField(
+        min_value=0,
+        required=False,
+    )
+
+    def validate_seats_available(self, value):
+        if value != self.instance.seats_available:
+            raise serializers.ValidationError(
+                "Seat inventory cannot be modified directly. "
+                "Use the add-seats endpoint."
+            )
+
+        return value
+
+    def update(self, instance, validated_data):
+        validated_data.pop("seats_available", None)
+
+        try:
+            with transaction.atomic():
+                for field, value in validated_data.items():
+                    setattr(instance, field, value)
+
+                instance.save(
+                    update_fields=[
+                        *validated_data.keys(),
+                        "updated_at",
+                    ]
+                )
+
+                return instance
+
+        except IntegrityError as exc:
+            event_code = validated_data.get(
+                "event_code",
+                instance.event_code,
+            )
+
+            if (
+                Event.objects.filter(event_code=event_code)
+                .exclude(pk=instance.pk)
+                .exists()
+            ):
+                raise serializers.ValidationError(
+                    {"event_code": ("An event with this event code already exists.")}
+                ) from exc
+
+            raise

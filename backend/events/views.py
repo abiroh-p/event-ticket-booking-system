@@ -1,10 +1,15 @@
+from django.db import transaction
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework.generics import ListAPIView, ListCreateAPIView
+from rest_framework.generics import (
+    ListAPIView,
+    ListCreateAPIView,
+    UpdateAPIView,
+)
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
 
 from events.filters import EventFilter
 from events.models import Event
-from events.serializers import EventSerializer
+from events.serializers import EventSerializer, EventUpdateSerializer
 
 
 class EventListCreateView(ListCreateAPIView):
@@ -30,3 +35,17 @@ class EventSearchView(ListAPIView):
 
     def get_queryset(self):
         return super().get_queryset().upcoming()
+
+
+class EventUpdateView(UpdateAPIView):
+    queryset = Event.objects.all()
+    serializer_class = EventUpdateSerializer
+    permission_classes = [IsAdminUser]
+    http_method_names = ["put", "options"]
+
+    def get_queryset(self):
+        return super().get_queryset().select_for_update()
+
+    @transaction.atomic
+    def put(self, request, *args, **kwargs):
+        return super().put(request, *args, **kwargs)
