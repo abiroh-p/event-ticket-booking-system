@@ -1,5 +1,7 @@
 from django.db import transaction
+from django.db.models import Sum
 
+from bookings.models import Booking
 from events.constants import MAX_SEATS
 from events.models import Event
 
@@ -19,9 +21,16 @@ def add_event_seats(*, event_id: int, seats: int) -> Event:
 
     event = Event.objects.select_for_update().get(pk=event_id)
 
+    confirmed_tickets = Booking.objects.filter(
+        event_id=event.pk,
+        status=Booking.Status.CONFIRMED,
+    ).aggregate(total=Sum("tickets", default=0))["total"]
+
     new_inventory = event.seats_available + seats
 
-    if new_inventory > MAX_SEATS:
+    new_capacity = new_inventory + confirmed_tickets
+
+    if new_capacity > MAX_SEATS:
         raise InventoryOverflowError(
             "Adding these seats would exceed the maximum supported seat inventory."
         )
