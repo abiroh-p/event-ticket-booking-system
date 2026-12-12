@@ -1,19 +1,9 @@
 from rest_framework import serializers
 
 from bookings.models import Booking
+from common.fields import StrictIntegerField
 from events.constants import MAX_SEATS
 from events.models import Event
-
-
-class StrictIntegerField(serializers.IntegerField):
-    def to_internal_value(self, data):
-        if isinstance(data, bool) or not isinstance(data, int):
-            raise serializers.ValidationError(
-                "A valid integer is required.",
-                code="invalid",
-            )
-
-        return super().to_internal_value(data)
 
 
 class BookEventSerializer(serializers.Serializer):

@@ -2,6 +2,7 @@ from django.db import IntegrityError, transaction
 from rest_framework import serializers
 from rest_framework.validators import UniqueValidator
 
+from common.fields import StrictIntegerField
 from events.constants import MAX_SEATS
 from events.db_errors import is_duplicate_event_code_error
 from events.models import Event
@@ -99,15 +100,7 @@ class EventUpdateSerializer(EventSerializer):
 
 
 class AddSeatsSerializer(serializers.Serializer):
-    seats = serializers.IntegerField(
+    seats = StrictIntegerField(
         min_value=1,
         max_value=MAX_SEATS,
     )
-
-    def to_internal_value(self, data):
-        if isinstance(data, dict) and isinstance(data.get("seats"), bool):
-            raise serializers.ValidationError(
-                {"seats": "Seat quantity must be an integer."}
-            )
-
-        return super().to_internal_value(data)
