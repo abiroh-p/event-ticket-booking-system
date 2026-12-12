@@ -10,6 +10,13 @@ class InventoryOverflowError(Exception):
 
 @transaction.atomic
 def add_event_seats(*, event_id: int, seats: int) -> Event:
+    if (
+        isinstance(seats, bool)
+        or not isinstance(seats, int)
+        or not 1 <= seats <= MAX_SEATS
+    ):
+        raise ValueError(f"Seat quantity must be an integer between 1 and {MAX_SEATS}.")
+
     event = Event.objects.select_for_update().get(pk=event_id)
 
     new_inventory = event.seats_available + seats
