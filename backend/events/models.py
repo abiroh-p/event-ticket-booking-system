@@ -6,16 +6,15 @@ from django.db import models
 from events.choices import EventCategory
 from events.querysets import EventQuerySet
 
+EVENT_CODE_UNIQUE_CONSTRAINT = "events_unique_event_code"
+
 
 class Event(models.Model):
     objects = EventQuerySet.as_manager()
 
     Category = EventCategory
 
-    event_code = models.CharField(
-        max_length=50,
-        unique=True,
-    )
+    event_code = models.CharField(max_length=50)
 
     name = models.CharField(max_length=200)
     venue = models.CharField(max_length=255)
@@ -40,6 +39,10 @@ class Event(models.Model):
 
     class Meta:
         constraints = [
+            models.UniqueConstraint(
+                fields=["event_code"],
+                name=EVENT_CODE_UNIQUE_CONSTRAINT,
+            ),
             models.CheckConstraint(
                 condition=models.Q(ticket_price__gte=0),
                 name="events_non_negative_ticket_price",

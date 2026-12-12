@@ -1,10 +1,31 @@
 from django.db import IntegrityError, transaction
 from rest_framework import serializers
+from rest_framework.validators import UniqueValidator
 
+from events.db_errors import is_duplicate_event_code_error
 from events.models import Event
+
+DUPLICATE_EVENT_CODE_MESSAGE = "An event with this event code already exists."
+
+
+def duplicate_event_code_validation_error():
+    return serializers.ValidationError(
+        {"event_code": DUPLICATE_EVENT_CODE_MESSAGE},
+        code="unique",
+    )
 
 
 class EventSerializer(serializers.ModelSerializer):
+    event_code = serializers.CharField(
+        max_length=50,
+        validators=[
+            UniqueValidator(
+                queryset=Event.objects.all(),
+                message=DUPLICATE_EVENT_CODE_MESSAGE,
+            )
+        ],
+    )
+
     class Meta:
         model = Event
         fields = (
@@ -29,11 +50,10 @@ class EventSerializer(serializers.ModelSerializer):
         try:
             with transaction.atomic():
                 return super().create(validated_data)
+
         except IntegrityError as exc:
-            if Event.objects.filter(event_code=validated_data["event_code"]).exists():
-                raise serializers.ValidationError(
-                    {"event_code": ("An event with this event code already exists.")}
-                ) from exc
+            if is_duplicate_event_code_error(exc):
+                raise duplicate_event_code_validation_error() from exc
 
             raise
 
@@ -71,18 +91,7 @@ class EventUpdateSerializer(EventSerializer):
                 return instance
 
         except IntegrityError as exc:
-            event_code = validated_data.get(
-                "event_code",
-                instance.event_code,
-            )
-
-            if (
-                Event.objects.filter(event_code=event_code)
-                .exclude(pk=instance.pk)
-                .exists()
-            ):
-                raise serializers.ValidationError(
-                    {"event_code": ("An event with this event code already exists.")}
-                ) from exc
+            if is_duplicate_event_code_error(exc):
+                raise duplicate_event_code_validation_error() from exc
 
             raise
