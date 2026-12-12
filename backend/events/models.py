@@ -4,9 +4,12 @@ from django.core.validators import MinValueValidator
 from django.db import models
 
 from events.choices import EventCategory
+from events.querysets import EventQuerySet
 
 
 class Event(models.Model):
+    objects = EventQuerySet.as_manager()
+
     Category = EventCategory
 
     event_code = models.CharField(
