@@ -1,9 +1,9 @@
 from django.urls import path
 
 from events.views import (
+    EventDetailView,
     EventListCreateView,
     EventSearchView,
-    EventUpdateView,
 )
 
 urlpatterns = [
@@ -19,7 +19,7 @@ urlpatterns = [
     ),
     path(
         "events/<int:pk>",
-        EventUpdateView.as_view(),
+        EventDetailView.as_view(),
         name="event-detail",
     ),
 ]

@@ -5,6 +5,7 @@ from rest_framework.generics import (
     ListCreateAPIView,
     UpdateAPIView,
 )
+from rest_framework.mixins import DestroyModelMixin
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
 
 from events.filters import EventFilter
@@ -37,11 +38,11 @@ class EventSearchView(ListAPIView):
         return super().get_queryset().upcoming()
 
 
-class EventUpdateView(UpdateAPIView):
+class EventDetailView(DestroyModelMixin, UpdateAPIView):
     queryset = Event.objects.all()
     serializer_class = EventUpdateSerializer
     permission_classes = [IsAdminUser]
-    http_method_names = ["put", "options"]
+    http_method_names = ["put", "delete", "options"]
 
     def get_queryset(self):
         return super().get_queryset().select_for_update()
@@ -49,3 +50,7 @@ class EventUpdateView(UpdateAPIView):
     @transaction.atomic
     def put(self, request, *args, **kwargs):
         return super().put(request, *args, **kwargs)
+
+    @transaction.atomic
+    def delete(self, request, *args, **kwargs):
+        return self.destroy(request, *args, **kwargs)
