@@ -144,6 +144,12 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "Event Ticket Booking API",
     "DESCRIPTION": "REST API for event management and ticket booking.",
     "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "SWAGGER_UI_SETTINGS": {
+        "deepLinking": True,
+        "persistAuthorization": False,
+        "displayOperationId": True,
+    },
 }
 
 
