@@ -70,3 +70,43 @@ def test_database_enforces_case_insensitive_email_uniqueness():
         user_model.objects.create(
             email="CUSTOMER@example.com",
         )
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("email", ["", None, "   "])
+def test_create_user_requires_email(email):
+    user_model = get_user_model()
+
+    with pytest.raises(ValueError, match="email"):
+        user_model.objects.create_user(
+            email=email,
+            password="SecurePassword123!",
+        )
+
+
+@pytest.mark.django_db
+def test_create_superuser_has_admin_privileges():
+    user_model = get_user_model()
+
+    user = user_model.objects.create_superuser(
+        email="admin@example.com",
+        password="AdminPassword123!",
+    )
+
+    assert user.is_staff is True
+    assert user.is_superuser is True
+    assert user.is_active is True
+    assert user.check_password("AdminPassword123!")
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("field", ["is_staff", "is_superuser"])
+def test_create_superuser_rejects_invalid_permissions(field):
+    user_model = get_user_model()
+
+    with pytest.raises(ValueError, match=field):
+        user_model.objects.create_superuser(
+            email="admin@example.com",
+            password="AdminPassword123!",
+            **{field: False},
+        )
