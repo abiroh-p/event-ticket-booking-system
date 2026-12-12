@@ -57,3 +57,19 @@ def book_event(*, user, event_id: int, tickets: int) -> Booking:
         total_price=total_price,
         status=Booking.Status.CONFIRMED,
     )
+
+
+class BookingAlreadyCancelledError(Exception):
+    pass
+
+
+class BookingNotCancellableError(Exception):
+    pass
+
+
+class CancellationInventoryOverflowError(Exception):
+    pass
+
+
+def cancel_booking(*, user, booking_id: int) -> Booking:
+    raise NotImplementedError
