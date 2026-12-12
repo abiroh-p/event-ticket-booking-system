@@ -52,13 +52,20 @@ def simulate_integrity_error(
     return error
 
 
-def test_case_insensitive_duplicate_email_becomes_validation_error(
-    existing_user, monkeypatch
+@pytest.mark.parametrize(
+    "constraint_name",
+    [
+        "accounts_user_email_key",
+        "accounts_user_email_ci_unique",
+    ],
+)
+def test_duplicate_email_becomes_validation_error(
+    existing_user, monkeypatch, constraint_name
 ):
     simulate_integrity_error(
         monkeypatch,
         sqlstate="23505",
-        constraint_name="accounts_user_email_ci_unique",
+        constraint_name=constraint_name,
     )
 
     serializer = RegistrationSerializer()

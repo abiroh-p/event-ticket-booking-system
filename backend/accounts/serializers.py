@@ -4,6 +4,8 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError, transaction
 from rest_framework import serializers
 
+from accounts.db_errors import is_duplicate_email_error
+
 User = get_user_model()
 
 
@@ -53,7 +55,7 @@ class RegistrationSerializer(serializers.ModelSerializer):
             with transaction.atomic():
                 return User.objects.create_user(**validated_data)
         except IntegrityError as exc:
-            if User.objects.filter(email__iexact=validated_data["email"]).exists():
+            if is_duplicate_email_error(exc):
                 raise serializers.ValidationError(
                     {"email": "A user with this email already exists."}
                 ) from exc
