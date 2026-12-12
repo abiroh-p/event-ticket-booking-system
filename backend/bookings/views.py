@@ -5,6 +5,7 @@ from rest_framework.generics import GenericAPIView, ListAPIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
+from bookings.exceptions import CancellationInventoryConflict
 from bookings.models import Booking
 from bookings.serializers import (
     BookEventSerializer,
@@ -12,9 +13,13 @@ from bookings.serializers import (
     BookingSerializer,
 )
 from bookings.services import (
+    BookingAlreadyCancelledError,
+    BookingNotCancellableError,
+    CancellationInventoryOverflowError,
     EventNotBookableError,
     InsufficientSeatsError,
     book_event,
+    cancel_booking,
 )
 from events.models import Event
 
@@ -70,4 +75,41 @@ class BookingHistoryView(ListAPIView):
             Booking.objects.filter(user=self.request.user)
             .select_related("event")
             .order_by("-booked_at", "-id")
+        )
+
+
+class BookingCancelView(GenericAPIView):
+    serializer_class = BookingSerializer
+    permission_classes = [IsAuthenticated]
+    http_method_names = ["post", "options"]
+
+    @extend_schema(
+        request=None,
+        responses={200: BookingSerializer},
+    )
+    def post(self, request, *args, **kwargs):
+        try:
+            booking = cancel_booking(
+                user=request.user,
+                booking_id=self.kwargs["pk"],
+            )
+
+        except Booking.DoesNotExist as exc:
+            raise NotFound("Booking not found.") from exc
+
+        except BookingAlreadyCancelledError as exc:
+            raise ValidationError({"detail": str(exc)}) from exc
+
+        except BookingNotCancellableError as exc:
+            raise ValidationError({"detail": str(exc)}) from exc
+
+        except CancellationInventoryOverflowError as exc:
+            raise CancellationInventoryConflict() from exc
+
+        return Response(
+            BookingSerializer(
+                booking,
+                context=self.get_serializer_context(),
+            ).data,
+            status=status.HTTP_200_OK,
         )
