@@ -82,3 +82,106 @@ def test_registration_creates_regular_user(api_client, registration_data):
     assert user.is_staff is False
     assert user.is_superuser is False
     assert user.is_active is True
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("field", ["email", "password"])
+def test_registration_requires_mandatory_fields(api_client, registration_data, field):
+    registration_data.pop(field)
+
+    response = api_client.post(
+        REGISTER_URL,
+        registration_data,
+        format="json",
+    )
+
+    assert response.status_code == status.HTTP_400_BAD_REQUEST
+    assert field in response.data
+    assert get_user_model().objects.count() == 0
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "email",
+    ["", "invalid-email", "customer@", "   "],
+)
+def test_registration_rejects_invalid_email(api_client, registration_data, email):
+    registration_data["email"] = email
+
+    response = api_client.post(
+        REGISTER_URL,
+        registration_data,
+        format="json",
+    )
+
+    assert response.status_code == status.HTTP_400_BAD_REQUEST
+    assert "email" in response.data
+    assert get_user_model().objects.count() == 0
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "password",
+    ["", "abc", "password", "123456789012"],
+)
+def test_registration_rejects_weak_password(api_client, registration_data, password):
+    registration_data["password"] = password
+
+    response = api_client.post(
+        REGISTER_URL,
+        registration_data,
+        format="json",
+    )
+
+    assert response.status_code == status.HTTP_400_BAD_REQUEST
+    assert "password" in response.data
+    assert get_user_model().objects.count() == 0
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "email",
+    ["customer@example.com", "CUSTOMER@EXAMPLE.COM"],
+)
+def test_registration_rejects_duplicate_email(api_client, registration_data, email):
+    user_model = get_user_model()
+
+    user_model.objects.create_user(
+        email="customer@example.com",
+        password="SecurePassword123!",
+    )
+
+    registration_data["email"] = email
+
+    response = api_client.post(
+        REGISTER_URL,
+        registration_data,
+        format="json",
+    )
+
+    assert response.status_code == status.HTTP_400_BAD_REQUEST
+    assert "email" in response.data
+    assert user_model.objects.count() == 1
+
+
+@pytest.mark.django_db
+def test_registration_prevents_privilege_escalation(api_client, registration_data):
+    registration_data.update(
+        {
+            "is_staff": True,
+            "is_superuser": True,
+        }
+    )
+
+    response = api_client.post(
+        REGISTER_URL,
+        registration_data,
+        format="json",
+    )
+
+    assert response.status_code == status.HTTP_201_CREATED
+
+    user = get_user_model().objects.get(email=registration_data["email"])
+
+    assert user.is_staff is False
+    assert user.is_superuser is False
