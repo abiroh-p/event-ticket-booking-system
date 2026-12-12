@@ -1,1 +1,7 @@
+from decimal import Decimal
+
 MAX_SEATS = 2_147_483_647
+
+
+MAX_TICKET_PRICE = Decimal("99999999.99")
+MAX_BOOKING_TOTAL = Decimal("999999999999999999.99")

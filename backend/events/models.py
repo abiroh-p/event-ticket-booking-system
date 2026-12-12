@@ -4,6 +4,7 @@ from django.core.validators import MinValueValidator
 from django.db import models
 
 from events.choices import EventCategory
+from events.constants import MAX_TICKET_PRICE
 from events.querysets import EventQuerySet
 
 EVENT_CODE_UNIQUE_CONSTRAINT = "events_unique_event_code"
@@ -39,6 +40,12 @@ class Event(models.Model):
 
     class Meta:
         constraints = [
+            models.CheckConstraint(
+                condition=models.Q(
+                    ticket_price__lte=MAX_TICKET_PRICE,
+                ),
+                name="events_ticket_price_upper_bound",
+            ),
             models.UniqueConstraint(
                 fields=["event_code"],
                 name=EVENT_CODE_UNIQUE_CONSTRAINT,

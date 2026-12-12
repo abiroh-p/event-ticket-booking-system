@@ -7,7 +7,11 @@ from django.core.validators import (
 )
 from django.db import models
 
-from events.constants import MAX_SEATS
+from events.constants import (
+    MAX_BOOKING_TOTAL,
+    MAX_SEATS,
+    MAX_TICKET_PRICE,
+)
 from events.models import Event
 
 
@@ -68,6 +72,18 @@ class Booking(models.Model):
 
     class Meta:
         constraints = [
+            models.CheckConstraint(
+                condition=models.Q(
+                    unit_price__lte=MAX_TICKET_PRICE,
+                ),
+                name="bookings_unit_price_upper_bound",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    total_price__lte=MAX_BOOKING_TOTAL,
+                ),
+                name="bookings_total_price_upper_bound",
+            ),
             models.CheckConstraint(
                 condition=models.Q(tickets__gt=0),
                 name="bookings_positive_tickets",
