@@ -8,7 +8,7 @@ class UserManager(BaseUserManager):
         if not email:
             raise ValueError("An email address is required.")
 
-        email = self.normalize_email(email)
+        email = self.normalize_email(email).lower()
 
         extra_fields.setdefault("is_staff", False)
         extra_fields.setdefault("is_superuser", False)
