@@ -72,3 +72,21 @@ export function validateTicketQuantity(
 
   return undefined
 }
+
+export function canCancelBooking(
+  booking: {
+    status: 'confirmed' | 'cancelled'
+    event_details: {
+      starts_at: string
+    }
+  },
+  now: number,
+): boolean {
+  return (
+    booking.status === 'confirmed' &&
+    !hasEventStarted(
+      booking.event_details.starts_at,
+      now,
+    )
+  )
+}

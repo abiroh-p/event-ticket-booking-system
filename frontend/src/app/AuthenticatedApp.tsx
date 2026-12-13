@@ -6,6 +6,8 @@ import { RegisterPage } from '../features/auth/RegisterPage'
 
 import { EventsPage } from '../features/events/EventsPage'
 
+import { MyBookingsPage } from '../features/bookings/MyBookingsPage'
+
 import { AppRoutes } from './AppRoutes'
 
 export function AuthenticatedApp() {
@@ -35,6 +37,7 @@ export function AuthenticatedApp() {
       loginPage={<LoginPage />}
       registerPage={<RegisterPage />}
       eventsPage={<EventsPage />}
+      bookingsPage={<MyBookingsPage />}
     />
   )
 }

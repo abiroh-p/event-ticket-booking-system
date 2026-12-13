@@ -22,6 +22,7 @@ export interface AppRoutesProps {
   loginPage?: ReactNode
   registerPage?: ReactNode
   eventsPage?: ReactNode
+  bookingsPage?: ReactNode
 }
 
 export function AppRoutes({
@@ -44,6 +45,12 @@ export function AppRoutes({
     <PlaceholderPage
             title="Upcoming events"
             description="Discover your next great experience."
+          />
+  ),
+  bookingsPage = (
+    <PlaceholderPage
+            title="My bookings"
+            description="View and manage your event tickets."
           />
   ),
 }: AppRoutesProps) {
@@ -122,10 +129,7 @@ export function AppRoutes({
       <Route
         path="/bookings"
         element={authenticatedPage(
-          <PlaceholderPage
-            title="My bookings"
-            description="View and manage your event tickets."
-          />,
+          bookingsPage,
         )}
       />
 

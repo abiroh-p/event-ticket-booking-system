@@ -16,6 +16,8 @@ import { AuthenticatedApp } from './AuthenticatedApp'
 import { AuthProvider } from '../features/auth/AuthProvider'
 import { authApi } from '../lib/api/auth'
 import { eventsApi } from '../lib/api/events'
+import { bookingsApi } from '../lib/api/bookings'
+import { makeBooking } from '../test/fixtures/bookings'
 import { makeEvent } from '../test/fixtures/events'
 import { tokenStorage } from '../lib/auth/tokenStorage'
 import { expireSession } from '../lib/auth/sessionRefresh'
@@ -34,6 +36,13 @@ vi.mock('../lib/api/auth', () => ({
 vi.mock('../lib/api/events', () => ({
   eventsApi: {
     list: vi.fn(),
+  },
+}))
+
+vi.mock('../lib/api/bookings', () => ({
+  bookingsApi: {
+    listMine: vi.fn(),
+    cancel: vi.fn(),
   },
 }))
 
@@ -73,6 +82,7 @@ describe('AuthenticatedApp', () => {
   beforeEach(() => {
     sessionStorage.clear()
     vi.resetAllMocks()
+    vi.mocked(bookingsApi.listMine).mockResolvedValue([makeBooking()])
     vi.mocked(eventsApi.list).mockResolvedValue([makeEvent()])
 
     vi.mocked(authApi.getProfile).mockResolvedValue(profile)
@@ -317,6 +327,7 @@ describe('AuthenticatedApp login integration', () => {
   beforeEach(() => {
     sessionStorage.clear()
     vi.resetAllMocks()
+    vi.mocked(bookingsApi.listMine).mockResolvedValue([makeBooking()])
     vi.mocked(eventsApi.list).mockResolvedValue([makeEvent()])
   })
 
@@ -368,6 +379,7 @@ describe('AuthenticatedApp registration integration', () => {
   beforeEach(() => {
     sessionStorage.clear()
     vi.resetAllMocks()
+    vi.mocked(bookingsApi.listMine).mockResolvedValue([makeBooking()])
     vi.mocked(eventsApi.list).mockResolvedValue([makeEvent()])
   })
 
@@ -430,6 +442,7 @@ describe('AuthenticatedApp event catalogue integration', () => {
   beforeEach(() => {
     sessionStorage.clear()
     vi.resetAllMocks()
+    vi.mocked(bookingsApi.listMine).mockResolvedValue([makeBooking()])
 
     vi.mocked(authApi.getProfile).mockResolvedValue(profile)
     vi.mocked(eventsApi.list).mockResolvedValue([makeEvent()])
@@ -451,6 +464,38 @@ describe('AuthenticatedApp event catalogue integration', () => {
     expect(
       screen.getByRole('button', {
         name: 'Book tickets for Technology Conference',
+      }),
+    ).toBeEnabled()
+  })
+})
+
+describe('AuthenticatedApp booking history integration', () => {
+  beforeEach(() => {
+    sessionStorage.clear()
+    vi.resetAllMocks()
+
+    vi.mocked(authApi.getProfile).mockResolvedValue(profile)
+    vi.mocked(bookingsApi.listMine).mockResolvedValue([
+      makeBooking(),
+    ])
+  })
+
+  it('loads personal booking history after session restoration', async () => {
+    tokenStorage.setTokens(tokens)
+
+    renderApplication('/bookings')
+
+    expect(
+      await screen.findByText('Booking #42'),
+    ).toBeInTheDocument()
+
+    expect(
+      bookingsApi.listMine,
+    ).toHaveBeenCalledWith(tokens.access)
+
+    expect(
+      screen.getByRole('button', {
+        name: 'Cancel booking 42',
       }),
     ).toBeEnabled()
   })
