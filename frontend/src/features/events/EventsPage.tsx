@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CalendarDays, RefreshCw } from 'lucide-react'
+import { CalendarDays, RefreshCw, Search } from 'lucide-react'
 
 import { Button } from '../../components/ui/Button'
 import { LoadingState } from '../../components/ui/LoadingState'
@@ -7,14 +7,28 @@ import { EmptyState } from '../../components/ui/EmptyState'
 import { ErrorState } from '../../components/ui/ErrorState'
 
 import { normalizeApiError } from '../../lib/api/errors'
-import type { Event } from '../../types/api'
 
-import { useEvents } from './useEvents'
+import type {
+  Event,
+  EventSearchParams,
+} from '../../types/api'
+
+import { useEvents, useEventSearch } from './useEvents'
 import { EventGrid } from './EventGrid'
+import { EventFilters } from './EventFilters'
 import { canBookEvent } from './eventUtils'
+import { hasActiveFilters } from './eventFilters'
 
 export function EventsPage() {
-  const query = useEvents()
+  const [filters, setFilters] =
+    useState<EventSearchParams>({})
+
+  const isSearching = hasActiveFilters(filters)
+
+  const listQuery = useEvents(!isSearching)
+  const searchQuery = useEventSearch(filters, isSearching)
+
+  const query = isSearching ? searchQuery : listQuery
 
   const [selectedEvent, setSelectedEvent] =
     useState<Event | null>(null)
@@ -38,6 +52,16 @@ export function EventsPage() {
   function refreshEvents() {
     setSelectedEvent(null)
     void query.refetch()
+  }
+
+  function applyFilters(params: EventSearchParams) {
+    setSelectedEvent(null)
+    setFilters(params)
+  }
+
+  function resetFilters() {
+    setSelectedEvent(null)
+    setFilters({})
   }
 
   return (
@@ -69,6 +93,20 @@ export function EventsPage() {
         </Button>
       </div>
 
+      <EventFilters
+        onApply={applyFilters}
+        onReset={resetFilters}
+      />
+
+      {isSearching && (
+        <p
+          role="status"
+          className="rounded-lg bg-brand-50 p-3 text-sm text-brand-700"
+        >
+          Showing filtered events
+        </p>
+      )}
+
       {selectedEvent && (
         <div
           role="status"
@@ -95,12 +133,20 @@ export function EventsPage() {
 
       {query.isPending ? (
         <LoadingState
-          message="Loading events..."
+          message={
+            isSearching
+              ? 'Searching events...'
+              : 'Loading events...'
+          }
           description="Finding upcoming experiences for you."
         />
       ) : query.isError && !query.data ? (
         <ErrorState
-          title="Unable to load events"
+          title={
+            isSearching
+              ? 'Unable to search events'
+              : 'Unable to load events'
+          }
           description={normalizeApiError(query.error).message}
           onRetry={refreshEvents}
           isRetrying={query.isFetching}
@@ -132,6 +178,12 @@ export function EventsPage() {
                 now={now}
               />
             </>
+          ) : isSearching ? (
+            <EmptyState
+              icon={Search}
+              title="No matching events"
+              description="Try different search terms or adjust your filters."
+            />
           ) : (
             <EmptyState
               icon={CalendarDays}

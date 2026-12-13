@@ -8,7 +8,7 @@ import type { EventSearchParams } from '../../types/api'
 
 import { eventKeys } from './eventKeys'
 
-export function useEvents() {
+export function useEvents(enabled = true) {
   const {
     user,
     isAuthenticated,
@@ -24,6 +24,7 @@ export function useEvents() {
       ),
 
     enabled:
+      enabled &&
       isAuthenticated &&
       !isInitializing &&
       user !== null,

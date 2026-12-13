@@ -20,6 +20,7 @@ import { EventsPage } from './EventsPage'
 vi.mock('../../lib/api/events', () => ({
   eventsApi: {
     list: vi.fn(),
+    search: vi.fn(),
   },
 }))
 
@@ -62,6 +63,10 @@ describe('EventsPage', () => {
     })
 
     vi.mocked(eventsApi.list).mockResolvedValue([
+      makeEvent(),
+    ])
+
+    vi.mocked(eventsApi.search).mockResolvedValue([
       makeEvent(),
     ])
   })
@@ -313,5 +318,255 @@ describe('EventsPage', () => {
         name: 'Book tickets for Technology Conference',
       }),
     ).toBeDisabled()
+  })
+})
+
+describe('EventsPage search integration', () => {
+  beforeEach(() => {
+    vi.resetAllMocks()
+    sessionStorage.clear()
+
+    tokenStorage.setTokens({
+      access: 'access-token',
+      refresh: 'refresh-token',
+    })
+
+    vi.mocked(eventsApi.list).mockResolvedValue([
+      makeEvent(),
+    ])
+
+    vi.mocked(eventsApi.search).mockResolvedValue([
+      makeEvent({
+        id: 20,
+        name: 'Live Music Festival',
+        category: 'concert',
+      }),
+    ])
+  })
+
+  async function searchFor(name: string) {
+    const user = userEvent.setup()
+
+    await screen.findByRole('article')
+
+    await user.type(
+      screen.getByLabelText('Event name'),
+      name,
+    )
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Apply filters',
+      }),
+    )
+
+    return user
+  }
+
+  it('does not execute searches on initial page load', async () => {
+    renderPage()
+
+    await screen.findByRole('article')
+
+    expect(eventsApi.search).not.toHaveBeenCalled()
+  })
+
+  it('retrieves matching events after filters are applied', async () => {
+    renderPage()
+
+    await searchFor('Music')
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Live Music Festival',
+      }),
+    ).toBeInTheDocument()
+
+    expect(eventsApi.search).toHaveBeenCalledExactlyOnceWith(
+      { name: 'Music' },
+      'access-token',
+    )
+
+    expect(
+      screen.queryByRole('heading', {
+        name: 'Technology Conference',
+      }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('displays a filtered-results indicator', async () => {
+    renderPage()
+
+    await searchFor('Music')
+
+    expect(
+      screen.getByText('Showing filtered events'),
+    ).toBeInTheDocument()
+  })
+
+  it('displays an empty search result state', async () => {
+    vi.mocked(eventsApi.search).mockResolvedValue([])
+
+    renderPage()
+
+    await searchFor('Unknown event')
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'No matching events',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('displays search request failures', async () => {
+    vi.mocked(eventsApi.search).mockRejectedValue(
+      new Error('Search failed'),
+    )
+
+    renderPage()
+
+    await searchFor('Music')
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Unable to search events',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('allows failed searches to be retried', async () => {
+    vi.mocked(eventsApi.search)
+      .mockRejectedValueOnce(new Error('Search failed'))
+
+    renderPage()
+
+    const user = await searchFor('Music')
+
+    await user.click(
+      await screen.findByRole('button', {
+        name: 'Try again',
+      }),
+    )
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Live Music Festival',
+      }),
+    ).toBeInTheDocument()
+
+    expect(eventsApi.search).toHaveBeenCalledTimes(2)
+  })
+
+  it('restores the unfiltered catalogue after reset', async () => {
+    renderPage()
+
+    const user = await searchFor('Music')
+
+    await screen.findByRole('heading', {
+      name: 'Live Music Festival',
+    })
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Reset filters',
+      }),
+    )
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Technology Conference',
+      }),
+    ).toBeInTheDocument()
+
+    expect(
+      screen.queryByText('Showing filtered events'),
+    ).not.toBeInTheDocument()
+  })
+
+  it('refreshes active search results instead of the full catalogue', async () => {
+    renderPage()
+
+    const user = await searchFor('Music')
+
+    await screen.findByRole('heading', {
+      name: 'Live Music Festival',
+    })
+
+    vi.mocked(eventsApi.search).mockResolvedValue([
+      makeEvent({
+        id: 20,
+        name: 'Live Music Festival',
+        seats_available: 25,
+      }),
+    ])
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Refresh events',
+      }),
+    )
+
+    expect(
+      await screen.findByText('25 seats available'),
+    ).toBeInTheDocument()
+
+    expect(eventsApi.search).toHaveBeenCalledTimes(2)
+    expect(eventsApi.list).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not execute a new search until edited filters are applied', async () => {
+    renderPage()
+
+    const user = await searchFor('Music')
+
+    await screen.findByRole('heading', {
+      name: 'Live Music Festival',
+    })
+
+    const input = screen.getByLabelText('Event name')
+
+    await user.clear(input)
+    await user.type(input, 'Sports')
+
+    expect(eventsApi.search).toHaveBeenCalledTimes(1)
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Apply filters',
+      }),
+    )
+
+    expect(eventsApi.search).toHaveBeenLastCalledWith(
+      { name: 'Sports' },
+      'access-token',
+    )
+  })
+
+  it('returns to the full catalogue when empty filters are applied', async () => {
+    renderPage()
+
+    const user = await searchFor('Music')
+
+    await screen.findByRole('heading', {
+      name: 'Live Music Festival',
+    })
+
+    await user.clear(
+      screen.getByLabelText('Event name'),
+    )
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Apply filters',
+      }),
+    )
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Technology Conference',
+      }),
+    ).toBeInTheDocument()
+
+    expect(eventsApi.search).toHaveBeenCalledTimes(1)
   })
 })

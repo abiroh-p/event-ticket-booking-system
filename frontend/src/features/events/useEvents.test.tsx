@@ -117,6 +117,18 @@ describe('event query hooks', () => {
   })
 
   describe('useEvents', () => {
+    it('does not execute disabled event listings', () => {
+      const { wrapper } = setupWrapper()
+
+      const { result } = renderHook(
+        () => useEvents(false),
+        { wrapper },
+      )
+
+      expect(result.current.fetchStatus).toBe('idle')
+      expect(eventsApi.list).not.toHaveBeenCalled()
+    })
+
     it('retrieves events using the authenticated access token', async () => {
       const { wrapper } = setupWrapper()
 
