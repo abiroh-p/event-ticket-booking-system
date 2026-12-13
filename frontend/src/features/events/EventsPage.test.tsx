@@ -10,6 +10,7 @@ import { AuthContext } from '../auth/AuthContext'
 import type { AuthContextValue } from '../auth/AuthContext'
 
 import { eventsApi } from '../../lib/api/events'
+import { bookingsApi } from '../../lib/api/bookings'
 import { tokenStorage } from '../../lib/auth/tokenStorage'
 
 import { makeEvent } from '../../test/fixtures/events'
@@ -21,6 +22,12 @@ vi.mock('../../lib/api/events', () => ({
   eventsApi: {
     list: vi.fn(),
     search: vi.fn(),
+  },
+}))
+
+vi.mock('../../lib/api/bookings', () => ({
+  bookingsApi: {
+    book: vi.fn(),
   },
 }))
 
@@ -257,7 +264,7 @@ describe('EventsPage', () => {
     )
 
     expect(
-      screen.getByText('Selected event: Technology Conference'),
+      screen.getByRole('dialog', { name: 'Book tickets' }),
     ).toBeInTheDocument()
   })
 
@@ -273,12 +280,12 @@ describe('EventsPage', () => {
 
     await user.click(
       screen.getByRole('button', {
-        name: 'Dismiss selection',
+        name: 'Close dialog',
       }),
     )
 
     expect(
-      screen.queryByText('Selected event: Technology Conference'),
+      screen.queryByRole('dialog', { name: 'Book tickets' }),
     ).not.toBeInTheDocument()
   })
 
@@ -300,7 +307,7 @@ describe('EventsPage', () => {
     await user.click(button)
 
     expect(
-      screen.queryByText('Selected event: Technology Conference'),
+      screen.queryByRole('dialog', { name: 'Book tickets' }),
     ).not.toBeInTheDocument()
   })
 
@@ -568,5 +575,83 @@ describe('EventsPage search integration', () => {
     ).toBeInTheDocument()
 
     expect(eventsApi.search).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('EventsPage booking integration', () => {
+  beforeEach(() => {
+    vi.resetAllMocks()
+    sessionStorage.clear()
+
+    tokenStorage.setTokens({
+      access: 'access-token',
+      refresh: 'refresh-token',
+    })
+
+    vi.mocked(eventsApi.list)
+      .mockResolvedValueOnce([makeEvent()])
+      .mockResolvedValue([
+        makeEvent({ seats_available: 99 }),
+      ])
+
+    vi.mocked(bookingsApi.book).mockResolvedValue({
+      id: 42,
+      user: 1,
+      event: 10,
+      tickets: 1,
+      unit_price: '499.99',
+      total_price: '499.99',
+      status: 'confirmed',
+      booked_at: '2030-01-01T00:00:00Z',
+      cancelled_at: null,
+    })
+  })
+
+  it('books tickets and refreshes catalogue inventory', async () => {
+    const user = userEvent.setup()
+
+    renderPage()
+
+    await user.click(
+      await screen.findByRole('button', {
+        name: 'Book tickets for Technology Conference',
+      }),
+    )
+
+    expect(
+      screen.getByRole('dialog', {
+        name: 'Book tickets',
+      }),
+    ).toBeInTheDocument()
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Confirm booking',
+      }),
+    )
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Booking confirmed',
+      }),
+    ).toBeInTheDocument()
+
+    expect(bookingsApi.book).toHaveBeenCalledExactlyOnceWith(
+      10,
+      { tickets: 1 },
+      'access-token',
+    )
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Done',
+      }),
+    )
+
+    expect(
+      await screen.findByText('99 seats available'),
+    ).toBeInTheDocument()
+
+    expect(eventsApi.list).toHaveBeenCalledTimes(2)
   })
 })

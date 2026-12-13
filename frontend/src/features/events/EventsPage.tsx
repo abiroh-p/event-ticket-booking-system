@@ -14,6 +14,8 @@ import type {
 } from '../../types/api'
 
 import { useEvents, useEventSearch } from './useEvents'
+import { BookingDialog } from '../bookings/BookingDialog'
+
 import { EventGrid } from './EventGrid'
 import { EventFilters } from './EventFilters'
 import { canBookEvent } from './eventUtils'
@@ -108,27 +110,16 @@ export function EventsPage() {
       )}
 
       {selectedEvent && (
-        <div
-          role="status"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4"
-        >
-          <div>
-            <p className="font-semibold text-brand-800">
-              Selected event: {selectedEvent.name}
-            </p>
-
-            <p className="mt-1 text-sm text-brand-700">
-              Ticket checkout is not yet available.
-            </p>
-          </div>
-
-          <Button
-            variant="ghost"
-            onClick={() => setSelectedEvent(null)}
-          >
-            Dismiss selection
-          </Button>
-        </div>
+        <BookingDialog
+          key={selectedEvent.id}
+          event={
+            query.data?.find(
+              (event) => event.id === selectedEvent.id,
+            ) ?? selectedEvent
+          }
+          now={now}
+          onClose={() => setSelectedEvent(null)}
+        />
       )}
 
       {query.isPending ? (
