@@ -34,3 +34,8 @@ Thumbs.db
 
 # Frontend test coverage
 /frontend/coverage/
+
+# Playwright generated artifacts
+frontend/playwright-report/
+frontend/test-results/
+frontend/playwright/.auth/
