@@ -1,3 +1,5 @@
+import { apiClient } from './client'
+
 import type {
   Event,
   EventSearchParams,
@@ -6,28 +8,50 @@ import type {
   AddSeatsRequest,
 } from '../../types/api'
 
+function authorization(accessToken: string) {
+  return {
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+    },
+  }
+}
+
 export const eventsApi = {
   async list(accessToken: string): Promise<Event[]> {
-    void accessToken
-    throw new Error('Not implemented')
+    const response = await apiClient.get<Event[]>(
+      '/events',
+      authorization(accessToken),
+    )
+
+    return response.data
   },
 
   async search(
     params: EventSearchParams,
     accessToken: string,
   ): Promise<Event[]> {
-    void params
-    void accessToken
-    throw new Error('Not implemented')
+    const response = await apiClient.get<Event[]>(
+      '/events/search',
+      {
+        ...authorization(accessToken),
+        params,
+      },
+    )
+
+    return response.data
   },
 
   async create(
     payload: CreateEventRequest,
     accessToken: string,
   ): Promise<Event> {
-    void payload
-    void accessToken
-    throw new Error('Not implemented')
+    const response = await apiClient.post<Event>(
+      '/events',
+      payload,
+      authorization(accessToken),
+    )
+
+    return response.data
   },
 
   async update(
@@ -35,19 +59,23 @@ export const eventsApi = {
     payload: UpdateEventRequest,
     accessToken: string,
   ): Promise<Event> {
-    void eventId
-    void payload
-    void accessToken
-    throw new Error('Not implemented')
+    const response = await apiClient.put<Event>(
+      `/events/${eventId}`,
+      payload,
+      authorization(accessToken),
+    )
+
+    return response.data
   },
 
   async remove(
     eventId: number,
     accessToken: string,
   ): Promise<void> {
-    void eventId
-    void accessToken
-    throw new Error('Not implemented')
+    await apiClient.delete(
+      `/events/${eventId}`,
+      authorization(accessToken),
+    )
   },
 
   async addSeats(
@@ -55,9 +83,12 @@ export const eventsApi = {
     payload: AddSeatsRequest,
     accessToken: string,
   ): Promise<Event> {
-    void eventId
-    void payload
-    void accessToken
-    throw new Error('Not implemented')
+    const response = await apiClient.post<Event>(
+      `/events/${eventId}/add-seats`,
+      payload,
+      authorization(accessToken),
+    )
+
+    return response.data
   },
 }
