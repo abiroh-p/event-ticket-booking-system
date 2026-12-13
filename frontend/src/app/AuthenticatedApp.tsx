@@ -1,6 +1,8 @@
 import { LoadingState } from '../components/ui/LoadingState'
 import { useAuth } from '../features/auth/AuthContext'
 
+import { LoginPage } from '../features/auth/LoginPage'
+
 import { AppRoutes } from './AppRoutes'
 
 export function AuthenticatedApp() {
@@ -27,6 +29,7 @@ export function AuthenticatedApp() {
       isAuthenticated={isAuthenticated}
       isAdmin={isAdmin}
       onLogout={logout}
+      loginPage={<LoginPage />}
     />
   )
 }

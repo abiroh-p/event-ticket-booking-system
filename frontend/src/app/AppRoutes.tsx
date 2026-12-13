@@ -19,12 +19,19 @@ export interface AppRoutesProps {
   isAuthenticated?: boolean
   isAdmin?: boolean
   onLogout?: () => void
+  loginPage?: ReactNode
 }
 
 export function AppRoutes({
   isAuthenticated = false,
   isAdmin = false,
   onLogout,
+  loginPage = (
+    <PlaceholderPage
+      title="Sign in"
+      description="Sign in to your Evently account."
+    />
+  ),
 }: AppRoutesProps) {
   function customerPage(
     children: ReactNode,
@@ -83,12 +90,7 @@ export function AppRoutes({
 
       <Route
         path="/login"
-        element={guestPage(
-          <PlaceholderPage
-            title="Sign in"
-            description="Sign in to your Evently account."
-          />,
-        )}
+        element={guestPage(loginPage)}
       />
 
       <Route

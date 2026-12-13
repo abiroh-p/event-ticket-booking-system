@@ -303,3 +303,53 @@ describe('AuthenticatedApp', () => {
     ).not.toBeInTheDocument()
   })
 })
+
+describe('AuthenticatedApp login integration', () => {
+  beforeEach(() => {
+    sessionStorage.clear()
+    vi.resetAllMocks()
+  })
+
+  it('authenticates and redirects after successful login', async () => {
+    const user = userEvent.setup()
+
+    vi.mocked(authApi.login).mockResolvedValue(tokens)
+    vi.mocked(authApi.getProfile).mockResolvedValue(profile)
+
+    renderApplication('/login')
+
+    await screen.findByRole('heading', {
+      name: 'Sign in',
+    })
+
+    await user.type(
+      screen.getByLabelText(/^Email address\s*\*?$/i),
+      profile.email,
+    )
+
+    await user.type(
+      screen.getByLabelText(/^Password\s*\*?$/i),
+      'ExamplePassword123!',
+    )
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Sign in',
+      }),
+    )
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Upcoming events',
+      }),
+    ).toBeInTheDocument()
+
+    expect(tokenStorage.getTokens()).toEqual(tokens)
+
+    expect(
+      screen.getByRole('button', {
+        name: 'Sign out',
+      }),
+    ).toBeInTheDocument()
+  })
+})
