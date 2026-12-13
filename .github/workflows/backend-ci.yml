@@ -1,0 +1,101 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend quality gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      postgres:
+        image: postgres:17.12-alpine
+        env:
+          POSTGRES_DB: evently_ci
+          POSTGRES_USER: evently_ci
+          POSTGRES_PASSWORD: evently_ci_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U evently_ci -d evently_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DJANGO_DEBUG: "True"
+      DJANGO_SECRET_KEY: "ci-only-not-a-production-secret"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,testserver"
+      POSTGRES_DB: evently_ci
+      POSTGRES_USER: evently_ci
+      POSTGRES_PASSWORD: evently_ci_only
+      POSTGRES_HOST: "127.0.0.1"
+      POSTGRES_PORT: "5432"
+      POSTGRES_SSLMODE: disable
+      CORS_ALLOWED_ORIGINS: ""
+      CSRF_TRUSTED_ORIGINS: ""
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+        with:
+          version: "0.13.14"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      - name: Install Python
+        run: uv python install 3.13.18
+
+      - name: Install locked dependencies
+        run: uv sync --locked --python 3.13.18
+
+      - name: Verify dependency lock
+        run: uv lock --check
+
+      - name: Ruff lint
+        run: uv run --locked ruff check .
+
+      - name: Ruff formatting
+        run: uv run --locked ruff format --check .
+
+      - name: Django system checks
+        run: uv run --locked python manage.py check
+
+      - name: Check migration consistency
+        run: uv run --locked python manage.py makemigrations --check --dry-run
+
+      - name: Apply migrations
+        run: uv run --locked python manage.py migrate --noinput
+
+      - name: Run regression tests and coverage
+        run: |
+          uv run --locked pytest \
+            --cov \
+            --cov-branch \
+            --cov-report=term-missing \
+            --cov-fail-under=100
+
+      - name: Validate OpenAPI schema
+        run: |
+          uv run --locked python manage.py spectacular \
+            --file /tmp/evently-openapi.yaml \
+            --validate \
+            --fail-on-warn
