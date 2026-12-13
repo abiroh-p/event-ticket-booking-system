@@ -15,6 +15,8 @@ import { AuthenticatedApp } from './AuthenticatedApp'
 
 import { AuthProvider } from '../features/auth/AuthProvider'
 import { authApi } from '../lib/api/auth'
+import { eventsApi } from '../lib/api/events'
+import { makeEvent } from '../test/fixtures/events'
 import { tokenStorage } from '../lib/auth/tokenStorage'
 import { expireSession } from '../lib/auth/sessionRefresh'
 
@@ -26,6 +28,12 @@ vi.mock('../lib/api/auth', () => ({
     register: vi.fn(),
     refresh: vi.fn(),
     getProfile: vi.fn(),
+  },
+}))
+
+vi.mock('../lib/api/events', () => ({
+  eventsApi: {
+    list: vi.fn(),
   },
 }))
 
@@ -65,6 +73,7 @@ describe('AuthenticatedApp', () => {
   beforeEach(() => {
     sessionStorage.clear()
     vi.resetAllMocks()
+    vi.mocked(eventsApi.list).mockResolvedValue([makeEvent()])
 
     vi.mocked(authApi.getProfile).mockResolvedValue(profile)
   })
@@ -308,6 +317,7 @@ describe('AuthenticatedApp login integration', () => {
   beforeEach(() => {
     sessionStorage.clear()
     vi.resetAllMocks()
+    vi.mocked(eventsApi.list).mockResolvedValue([makeEvent()])
   })
 
   it('authenticates and redirects after successful login', async () => {
@@ -358,6 +368,7 @@ describe('AuthenticatedApp registration integration', () => {
   beforeEach(() => {
     sessionStorage.clear()
     vi.resetAllMocks()
+    vi.mocked(eventsApi.list).mockResolvedValue([makeEvent()])
   })
 
   it('registers a customer and redirects to login', async () => {
@@ -412,5 +423,35 @@ describe('AuthenticatedApp registration integration', () => {
     expect(authApi.register).toHaveBeenCalledTimes(1)
     expect(authApi.login).not.toHaveBeenCalled()
     expect(tokenStorage.getTokens()).toBeNull()
+  })
+})
+
+describe('AuthenticatedApp event catalogue integration', () => {
+  beforeEach(() => {
+    sessionStorage.clear()
+    vi.resetAllMocks()
+
+    vi.mocked(authApi.getProfile).mockResolvedValue(profile)
+    vi.mocked(eventsApi.list).mockResolvedValue([makeEvent()])
+  })
+
+  it('renders the functional catalogue after session restoration', async () => {
+    tokenStorage.setTokens(tokens)
+
+    renderApplication('/events')
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Technology Conference',
+      }),
+    ).toBeInTheDocument()
+
+    expect(eventsApi.list).toHaveBeenCalledWith(tokens.access)
+
+    expect(
+      screen.getByRole('button', {
+        name: 'Book tickets for Technology Conference',
+      }),
+    ).toBeEnabled()
   })
 })

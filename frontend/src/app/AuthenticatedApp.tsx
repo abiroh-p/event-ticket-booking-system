@@ -4,6 +4,8 @@ import { useAuth } from '../features/auth/AuthContext'
 import { LoginPage } from '../features/auth/LoginPage'
 import { RegisterPage } from '../features/auth/RegisterPage'
 
+import { EventsPage } from '../features/events/EventsPage'
+
 import { AppRoutes } from './AppRoutes'
 
 export function AuthenticatedApp() {
@@ -32,6 +34,7 @@ export function AuthenticatedApp() {
       onLogout={logout}
       loginPage={<LoginPage />}
       registerPage={<RegisterPage />}
+      eventsPage={<EventsPage />}
     />
   )
 }

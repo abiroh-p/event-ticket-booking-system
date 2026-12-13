@@ -1,0 +1,317 @@
+import { act, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { AxiosError } from 'axios'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { AppProviders } from '../../app/AppProviders'
+import { createQueryClient } from '../../app/queryClient'
+
+import { AuthContext } from '../auth/AuthContext'
+import type { AuthContextValue } from '../auth/AuthContext'
+
+import { eventsApi } from '../../lib/api/events'
+import { tokenStorage } from '../../lib/auth/tokenStorage'
+
+import { makeEvent } from '../../test/fixtures/events'
+import type { Event } from '../../types/api'
+
+import { EventsPage } from './EventsPage'
+
+vi.mock('../../lib/api/events', () => ({
+  eventsApi: {
+    list: vi.fn(),
+  },
+}))
+
+const auth: AuthContextValue = {
+  user: {
+    id: 1,
+    email: 'customer@example.com',
+    first_name: 'Test',
+    last_name: 'Customer',
+    is_staff: false,
+  },
+  isAuthenticated: true,
+  isAdmin: false,
+  isInitializing: false,
+  login: vi.fn(),
+  register: vi.fn(),
+  logout: vi.fn(),
+}
+
+function renderPage() {
+  const client = createQueryClient()
+
+  return render(
+    <AppProviders client={client}>
+      <AuthContext.Provider value={auth}>
+        <EventsPage />
+      </AuthContext.Provider>
+    </AppProviders>,
+  )
+}
+
+describe('EventsPage', () => {
+  beforeEach(() => {
+    vi.resetAllMocks()
+    sessionStorage.clear()
+
+    tokenStorage.setTokens({
+      access: 'access-token',
+      refresh: 'refresh-token',
+    })
+
+    vi.mocked(eventsApi.list).mockResolvedValue([
+      makeEvent(),
+    ])
+  })
+
+  it('renders the catalogue heading', () => {
+    renderPage()
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'Upcoming events',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('displays the initial loading state', async () => {
+    let resolveEvents!: (events: Event[]) => void
+
+    vi.mocked(eventsApi.list).mockImplementation(
+      () => new Promise<Event[]>((resolve) => {
+        resolveEvents = resolve
+      }),
+    )
+
+    renderPage()
+
+    expect(
+      screen.getByText('Loading events...'),
+    ).toBeInTheDocument()
+
+    await act(async () => {
+      resolveEvents([makeEvent()])
+    })
+
+    expect(
+      await screen.findByRole('article'),
+    ).toBeInTheDocument()
+  })
+
+  it('retrieves and displays backend events', async () => {
+    renderPage()
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Technology Conference',
+      }),
+    ).toBeInTheDocument()
+
+    expect(eventsApi.list).toHaveBeenCalledExactlyOnceWith(
+      'access-token',
+    )
+  })
+
+  it('displays a singular event count', async () => {
+    renderPage()
+
+    expect(
+      await screen.findByText('1 event found'),
+    ).toBeInTheDocument()
+  })
+
+  it('displays multiple events and their count', async () => {
+    vi.mocked(eventsApi.list).mockResolvedValue([
+      makeEvent({ id: 1, name: 'First event' }),
+      makeEvent({ id: 2, name: 'Second event' }),
+    ])
+
+    renderPage()
+
+    expect(
+      await screen.findByText('2 events found'),
+    ).toBeInTheDocument()
+
+    expect(screen.getAllByRole('article')).toHaveLength(2)
+  })
+
+  it('displays an empty state when no events exist', async () => {
+    vi.mocked(eventsApi.list).mockResolvedValue([])
+
+    renderPage()
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'No upcoming events',
+      }),
+    ).toBeInTheDocument()
+
+    expect(screen.queryByRole('article')).not.toBeInTheDocument()
+  })
+
+  it('displays normalized API errors', async () => {
+    vi.mocked(eventsApi.list).mockRejectedValue(
+      new AxiosError('Network error', 'ERR_NETWORK'),
+    )
+
+    renderPage()
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Unable to load events',
+      }),
+    ).toBeInTheDocument()
+
+    expect(
+      screen.getByText(
+        'Unable to connect. Please check your internet connection.',
+      ),
+    ).toBeInTheDocument()
+  })
+
+  it('allows retry after initial retrieval fails', async () => {
+    const user = userEvent.setup()
+
+    vi.mocked(eventsApi.list)
+      .mockRejectedValueOnce(new Error('Request failed'))
+      .mockResolvedValueOnce([makeEvent()])
+
+    renderPage()
+
+    await user.click(
+      await screen.findByRole('button', {
+        name: 'Try again',
+      }),
+    )
+
+    expect(
+      await screen.findByRole('article'),
+    ).toBeInTheDocument()
+
+    expect(eventsApi.list).toHaveBeenCalledTimes(2)
+  })
+
+  it('refreshes the displayed inventory', async () => {
+    const user = userEvent.setup()
+    renderPage()
+
+    await screen.findByText('100 seats available')
+
+    vi.mocked(eventsApi.list).mockResolvedValue([
+      makeEvent({ seats_available: 90 }),
+    ])
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Refresh events',
+      }),
+    )
+
+    expect(
+      await screen.findByText('90 seats available'),
+    ).toBeInTheDocument()
+
+    expect(eventsApi.list).toHaveBeenCalledTimes(2)
+  })
+
+  it('preserves existing data if refreshing fails', async () => {
+    const user = userEvent.setup()
+    renderPage()
+
+    await screen.findByRole('article')
+
+    vi.mocked(eventsApi.list).mockRejectedValue(
+      new Error('Refresh failed'),
+    )
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Refresh events',
+      }),
+    )
+
+    expect(
+      await screen.findByText(
+        'Unable to refresh events. Displayed availability may be outdated.',
+      ),
+    ).toBeInTheDocument()
+
+    expect(screen.getByRole('article')).toBeInTheDocument()
+  })
+
+  it('selects an available event', async () => {
+    const user = userEvent.setup()
+    renderPage()
+
+    await user.click(
+      await screen.findByRole('button', {
+        name: 'Book tickets for Technology Conference',
+      }),
+    )
+
+    expect(
+      screen.getByText('Selected event: Technology Conference'),
+    ).toBeInTheDocument()
+  })
+
+  it('allows the event selection to be dismissed', async () => {
+    const user = userEvent.setup()
+    renderPage()
+
+    await user.click(
+      await screen.findByRole('button', {
+        name: 'Book tickets for Technology Conference',
+      }),
+    )
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Dismiss selection',
+      }),
+    )
+
+    expect(
+      screen.queryByText('Selected event: Technology Conference'),
+    ).not.toBeInTheDocument()
+  })
+
+  it('prevents selecting sold-out events', async () => {
+    const user = userEvent.setup()
+
+    vi.mocked(eventsApi.list).mockResolvedValue([
+      makeEvent({ seats_available: 0 }),
+    ])
+
+    renderPage()
+
+    const button = await screen.findByRole('button', {
+      name: 'Book tickets for Technology Conference',
+    })
+
+    expect(button).toBeDisabled()
+
+    await user.click(button)
+
+    expect(
+      screen.queryByText('Selected event: Technology Conference'),
+    ).not.toBeInTheDocument()
+  })
+
+  it('prevents selecting past events', async () => {
+    vi.mocked(eventsApi.list).mockResolvedValue([
+      makeEvent({
+        starts_at: '2000-01-01T10:00:00Z',
+      }),
+    ])
+
+    renderPage()
+
+    expect(
+      await screen.findByRole('button', {
+        name: 'Book tickets for Technology Conference',
+      }),
+    ).toBeDisabled()
+  })
+})
