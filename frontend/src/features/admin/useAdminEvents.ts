@@ -5,6 +5,7 @@ import {
 
 import { eventsApi } from '../../lib/api/events'
 import { authenticatedRequest } from '../../lib/auth/authenticatedRequest'
+import { SessionExpiredError } from '../../lib/auth/sessionRefresh'
 import { eventKeys } from '../events/eventKeys'
 import { bookingKeys } from '../bookings/bookingKeys'
 
@@ -16,7 +17,14 @@ import type {
 export function useAdminEvents() {
   const client = useQueryClient()
 
-  async function synchronize() {
+  async function synchronize(
+    _data: unknown,
+    error: unknown,
+  ) {
+    if (error instanceof SessionExpiredError) {
+      return
+    }
+
     await Promise.all([
       client.invalidateQueries({
         queryKey: eventKeys.all,

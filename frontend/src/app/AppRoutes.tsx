@@ -39,21 +39,21 @@ export function AppRoutes({
   ),
   registerPage = (
     <PlaceholderPage
-            title="Create an account"
-            description="Join Evently to discover and book events."
-          />
+      title="Create an account"
+      description="Join Evently to discover and book events."
+    />
   ),
   eventsPage = (
     <PlaceholderPage
-            title="Upcoming events"
-            description="Discover your next great experience."
-          />
+      title="Upcoming events"
+      description="Discover your next great experience."
+    />
   ),
   bookingsPage = (
     <PlaceholderPage
-            title="My bookings"
-            description="View and manage your event tickets."
-          />
+      title="My bookings"
+      description="View and manage your event tickets."
+    />
   ),
   adminDashboardPage = (
     <PlaceholderPage

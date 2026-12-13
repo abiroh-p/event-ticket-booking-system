@@ -27,6 +27,12 @@ export default defineConfig(({ mode }) => {
 
       coverage: {
         provider: 'v8',
+        thresholds: {
+          statements: 95,
+          branches: 90,
+          functions: 95,
+          lines: 95,
+        },
         reporter: ['text', 'html', 'json'],
         include: ['src/**/*.{ts,tsx}'],
         exclude: [
