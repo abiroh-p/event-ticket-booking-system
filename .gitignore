@@ -39,3 +39,5 @@ Thumbs.db
 frontend/playwright-report/
 frontend/test-results/
 frontend/playwright/.auth/
+
+/backend/staticfiles/
