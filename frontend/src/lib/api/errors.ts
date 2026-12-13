@@ -1,5 +1,7 @@
 import axios from 'axios'
 
+import { SessionExpiredError } from '../auth/sessionRefresh'
+
 export type ApiErrorKind =
   | 'validation'
   | 'authentication'
@@ -115,6 +117,13 @@ function parseRetryAfter(value: unknown): number | undefined {
 export function normalizeApiError(
   error: unknown,
 ): NormalizedApiError {
+  if (error instanceof SessionExpiredError) {
+    return {
+      ...createError('authentication'),
+      message: error.message,
+    }
+  }
+
   if (!axios.isAxiosError(error)) {
     return createError('unknown')
   }

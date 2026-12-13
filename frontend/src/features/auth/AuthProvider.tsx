@@ -19,6 +19,8 @@ import type {
   UserProfile,
 } from '../../types/api'
 
+import { subscribeToSessionExpiry } from '../../lib/auth/sessionEvents'
+
 import { AuthContext } from './AuthContext'
 
 interface AuthProviderProps {
@@ -44,6 +46,10 @@ export function AuthProvider({
     setUser(null)
     setIsInitializing(false)
   }, [queryClient])
+
+  useEffect(() => {
+    return subscribeToSessionExpiry(logout)
+  }, [logout])
 
   useEffect(() => {
     const currentGeneration = ++generation.current

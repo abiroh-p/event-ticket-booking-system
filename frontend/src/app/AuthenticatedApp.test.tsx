@@ -1,0 +1,305 @@
+import { act, render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
+import {
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest'
+
+import { AppProviders } from './AppProviders'
+import { createQueryClient } from './queryClient'
+import { AuthenticatedApp } from './AuthenticatedApp'
+
+import { AuthProvider } from '../features/auth/AuthProvider'
+import { authApi } from '../lib/api/auth'
+import { tokenStorage } from '../lib/auth/tokenStorage'
+import { expireSession } from '../lib/auth/sessionRefresh'
+
+import type { UserProfile } from '../types/api'
+
+vi.mock('../lib/api/auth', () => ({
+  authApi: {
+    login: vi.fn(),
+    register: vi.fn(),
+    refresh: vi.fn(),
+    getProfile: vi.fn(),
+  },
+}))
+
+const tokens = {
+  access: 'access-token',
+  refresh: 'refresh-token',
+}
+
+const profile: UserProfile = {
+  id: 1,
+  email: 'customer@example.com',
+  first_name: 'Test',
+  last_name: 'Customer',
+  is_staff: false,
+}
+
+function renderApplication(path = '/') {
+  const client = createQueryClient()
+
+  const result = render(
+    <AppProviders client={client}>
+      <MemoryRouter initialEntries={[path]}>
+        <AuthProvider>
+          <AuthenticatedApp />
+        </AuthProvider>
+      </MemoryRouter>
+    </AppProviders>,
+  )
+
+  return {
+    ...result,
+    client,
+  }
+}
+
+describe('AuthenticatedApp', () => {
+  beforeEach(() => {
+    sessionStorage.clear()
+    vi.resetAllMocks()
+
+    vi.mocked(authApi.getProfile).mockResolvedValue(profile)
+  })
+
+  it('renders the public homepage without a session', async () => {
+    renderApplication()
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Event Ticket Booking System',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('redirects unauthenticated users from protected routes', async () => {
+    renderApplication('/events')
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Sign in',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('waits for session restoration before rendering protected routes', async () => {
+    tokenStorage.setTokens(tokens)
+
+    let resolveProfile!: (value: UserProfile) => void
+
+    vi.mocked(authApi.getProfile).mockImplementation(
+      () =>
+        new Promise<UserProfile>((resolve) => {
+          resolveProfile = resolve
+        }),
+    )
+
+    renderApplication('/events')
+
+    expect(
+      screen.getByText('Restoring your session...'),
+    ).toBeInTheDocument()
+
+    expect(
+      screen.queryByRole('heading', {
+        name: 'Sign in',
+      }),
+    ).not.toBeInTheDocument()
+
+    expect(
+      screen.queryByRole('heading', {
+        name: 'Upcoming events',
+      }),
+    ).not.toBeInTheDocument()
+
+    await act(async () => {
+      resolveProfile(profile)
+    })
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Upcoming events',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('restores access to personal booking history', async () => {
+    tokenStorage.setTokens(tokens)
+
+    renderApplication('/bookings')
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'My bookings',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('denies administrator routes to regular customers', async () => {
+    tokenStorage.setTokens(tokens)
+
+    renderApplication('/admin')
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Access denied',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('restores administrator access from the backend profile', async () => {
+    tokenStorage.setTokens(tokens)
+
+    vi.mocked(authApi.getProfile).mockResolvedValue({
+      ...profile,
+      is_staff: true,
+    })
+
+    renderApplication('/admin')
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Administration overview',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('redirects authenticated users away from login', async () => {
+    tokenStorage.setTokens(tokens)
+
+    renderApplication('/login')
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Upcoming events',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('redirects users after signing out', async () => {
+    const user = userEvent.setup()
+
+    tokenStorage.setTokens(tokens)
+
+    renderApplication('/events')
+
+    await screen.findByRole('heading', {
+      name: 'Upcoming events',
+    })
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Sign out',
+      }),
+    )
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Sign in',
+      }),
+    ).toBeInTheDocument()
+
+    expect(tokenStorage.getTokens()).toBeNull()
+  })
+
+  it('redirects protected pages when the session expires', async () => {
+    tokenStorage.setTokens(tokens)
+
+    renderApplication('/bookings')
+
+    await screen.findByRole('heading', {
+      name: 'My bookings',
+    })
+
+    act(() => {
+      expireSession(tokens.refresh)
+    })
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Sign in',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('removes cached private data when a session expires', async () => {
+    tokenStorage.setTokens(tokens)
+
+    const { client } = renderApplication('/bookings')
+
+    await screen.findByRole('heading', {
+      name: 'My bookings',
+    })
+
+    client.setQueryData(
+      ['bookings', profile.id],
+      [{ id: 1 }],
+    )
+
+    act(() => {
+      expireSession(tokens.refresh)
+    })
+
+    await waitFor(() => {
+      expect(
+        client.getQueryData(['bookings', profile.id]),
+      ).toBeUndefined()
+    })
+  })
+
+  it('redirects users when session restoration fails', async () => {
+    tokenStorage.setTokens(tokens)
+
+    vi.mocked(authApi.getProfile).mockRejectedValue(
+      new Error('Invalid session'),
+    )
+
+    renderApplication('/events')
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Sign in',
+      }),
+    ).toBeInTheDocument()
+
+    expect(tokenStorage.getTokens()).toBeNull()
+  })
+
+  it('removes administrator access when the session expires', async () => {
+    tokenStorage.setTokens(tokens)
+
+    vi.mocked(authApi.getProfile).mockResolvedValue({
+      ...profile,
+      is_staff: true,
+    })
+
+    renderApplication('/admin')
+
+    await screen.findByRole('heading', {
+      name: 'Administration overview',
+    })
+
+    act(() => {
+      expireSession(tokens.refresh)
+    })
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Sign in',
+      }),
+    ).toBeInTheDocument()
+
+    expect(
+      screen.queryByRole('navigation', {
+        name: 'Administration navigation',
+      }),
+    ).not.toBeInTheDocument()
+  })
+})

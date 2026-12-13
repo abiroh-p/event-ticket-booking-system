@@ -2,6 +2,7 @@ import axios from 'axios'
 
 import { tokenStorage } from './tokenStorage'
 import {
+  expireSession,
   refreshSession,
   SessionExpiredError,
 } from './sessionRefresh'
@@ -11,6 +12,12 @@ function isUnauthorized(error: unknown): boolean {
     axios.isAxiosError(error) &&
     error.response?.status === 401
   )
+}
+
+function assertCurrentSession(refreshToken: string): void {
+  if (tokenStorage.getRefreshToken() !== refreshToken) {
+    throw new SessionExpiredError()
+  }
 }
 
 export async function authenticatedRequest<T>(
@@ -23,7 +30,11 @@ export async function authenticatedRequest<T>(
   }
 
   try {
-    return await operation(tokens.access)
+    const result = await operation(tokens.access)
+
+    assertCurrentSession(tokens.refresh)
+
+    return result
   } catch (error) {
     if (!isUnauthorized(error)) {
       throw error
@@ -32,8 +43,6 @@ export async function authenticatedRequest<T>(
 
   const currentTokens = tokenStorage.getTokens()
 
-  // The original request must never be replayed under
-  // a different authenticated session.
   if (
     !currentTokens ||
     currentTokens.refresh !== tokens.refresh
@@ -41,16 +50,24 @@ export async function authenticatedRequest<T>(
     throw new SessionExpiredError()
   }
 
-  // Another request may already have refreshed the token.
   const accessToken =
     currentTokens.access !== tokens.access
       ? currentTokens.access
       : await refreshSession()
 
-  if (tokenStorage.getRefreshToken() !== tokens.refresh) {
-    throw new SessionExpiredError()
-  }
+  assertCurrentSession(tokens.refresh)
 
-  // Retry at most once.
-  return operation(accessToken)
+  try {
+    const result = await operation(accessToken)
+
+    assertCurrentSession(tokens.refresh)
+
+    return result
+  } catch (error) {
+    if (isUnauthorized(error)) {
+      expireSession(tokens.refresh)
+    }
+
+    throw error
+  }
 }
