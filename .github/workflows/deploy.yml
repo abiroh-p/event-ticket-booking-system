@@ -1,0 +1,222 @@
+name: Production Deployment
+
+on:
+  workflow_run:
+    workflows: ["Backend CI", "Frontend CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: evently-production
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify CI quality gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (
+        github.event_name == 'workflow_dispatch' ||
+        (
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event == 'push' &&
+          github.event.workflow_run.head_repository.full_name == github.repository
+        )
+      )
+
+    outputs:
+      ready: ${{ steps.gate.outputs.ready }}
+      sha: ${{ steps.gate.outputs.sha }}
+
+    steps:
+      - name: Verify successful CI for current main
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          set -euo pipefail
+
+          echo "ready=false" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+          HEAD_SHA="$(gh api "repos/$REPO/commits/main" --jq '.sha')"
+
+          if [ "$HEAD_SHA" != "$SHA" ]; then
+            echo "Skipping outdated commit."
+            exit 0
+          fi
+
+          for workflow in backend-ci.yml frontend-ci.yml; do
+            RESULT="$(gh api \
+              "repos/$REPO/actions/workflows/$workflow/runs?branch=main&event=push&head_sha=$SHA&per_page=1" \
+              --jq '.workflow_runs[0].conclusion // "pending"')"
+
+            echo "$workflow: $RESULT"
+
+            if [ "$RESULT" != "success" ]; then
+              echo "Required CI checks have not passed."
+              exit 0
+            fi
+          done
+
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "PASS: Both CI quality gates satisfied."
+
+  package:
+    name: Package production artifacts
+    needs: verify
+    if: needs.verify.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout verified commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.verify.outputs.sha }}
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "24.24.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Set up npm
+        run: npm install --global npm@11.21.3
+
+      - name: Package backend
+        run: |
+          mkdir -p deployment
+          git archive \
+            --format=zip \
+            --output=deployment/backend.zip \
+            HEAD:backend
+
+          unzip -t deployment/backend.zip
+
+      - name: Build frontend
+        working-directory: frontend
+        env:
+          VITE_API_BASE_URL: https://evently-api-3b26bf.azurewebsites.net/api
+        run: |
+          npm ci
+          npm run build
+          test -f dist/index.html
+          test -f dist/staticwebapp.config.json
+          grep -lF "$VITE_API_BASE_URL" dist/assets/*.js
+
+      - name: Upload backend artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: backend-production
+          path: deployment/backend.zip
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload frontend artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: frontend-production
+          path: frontend/dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Deploy production application
+    needs: [verify, package]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Verify commit is still current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ needs.verify.outputs.sha }}
+        run: |
+          HEAD_SHA="$(gh api "repos/$REPO/commits/main" --jq '.sha')"
+          test "$HEAD_SHA" = "$SHA"
+
+      - name: Download backend artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: backend-production
+          path: deployment/backend
+
+      - name: Download frontend artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: frontend-production
+          path: deployment/frontend
+
+      - name: Authenticate to Azure using OIDC
+        uses: Azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy Django backend
+        run: |
+          az webapp deploy \
+            --resource-group evently-rg \
+            --name evently-api-3b26bf \
+            --src-path deployment/backend/backend.zip \
+            --type zip
+
+      - name: Verify backend availability
+        run: |
+          curl --fail --silent --show-error \
+            --retry 10 --retry-delay 15 \
+            --retry-all-errors --max-time 60 \
+            https://evently-api-3b26bf.azurewebsites.net/api/schema/ \
+            --output /dev/null
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "24.24.0"
+
+      - name: Deploy React frontend
+        env:
+          SWA_CLI_DEPLOYMENT_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+        run: |
+          npx --yes @azure/static-web-apps-cli@2.1.0 \
+            deploy ./deployment/frontend --env production
+
+      - name: Verify frontend availability
+        run: |
+          curl --fail --silent --show-error \
+            --retry 10 --retry-delay 10 \
+            --retry-all-errors --max-time 30 \
+            https://yellow-bay-04f8bb400.3.azurestaticapps.net/events \
+            --output /dev/null
+
+      - name: Deployment summary
+        env:
+          SHA: ${{ needs.verify.outputs.sha }}
+        run: |
+          {
+            echo "## Evently production deployment"
+            echo ""
+            echo "- Commit: $SHA"
+            echo "- Backend: https://evently-api-3b26bf.azurewebsites.net"
+            echo "- Frontend: https://yellow-bay-04f8bb400.3.azurestaticapps.net"
+            echo "- Status: Deployment successful"
+          } >> "$GITHUB_STEP_SUMMARY"
