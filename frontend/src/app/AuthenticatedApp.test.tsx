@@ -500,3 +500,77 @@ describe('AuthenticatedApp booking history integration', () => {
     ).toBeEnabled()
   })
 })
+
+describe('AuthenticatedApp administrator integration', () => {
+  beforeEach(() => {
+    sessionStorage.clear()
+    vi.resetAllMocks()
+
+    vi.mocked(eventsApi.list).mockResolvedValue([
+      makeEvent(),
+    ])
+  })
+
+  it('loads the real administrator event management page', async () => {
+    vi.mocked(authApi.getProfile).mockResolvedValue({
+      ...profile,
+      is_staff: true,
+    })
+
+    tokenStorage.setTokens(tokens)
+
+    renderApplication('/admin/events')
+
+    expect(
+      await screen.findByRole('button', {
+        name: 'Create event',
+      }),
+    ).toBeInTheDocument()
+
+    expect(
+      await screen.findByRole('button', {
+        name: 'Edit Technology Conference',
+      }),
+    ).toBeInTheDocument()
+  })
+
+  it('loads the functional administrator dashboard', async () => {
+    vi.mocked(authApi.getProfile).mockResolvedValue({
+      ...profile,
+      is_staff: true,
+    })
+
+    tokenStorage.setTokens(tokens)
+
+    renderApplication('/admin')
+
+    expect(
+      await screen.findByText('Available seats'),
+    ).toBeInTheDocument()
+  })
+
+  it('does not expose event management to customers', async () => {
+    vi.mocked(authApi.getProfile).mockResolvedValue({
+      ...profile,
+      is_staff: false,
+    })
+
+    tokenStorage.setTokens(tokens)
+
+    renderApplication('/admin/events')
+
+    expect(
+      await screen.findByRole('heading', {
+        name: /access denied/i,
+      }),
+    ).toBeInTheDocument()
+
+    expect(
+      screen.queryByRole('button', {
+        name: 'Create event',
+      }),
+    ).not.toBeInTheDocument()
+
+    expect(eventsApi.list).not.toHaveBeenCalled()
+  })
+})

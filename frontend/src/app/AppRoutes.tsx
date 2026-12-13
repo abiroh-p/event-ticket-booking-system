@@ -23,6 +23,8 @@ export interface AppRoutesProps {
   registerPage?: ReactNode
   eventsPage?: ReactNode
   bookingsPage?: ReactNode
+  adminEventsPage?: ReactNode
+  adminDashboardPage?: ReactNode
 }
 
 export function AppRoutes({
@@ -52,6 +54,18 @@ export function AppRoutes({
             title="My bookings"
             description="View and manage your event tickets."
           />
+  ),
+  adminDashboardPage = (
+    <PlaceholderPage
+      title="Administration overview"
+      description="Monitor upcoming events and ticket availability."
+    />
+  ),
+  adminEventsPage = (
+    <PlaceholderPage
+      title="Manage events"
+      description="Create, update and manage upcoming events."
+    />
   ),
 }: AppRoutesProps) {
   function customerPage(
@@ -136,20 +150,14 @@ export function AppRoutes({
       <Route
         path="/admin"
         element={administratorPage(
-          <PlaceholderPage
-            title="Administration overview"
-            description="Manage Evently events and ticket inventory."
-          />,
+          adminDashboardPage,
         )}
       />
 
       <Route
         path="/admin/events"
         element={administratorPage(
-          <PlaceholderPage
-            title="Manage events"
-            description="Create, update and manage events."
-          />,
+          adminEventsPage,
         )}
       />
 

@@ -8,6 +8,11 @@ import { EventsPage } from '../features/events/EventsPage'
 
 import { MyBookingsPage } from '../features/bookings/MyBookingsPage'
 
+
+
+
+import { AdminDashboardPage } from '../features/admin/AdminDashboardPage'
+import { AdminEventsPage } from '../features/admin/AdminEventsPage'
 import { AppRoutes } from './AppRoutes'
 
 export function AuthenticatedApp() {
@@ -38,6 +43,8 @@ export function AuthenticatedApp() {
       registerPage={<RegisterPage />}
       eventsPage={<EventsPage />}
       bookingsPage={<MyBookingsPage />}
+      adminEventsPage={<AdminEventsPage />}
+      adminDashboardPage={<AdminDashboardPage />}
     />
   )
 }
