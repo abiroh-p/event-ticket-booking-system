@@ -136,7 +136,7 @@ export function EventCard({
           <Button
             className="mt-4 w-full"
             disabled={!bookable}
-            aria-label={`Book tickets for ${event.name}`}
+            aria-label={`${availability === 'sold_out' ? 'Sold out' : availability === 'past' ? 'Event started' : 'Book tickets'} for ${event.name}`}
             onClick={() => {
               if (canBookEvent(event)) {
                 onBook(event)

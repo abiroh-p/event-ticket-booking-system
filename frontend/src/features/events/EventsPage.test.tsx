@@ -299,7 +299,7 @@ describe('EventsPage', () => {
     renderPage()
 
     const button = await screen.findByRole('button', {
-      name: 'Book tickets for Technology Conference',
+      name: 'Sold out for Technology Conference',
     })
 
     expect(button).toBeDisabled()
@@ -322,7 +322,7 @@ describe('EventsPage', () => {
 
     expect(
       await screen.findByRole('button', {
-        name: 'Book tickets for Technology Conference',
+        name: 'Event started for Technology Conference',
       }),
     ).toBeDisabled()
   })
