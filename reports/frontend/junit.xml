@@ -1,0 +1,1761 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="829" failures="0" errors="0" time="26.379753963">
+    <testsuite name="src/App.test.tsx" timestamp="2026-12-13T04:41:49.299Z" hostname="codespaces-e60284" tests="4" failures="0" errors="0" skipped="0" time="0.203178793">
+        <testcase classname="src/App.test.tsx" name="Application foundation &gt; renders the application heading" time="0.135341972">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="Application foundation &gt; provides an accessible main content landmark" time="0.017834609">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="Application foundation &gt; describes the application purpose" time="0.022122863">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="Application foundation &gt; does not render the default Vite counter" time="0.017709015">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/AppProviders.test.tsx" timestamp="2026-12-13T04:41:49.301Z" hostname="codespaces-e60284" tests="4" failures="0" errors="0" skipped="0" time="0.143223416">
+        <testcase classname="src/app/AppProviders.test.tsx" name="AppProviders &gt; renders its children" time="0.11812714">
+        </testcase>
+        <testcase classname="src/app/AppProviders.test.tsx" name="AppProviders &gt; provides the shared query client by default" time="0.005809724">
+        </testcase>
+        <testcase classname="src/app/AppProviders.test.tsx" name="AppProviders &gt; supports an isolated custom query client" time="0.003318705">
+        </testcase>
+        <testcase classname="src/app/AppProviders.test.tsx" name="AppProviders &gt; makes cached data available to children" time="0.004269259">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/AppRoutes.test.tsx" timestamp="2026-12-13T04:41:49.303Z" hostname="codespaces-e60284" tests="21" failures="0" errors="0" skipped="0" time="0.550565347">
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; renders the homepage" time="0.18580828">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; renders the customer layout on the homepage" time="0.031651692">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; provides exactly one main landmark" time="0.016227911">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; renders the login page" time="0.013033828">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; renders the registration page" time="0.018297483">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; redirects unauthenticated users from events to login" time="0.020724814">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; renders events for authenticated users" time="0.029046203">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; redirects unauthenticated users from bookings to login" time="0.011652991">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; renders bookings for authenticated users" time="0.01015223">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; redirects unauthenticated administrators to login" time="0.009349321">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; denies administrator access to regular customers" time="0.009091159">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; renders the administrator dashboard for administrators" time="0.011096102">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; uses the administrator layout for administration pages" time="0.012794562">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; renders administrator event management" time="0.009318534">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; protects the administrator event management route" time="0.008197844">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; renders a not-found page for unknown routes" time="0.008360275">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; allows navigation from the not-found page to home" time="0.058032156">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; redirects authenticated users away from login" time="0.014944277">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; redirects authenticated users away from registration" time="0.011542033">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; forwards logout interactions through customer routes" time="0.033529191">
+        </testcase>
+        <testcase classname="src/app/AppRoutes.test.tsx" name="AppRoutes &gt; forwards logout interactions through administrator routes" time="0.017531243">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/AuthenticatedApp.test.tsx" timestamp="2026-12-13T04:41:49.315Z" hostname="codespaces-e60284" tests="19" failures="0" errors="0" skipped="0" time="1.43622674">
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp &gt; renders the public homepage without a session" time="0.159796488">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp &gt; redirects unauthenticated users from protected routes" time="0.043920307">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp &gt; waits for session restoration before rendering protected routes" time="0.092930118">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp &gt; restores access to personal booking history" time="0.029213739">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp &gt; denies administrator routes to regular customers" time="0.03328054">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp &gt; restores administrator access from the backend profile" time="0.020335748">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp &gt; redirects authenticated users away from login" time="0.021688904">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp &gt; redirects users after signing out" time="0.091631637">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp &gt; redirects protected pages when the session expires" time="0.034947161">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp &gt; removes cached private data when a session expires" time="0.022237014">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp &gt; redirects users when session restoration fails" time="0.01875678">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp &gt; removes administrator access when the session expires" time="0.043175422">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp login integration &gt; authenticates and redirects after successful login" time="0.306344154">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp registration integration &gt; registers a customer and redirects to login" time="0.325842103">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp event catalogue integration &gt; renders the functional catalogue after session restoration" time="0.050187024">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp booking history integration &gt; loads personal booking history after session restoration" time="0.043558414">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp administrator integration &gt; loads the real administrator event management page" time="0.037793854">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp administrator integration &gt; loads the functional administrator dashboard" time="0.031538111">
+        </testcase>
+        <testcase classname="src/app/AuthenticatedApp.test.tsx" name="AuthenticatedApp administrator integration &gt; does not expose event management to customers" time="0.017842094">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/queryClient.test.ts" timestamp="2026-12-13T04:41:49.323Z" hostname="codespaces-e60284" tests="13" failures="0" errors="0" skipped="0" time="0.022424867">
+        <testcase classname="src/app/queryClient.test.ts" name="createQueryClient &gt; creates a QueryClient instance" time="0.00242718">
+        </testcase>
+        <testcase classname="src/app/queryClient.test.ts" name="createQueryClient &gt; creates independent client instances" time="0.001297973">
+        </testcase>
+        <testcase classname="src/app/queryClient.test.ts" name="createQueryClient &gt; configures query freshness" time="0.000254154">
+        </testcase>
+        <testcase classname="src/app/queryClient.test.ts" name="createQueryClient &gt; configures cache garbage collection" time="0.000316291">
+        </testcase>
+        <testcase classname="src/app/queryClient.test.ts" name="createQueryClient &gt; disables automatic query retries" time="0.000253253">
+        </testcase>
+        <testcase classname="src/app/queryClient.test.ts" name="createQueryClient &gt; disables automatic mutation retries" time="0.000240529">
+        </testcase>
+        <testcase classname="src/app/queryClient.test.ts" name="createQueryClient &gt; disables automatic window-focus refetching" time="0.00023583">
+        </testcase>
+        <testcase classname="src/app/queryClient.test.ts" name="createQueryClient &gt; enables refetching after reconnection" time="0.000196136">
+        </testcase>
+        <testcase classname="src/app/queryClient.test.ts" name="createQueryClient &gt; exports the shared application query client" time="0.00029458">
+        </testcase>
+        <testcase classname="src/app/queryClient.test.ts" name="createQueryClient &gt; isolates cached data between instances" time="0.00193412">
+        </testcase>
+        <testcase classname="src/app/queryClient.test.ts" name="createQueryClient &gt; reuses fresh cached query data" time="0.002462106">
+        </testcase>
+        <testcase classname="src/app/queryClient.test.ts" name="createQueryClient &gt; does not retry failed queries" time="0.002261953">
+        </testcase>
+        <testcase classname="src/app/queryClient.test.ts" name="createQueryClient &gt; clears cached data when requested" time="0.000259174">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/layout/AdminLayout.test.tsx" timestamp="2026-12-13T04:41:49.328Z" hostname="codespaces-e60284" tests="27" failures="0" errors="0" skipped="0" time="0.905401853">
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; renders an accessible header" time="0.117539503">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; renders the Evently brand" time="0.021983253">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; identifies the administration portal" time="0.015596829">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; provides an accessible administrator navigation landmark" time="0.035147525">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; provides exactly one main landmark" time="0.017539298">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; renders page content within the main landmark" time="0.042885902">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; provides dashboard navigation" time="0.031532848">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; provides event management navigation" time="0.062609554">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; provides navigation back to the customer portal" time="0.016694621">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; marks the dashboard link as active" time="0.019160734">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; marks event management as active without activating overview" time="0.024373905">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; keeps event management active on nested routes" time="0.053217693">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; navigates to the event management page" time="0.084349713">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; renders sign out when a logout handler is supplied" time="0.021474704">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; calls the logout handler" time="0.03028547">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; does not render a non-functional logout button" time="0.011377533">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; provides an accessible skip link" time="0.024538235">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; moves focus to main content using the skip link" time="0.027684374">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; provides a collapsed mobile sidebar toggle" time="0.013146348">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; associates the toggle with the sidebar navigation" time="0.012005399">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; opens the mobile sidebar" time="0.030588495">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; closes the mobile sidebar using the toggle" time="0.027963926">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; closes the sidebar when Escape is pressed" time="0.032394025">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; closes the sidebar after navigation" time="0.043157656">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; closes the sidebar after signing out" time="0.039157921">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; hides the collapsed sidebar on mobile" time="0.012558972">
+        </testcase>
+        <testcase classname="src/components/layout/AdminLayout.test.tsx" name="AdminLayout &gt; displays the expanded mobile sidebar" time="0.025303898">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/layout/Brand.test.tsx" timestamp="2026-12-13T04:41:49.337Z" hostname="codespaces-e60284" tests="10" failures="0" errors="0" skipped="0" time="0.249600234">
+        <testcase classname="src/components/layout/Brand.test.tsx" name="Brand &gt; renders the Evently brand name" time="0.040553344">
+        </testcase>
+        <testcase classname="src/components/layout/Brand.test.tsx" name="Brand &gt; provides an accessible homepage link" time="0.069569325">
+        </testcase>
+        <testcase classname="src/components/layout/Brand.test.tsx" name="Brand &gt; links to the application homepage" time="0.005883241">
+        </testcase>
+        <testcase classname="src/components/layout/Brand.test.tsx" name="Brand &gt; navigates to the homepage when activated" time="0.062688702">
+        </testcase>
+        <testcase classname="src/components/layout/Brand.test.tsx" name="Brand &gt; renders a decorative brand icon" time="0.004424098">
+        </testcase>
+        <testcase classname="src/components/layout/Brand.test.tsx" name="Brand &gt; supports an icon-only presentation" time="0.005315521">
+        </testcase>
+        <testcase classname="src/components/layout/Brand.test.tsx" name="Brand &gt; preserves the brand name for the small size" time="0.004417425">
+        </testcase>
+        <testcase classname="src/components/layout/Brand.test.tsx" name="Brand &gt; preserves the brand name for the large size" time="0.004356892">
+        </testcase>
+        <testcase classname="src/components/layout/Brand.test.tsx" name="Brand &gt; supports additional class names" time="0.013098162">
+        </testcase>
+        <testcase classname="src/components/layout/Brand.test.tsx" name="Brand &gt; supports keyboard navigation" time="0.024801323">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/layout/CustomerHeader.mobile.test.tsx" timestamp="2026-12-13T04:41:49.340Z" hostname="codespaces-e60284" tests="14" failures="0" errors="0" skipped="0" time="0.635071622">
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; renders an accessible menu toggle" time="0.124788103">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; starts with the mobile menu collapsed" time="0.010403469">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; associates the toggle with the navigation" time="0.015810622">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; opens the mobile navigation" time="0.057858859">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; closes the menu when the toggle is activated again" time="0.034340168">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; closes the menu after selecting a navigation link" time="0.039128352">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; closes the menu when Escape is pressed" time="0.038067123">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; returns focus to the toggle when Escape is pressed" time="0.046650479">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; supports keyboard activation of the menu toggle" time="0.060259815">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; preserves authenticated navigation in the mobile menu" time="0.034847615">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; preserves administrator navigation in the mobile menu" time="0.031816798">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; closes the mobile menu after signing out" time="0.087523938">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; hides collapsed navigation on mobile through responsive classes" time="0.011141416">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.mobile.test.tsx" name="CustomerHeader mobile navigation &gt; displays expanded navigation through responsive classes" time="0.021941254">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/layout/CustomerHeader.test.tsx" timestamp="2026-12-13T04:41:49.344Z" hostname="codespaces-e60284" tests="21" failures="0" errors="0" skipped="0" time="0.406649761">
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; renders a semantic header landmark" time="0.116612266">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; renders the Evently homepage link" time="0.018497156">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; provides an accessible navigation landmark" time="0.013768049">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; provides an explore events link" time="0.013225336">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; provides sign-in navigation for guests" time="0.021286589">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; provides registration navigation for guests" time="0.01587435">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; does not show bookings navigation to guests" time="0.011867692">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; does not show administrator navigation to guests" time="0.010021055">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; does not show sign out to guests" time="0.009760632">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; provides bookings navigation to authenticated customers" time="0.007091413">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; hides sign-in navigation for authenticated customers" time="0.02969094">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; hides registration navigation for authenticated customers" time="0.006473173">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; provides a sign-out button when a logout handler is available" time="0.007520798">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; calls the logout handler when sign out is activated" time="0.033420063">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; does not render a non-functional sign-out button" time="0.007761855">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; hides administrator navigation from regular customers" time="0.006286915">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; provides administrator navigation to authenticated admins" time="0.006161711">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; requires authentication before showing administrator navigation" time="0.007636805">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; marks the current navigation link as active" time="0.00693746">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; does not mark unrelated navigation links as active" time="0.007562185">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerHeader.test.tsx" name="CustomerHeader &gt; navigates to the events page when activated" time="0.036767458">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/layout/CustomerLayout.test.tsx" timestamp="2026-12-13T04:41:49.351Z" hostname="codespaces-e60284" tests="18" failures="0" errors="0" skipped="0" time="0.403486216">
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; renders the customer header" time="0.117236587">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; renders the footer" time="0.013281368">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; provides exactly one main landmark" time="0.015182338">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; renders page content inside the main landmark" time="0.018324133">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; renders the header before the main content" time="0.015775386">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; renders the footer after the main content" time="0.013728074">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; provides guest navigation by default" time="0.017175498">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; forwards authenticated state to the header" time="0.029636478">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; forwards administrator state to the header" time="0.011253087">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; forwards logout interactions" time="0.043216642">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; provides a skip-to-content link" time="0.012642527">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; makes the skip link the first keyboard focus target" time="0.017441479">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; moves keyboard focus to main content using the skip link" time="0.019547954">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; supports a narrow page container" time="0.010795744">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; uses the standard page container by default" time="0.007720341">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; supports full-width page content" time="0.006639853">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; allows main content to fill the available vertical space" time="0.008695781">
+        </testcase>
+        <testcase classname="src/components/layout/CustomerLayout.test.tsx" name="CustomerLayout &gt; supports additional content styling" time="0.010808355">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/layout/Footer.test.tsx" timestamp="2026-12-13T04:41:49.357Z" hostname="codespaces-e60284" tests="8" failures="0" errors="0" skipped="0" time="0.236994805">
+        <testcase classname="src/components/layout/Footer.test.tsx" name="Footer &gt; renders a semantic footer landmark" time="0.105870943">
+        </testcase>
+        <testcase classname="src/components/layout/Footer.test.tsx" name="Footer &gt; renders the Evently brand" time="0.012673425">
+        </testcase>
+        <testcase classname="src/components/layout/Footer.test.tsx" name="Footer &gt; renders the brand tagline" time="0.008974422">
+        </testcase>
+        <testcase classname="src/components/layout/Footer.test.tsx" name="Footer &gt; renders the current copyright year" time="0.005160035">
+        </testcase>
+        <testcase classname="src/components/layout/Footer.test.tsx" name="Footer &gt; provides an accessible footer navigation landmark" time="0.022149633">
+        </testcase>
+        <testcase classname="src/components/layout/Footer.test.tsx" name="Footer &gt; provides an events navigation link" time="0.007598533">
+        </testcase>
+        <testcase classname="src/components/layout/Footer.test.tsx" name="Footer &gt; navigates to the events page" time="0.057178186">
+        </testcase>
+        <testcase classname="src/components/layout/Footer.test.tsx" name="Footer &gt; does not expose administrator navigation" time="0.006900601">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/layout/PageContainer.test.tsx" timestamp="2026-12-13T04:41:49.359Z" hostname="codespaces-e60284" tests="10" failures="0" errors="0" skipped="0" time="0.146384213">
+        <testcase classname="src/components/layout/PageContainer.test.tsx" name="PageContainer &gt; renders its children" time="0.105024423">
+        </testcase>
+        <testcase classname="src/components/layout/PageContainer.test.tsx" name="PageContainer &gt; supports multiple children" time="0.008085833">
+        </testcase>
+        <testcase classname="src/components/layout/PageContainer.test.tsx" name="PageContainer &gt; supports additional class names" time="0.002891016">
+        </testcase>
+        <testcase classname="src/components/layout/PageContainer.test.tsx" name="PageContainer &gt; uses the standard content width by default" time="0.002264297">
+        </testcase>
+        <testcase classname="src/components/layout/PageContainer.test.tsx" name="PageContainer &gt; supports a narrow content width" time="0.002257955">
+        </testcase>
+        <testcase classname="src/components/layout/PageContainer.test.tsx" name="PageContainer &gt; supports full-width content" time="0.001842479">
+        </testcase>
+        <testcase classname="src/components/layout/PageContainer.test.tsx" name="PageContainer &gt; provides responsive horizontal padding" time="0.002283182">
+        </testcase>
+        <testcase classname="src/components/layout/PageContainer.test.tsx" name="PageContainer &gt; centers its content horizontally" time="0.00154336">
+        </testcase>
+        <testcase classname="src/components/layout/PageContainer.test.tsx" name="PageContainer &gt; does not introduce a duplicate main landmark" time="0.007097879">
+        </testcase>
+        <testcase classname="src/components/layout/PageContainer.test.tsx" name="PageContainer &gt; forwards native container attributes" time="0.002819963">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/ui/Button.test.tsx" timestamp="2026-12-13T04:41:49.363Z" hostname="codespaces-e60284" tests="14" failures="0" errors="0" skipped="0" time="0.302247593">
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; renders an accessible native button" time="0.099972674">
+        </testcase>
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; calls the click handler when activated" time="0.049408546">
+        </testcase>
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; prevents interaction when disabled" time="0.016560558">
+        </testcase>
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; prevents interaction while loading" time="0.023771942">
+        </testcase>
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; communicates its loading state to assistive technology" time="0.01252585">
+        </testcase>
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; does not report a busy state when not loading" time="0.004064066">
+        </testcase>
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; defaults to type button instead of submit" time="0.003356004">
+        </testcase>
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; supports an explicit submit type" time="0.002901024">
+        </testcase>
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; does not accidentally submit a parent form" time="0.024649362">
+        </testcase>
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; submits a parent form when configured as submit" time="0.012360221">
+        </testcase>
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; forwards accessible native attributes" time="0.00294643">
+        </testcase>
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; supports additional class names" time="0.00578046">
+        </testcase>
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; supports keyboard activation" time="0.02012821">
+        </testcase>
+        <testcase classname="src/components/ui/Button.test.tsx" name="Button &gt; does not accept keyboard focus when disabled" time="0.007952614">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/ui/Dialog.test.tsx" timestamp="2026-12-13T04:41:49.367Z" hostname="codespaces-e60284" tests="8" failures="0" errors="0" skipped="0" time="0.211468986">
+        <testcase classname="src/components/ui/Dialog.test.tsx" name="Dialog &gt; opens a named modal dialog" time="0.11708759">
+        </testcase>
+        <testcase classname="src/components/ui/Dialog.test.tsx" name="Dialog &gt; provides an accessible description" time="0.014236563">
+        </testcase>
+        <testcase classname="src/components/ui/Dialog.test.tsx" name="Dialog &gt; renders its children" time="0.009882576">
+        </testcase>
+        <testcase classname="src/components/ui/Dialog.test.tsx" name="Dialog &gt; notifies the parent when closed" time="0.03572389">
+        </testcase>
+        <testcase classname="src/components/ui/Dialog.test.tsx" name="Dialog &gt; handles the native Escape cancellation event" time="0.007536317">
+        </testcase>
+        <testcase classname="src/components/ui/Dialog.test.tsx" name="Dialog &gt; disables closing while busy" time="0.006067596">
+        </testcase>
+        <testcase classname="src/components/ui/Dialog.test.tsx" name="Dialog &gt; prevents Escape dismissal while busy" time="0.006272388">
+        </testcase>
+        <testcase classname="src/components/ui/Dialog.test.tsx" name="Dialog &gt; restores focus after unmounting" time="0.004513234">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/ui/EmptyState.test.tsx" timestamp="2026-12-13T04:41:49.370Z" hostname="codespaces-e60284" tests="13" failures="0" errors="0" skipped="0" time="0.227018411">
+        <testcase classname="src/components/ui/EmptyState.test.tsx" name="EmptyState &gt; renders the provided title" time="0.046950705">
+        </testcase>
+        <testcase classname="src/components/ui/EmptyState.test.tsx" name="EmptyState &gt; renders an accessible heading" time="0.075218128">
+        </testcase>
+        <testcase classname="src/components/ui/EmptyState.test.tsx" name="EmptyState &gt; renders an optional description" time="0.007306317">
+        </testcase>
+        <testcase classname="src/components/ui/EmptyState.test.tsx" name="EmptyState &gt; provides an accessible named region" time="0.007487827">
+        </testcase>
+        <testcase classname="src/components/ui/EmptyState.test.tsx" name="EmptyState &gt; renders an action when label and handler are provided" time="0.009660452">
+        </testcase>
+        <testcase classname="src/components/ui/EmptyState.test.tsx" name="EmptyState &gt; calls the action handler when activated" time="0.03890095">
+        </testcase>
+        <testcase classname="src/components/ui/EmptyState.test.tsx" name="EmptyState &gt; does not render an action by default" time="0.00345529">
+        </testcase>
+        <testcase classname="src/components/ui/EmptyState.test.tsx" name="EmptyState &gt; does not render an action without a handler" time="0.00278587">
+        </testcase>
+        <testcase classname="src/components/ui/EmptyState.test.tsx" name="EmptyState &gt; does not render an action without a label" time="0.003044412">
+        </testcase>
+        <testcase classname="src/components/ui/EmptyState.test.tsx" name="EmptyState &gt; renders a decorative default icon" time="0.003102">
+        </testcase>
+        <testcase classname="src/components/ui/EmptyState.test.tsx" name="EmptyState &gt; supports a custom decorative icon" time="0.004509828">
+        </testcase>
+        <testcase classname="src/components/ui/EmptyState.test.tsx" name="EmptyState &gt; supports additional class names" time="0.004273968">
+        </testcase>
+        <testcase classname="src/components/ui/EmptyState.test.tsx" name="EmptyState &gt; supports multiple independently named empty states" time="0.008937973">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/ui/ErrorState.test.tsx" timestamp="2026-12-13T04:41:49.374Z" hostname="codespaces-e60284" tests="16" failures="0" errors="0" skipped="0" time="0.276869771">
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; renders a default error title" time="0.035929517">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; supports a custom error title" time="0.004546616">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; renders an accessible error heading" time="0.08693599">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; renders a default error description" time="0.004352705">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; supports a contextual error description" time="0.004580419">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; communicates error messages through an alert region" time="0.005447969">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; does not render retry when no handler is supplied" time="0.004761528">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; renders a retry button when a handler is provided" time="0.00809185">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; supports a custom retry label" time="0.006379167">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; calls the retry handler when activated" time="0.050920976">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; prevents repeated retries while retrying" time="0.016970696">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; communicates the retry loading state" time="0.007877343">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; enables retry again after loading completes" time="0.012838524">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; renders a decorative error icon" time="0.003468083">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; supports additional class names" time="0.00493392">
+        </testcase>
+        <testcase classname="src/components/ui/ErrorState.test.tsx" name="ErrorState &gt; does not place interactive retry controls inside the alert" time="0.006712329">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/ui/Input.test.tsx" timestamp="2026-12-13T04:41:49.379Z" hostname="codespaces-e60284" tests="17" failures="0" errors="0" skipped="0" time="0.341208058">
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; renders a native input" time="0.088176382">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; associates the label with the input" time="0.008367418">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; supports an explicitly supplied identifier" time="0.006407804">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; generates unique identifiers for multiple inputs" time="0.011919689">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; forwards native input attributes" time="0.010335151">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; supports password inputs" time="0.00494496">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; accepts user input" time="0.097947911">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; calls the change handler" time="0.033079728">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; supports controlled values" time="0.008158907">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; prevents editing when disabled" time="0.006039422">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; renders accessible helper text" time="0.005761564">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; displays validation errors" time="0.005141427">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; communicates its invalid state accessibly" time="0.004143915">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; does not mark valid inputs as invalid" time="0.002661377">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; associates both helper text and error messages" time="0.004128476">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; supports numeric constraints" time="0.020891675">
+        </testcase>
+        <testcase classname="src/components/ui/Input.test.tsx" name="Input &gt; supports additional class names" time="0.005162937">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/ui/LoadingState.test.tsx" timestamp="2026-12-13T04:41:49.387Z" hostname="codespaces-e60284" tests="8" failures="0" errors="0" skipped="0" time="0.156573384">
+        <testcase classname="src/components/ui/LoadingState.test.tsx" name="LoadingState &gt; renders a default loading message" time="0.050739227">
+        </testcase>
+        <testcase classname="src/components/ui/LoadingState.test.tsx" name="LoadingState &gt; supports a contextual loading message" time="0.010989753">
+        </testcase>
+        <testcase classname="src/components/ui/LoadingState.test.tsx" name="LoadingState &gt; renders an optional description" time="0.006483352">
+        </testcase>
+        <testcase classname="src/components/ui/LoadingState.test.tsx" name="LoadingState &gt; provides an accessible status region" time="0.054318241">
+        </testcase>
+        <testcase classname="src/components/ui/LoadingState.test.tsx" name="LoadingState &gt; communicates that the region is busy" time="0.006881705">
+        </testcase>
+        <testcase classname="src/components/ui/LoadingState.test.tsx" name="LoadingState &gt; includes the description inside the status region" time="0.004261404">
+        </testcase>
+        <testcase classname="src/components/ui/LoadingState.test.tsx" name="LoadingState &gt; supports additional class names" time="0.003283709">
+        </testcase>
+        <testcase classname="src/components/ui/LoadingState.test.tsx" name="LoadingState &gt; does not expose decorative loading graphics as images" time="0.004547248">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/ui/Select.test.tsx" timestamp="2026-12-13T04:41:49.390Z" hostname="codespaces-e60284" tests="18" failures="0" errors="0" skipped="0" time="0.453354469">
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; renders a native select element" time="0.172352521">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; associates its label with the select" time="0.015807057">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; renders all provided options" time="0.08134456">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; supports an explicit identifier" time="0.008899832">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; generates unique identifiers for multiple selects" time="0.018064521">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; renders an empty placeholder selection" time="0.015571225">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; allows users to select an option" time="0.050911949">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; calls the change handler after selection" time="0.015159355">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; supports a controlled value" time="0.008301645">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; supports an uncontrolled default value" time="0.003601312">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; supports required selection" time="0.003911602">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; prevents interaction when disabled" time="0.015381761">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; supports disabled options" time="0.007012579">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; provides accessible helper text" time="0.005710098">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; displays accessible validation errors" time="0.007431151">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; does not mark valid selections as invalid" time="0.004000297">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; associates helper text and errors together" time="0.004020154">
+        </testcase>
+        <testcase classname="src/components/ui/Select.test.tsx" name="Select &gt; forwards native attributes and custom classes" time="0.003406649">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/admin/AdminEventsPage.test.tsx" timestamp="2026-12-13T04:41:49.396Z" hostname="codespaces-e60284" tests="21" failures="0" errors="0" skipped="0" time="1.979034744">
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; loads events using the authenticated API" time="0.105056624">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; renders the empty event management state" time="0.124266282">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; handles event retrieval failure" time="0.030268037">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; opens the create event dialog" time="0.07529955">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; validates required creation fields" time="0.087020438">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; creates an event and refreshes the catalogue" time="0.393189688">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; displays duplicate event code validation errors" time="0.268960638">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; populates edit fields and excludes inventory editing" time="0.039518413">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; updates event details without changing inventory" time="0.182890581">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; opens the delete confirmation dialog" time="0.036697017">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; dismisses deletion without modifying the event" time="0.058693564">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; deletes an eligible event" time="0.05442673">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; displays deletion conflicts for booked events" time="0.050648381">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; rejects invalid additional seat quantities" time="0.036823522">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; adds seats and refreshes available inventory" time="0.063921252">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; invalidates search and booking caches after an update" time="0.079535905">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; prevents duplicate seat additions during submission" time="0.091107207">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; blocks repeated submission after an ambiguous failure" time="0.079764708">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; displays server-side permission denial" time="0.079977609">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; renders the administrator overview" time="0.025514724">
+        </testcase>
+        <testcase classname="src/features/admin/AdminEventsPage.test.tsx" name="administrator portal &gt; links the dashboard to event management" time="0.005116921">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/admin/adminEventUtils.test.ts" timestamp="2026-12-13T04:41:49.402Z" hostname="codespaces-e60284" tests="27" failures="0" errors="0" skipped="0" time="0.02144566">
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; initializes a new event form" time="0.003086741">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; initializes an edit form from an event" time="0.000524669">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; preserves the timestamp in an unchanged edit" time="0.000387162">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; preserves seconds and milliseconds in local conversion" time="0.000350986">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; accepts a valid event form" time="0.000539207">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects missing required fields" time="0.000631238">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects past event dates" time="0.000258201">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects invalid timestamps" time="0.000222896">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects invalid ticket price -1" time="0.000374448">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects invalid ticket price 1.234" time="0.000249486">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects invalid ticket price abc" time="0.000177021">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects invalid ticket price 100000000" time="0.00013405">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects invalid ticket price 1e5" time="0.000195204">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; accepts free events" time="0.000232925">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects invalid seat count -1" time="0.000271316">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects invalid seat count 1.5" time="0.00020379">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects invalid seat count " time="0.000125194">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects invalid seat count 1e3" time="0.000177361">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects invalid seat count 2147483648" time="0.000126987">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; accepts zero initial seats" time="0.000192409">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; rejects zero additional seats" time="0.000238746">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; accepts the maximum seat boundary" time="0.000301292">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; builds a create payload with numeric inventory" time="0.000296543">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; excludes seat inventory from update requests" time="0.000683205">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; trims text fields in update payloads" time="0.000877368">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; calculates upcoming event statistics" time="0.00040129">
+        </testcase>
+        <testcase classname="src/features/admin/adminEventUtils.test.ts" name="administrator event utilities &gt; handles an empty dashboard" time="0.000267138">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/admin/useAdminEvents.test.tsx" timestamp="2026-12-13T04:41:49.413Z" hostname="codespaces-e60284" tests="1" failures="0" errors="0" skipped="0" time="0.042996806">
+        <testcase classname="src/features/admin/useAdminEvents.test.tsx" name="administrator session isolation &gt; does not invalidate caches after an expired-session mutation" time="0.031452889">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/auth/AuthProvider.test.tsx" timestamp="2026-12-13T04:41:49.415Z" hostname="codespaces-e60284" tests="21" failures="0" errors="0" skipped="0" time="0.464870952">
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; starts unauthenticated without stored tokens" time="0.040059153">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; does not request a profile without stored tokens" time="0.008125276">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; restores a stored authenticated session" time="0.013696863">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; restores the authenticated user profile" time="0.007569882">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; restores administrator status from the backend" time="0.007228442">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; clears invalid stored sessions" time="0.005674472">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; reports initialization while restoring a session" time="0.003778603">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; authenticates users after successful login" time="0.129045577">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; retrieves the user profile after login" time="0.027705463">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; does not grant administrator access to regular users" time="0.020795796">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; recognizes administrator login" time="0.016867524">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; remains unauthenticated when login fails" time="0.0129223">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; clears tokens when profile retrieval after login fails" time="0.01274506">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; registers users without automatically signing them in" time="0.010968393">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; clears authenticated state during logout" time="0.014109727">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; clears administrator privileges during logout" time="0.016103117">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; clears cached user data during logout" time="0.01977464">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; clears previous cached data before login" time="0.016526089">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; does not restore a session after logout during initialization" time="0.027315075">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; does not restore tokens after logout during login" time="0.030660917">
+        </testcase>
+        <testcase classname="src/features/auth/AuthProvider.test.tsx" name="AuthProvider &gt; rejects useAuth outside its provider" time="0.010885508">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/auth/LoginPage.test.tsx" timestamp="2026-12-13T04:41:49.423Z" hostname="codespaces-e60284" tests="22" failures="0" errors="0" skipped="0" time="2.865385862">
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; renders the sign-in heading" time="0.179350373">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; renders accessible email and password fields" time="0.016686265">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; uses the correct email input type" time="0.008329999">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; conceals the password by default" time="0.006758946">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; supports password managers through autocomplete" time="0.01430501">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; validates required fields before submission" time="0.086261585">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; rejects malformed email addresses" time="0.211025307">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; marks invalid fields for assistive technology" time="0.026033713">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; submits valid login credentials" time="0.206897134">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; trims surrounding email whitespace" time="0.201988624">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; preserves password whitespace" time="0.161933978">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; supports keyboard submission" time="0.164424176">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; displays a loading state during authentication" time="0.262147999">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; prevents duplicate submissions while authentication is pending" time="0.194089728">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; displays invalid credential errors" time="0.153082756">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; displays backend field validation errors" time="0.162187802">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; handles network failures" time="0.18228279">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; handles rate limiting" time="0.160033844">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; does not expose internal server error details" time="0.158267791">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; clears field errors when users edit the field" time="0.097982309">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; allows another attempt after login failure" time="0.176058785">
+        </testcase>
+        <testcase classname="src/features/auth/LoginPage.test.tsx" name="LoginPage &gt; provides navigation to registration" time="0.024417958">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/auth/RegisterPage.test.tsx" timestamp="2026-12-13T04:41:49.433Z" hostname="codespaces-e60284" tests="28" failures="0" errors="0" skipped="0" time="5.923636175">
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; renders the registration heading" time="0.126955699">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; renders optional name fields" time="0.017290083">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; renders required authentication fields" time="0.018793249">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; uses appropriate autocomplete attributes" time="0.016679382">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; conceals both password fields" time="0.012086941">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; validates required fields" time="0.072729069">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; rejects malformed email addresses" time="0.308225338">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; rejects passwords shorter than eight characters" time="0.213860281">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; rejects mismatched passwords" time="0.313503232">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; marks invalid fields accessibly" time="0.025393639">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; submits valid registration data" time="0.408978145">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; supports registration without names" time="0.292158939">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; trims email and name values" time="0.381713878">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; preserves password whitespace" time="0.288010937">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; does not send password confirmation to the API" time="0.323671282">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; redirects to login after successful registration" time="0.282122572">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; displays a successful registration message" time="0.239945894">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; does not automatically authenticate registered users" time="0.343129665">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; displays a loading state and prevents duplicate submission" time="0.380546488">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; displays duplicate email validation errors" time="0.242975104">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; displays backend password validation errors" time="0.249295154">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; displays backend name validation errors" time="0.246512087">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; handles network failures" time="0.266499404">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; handles rate limiting" time="0.226573992">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; does not expose internal server error details" time="0.232925917">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; clears field validation errors when edited" time="0.093919776">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; allows retry after a registration failure" time="0.263502129">
+        </testcase>
+        <testcase classname="src/features/auth/RegisterPage.test.tsx" name="RegisterPage &gt; provides navigation to the login page" time="0.023431487">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/bookings/BookingCard.test.tsx" timestamp="2026-12-13T04:41:49.445Z" hostname="codespaces-e60284" tests="5" failures="0" errors="0" skipped="0" time="0.333223812">
+        <testcase classname="src/features/bookings/BookingCard.test.tsx" name="BookingCard &gt; renders booking reference and event information" time="0.166923651">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingCard.test.tsx" name="BookingCard &gt; displays historical prices and booking status" time="0.02121587">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingCard.test.tsx" name="BookingCard &gt; passes the selected booking to the cancellation handler" time="0.107818668">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingCard.test.tsx" name="BookingCard &gt; prevents repeated cancellation" time="0.015975589">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingCard.test.tsx" name="BookingCard &gt; prevents cancellation after the event starts" time="0.010978195">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/bookings/BookingDialog.test.tsx" timestamp="2026-12-13T04:41:49.447Z" hostname="codespaces-e60284" tests="22" failures="0" errors="0" skipped="0" time="0.793724646">
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; displays selected event information" time="0.169092028">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; starts with one ticket" time="0.014565547">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; displays available inventory" time="0.010491593">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; updates the estimated total when quantity changes" time="0.031072391">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; prevents invalid quantity 0" time="0.022386813">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; prevents invalid quantity -1" time="0.019370606">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; prevents invalid quantity 1.5" time="0.016585778">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; prevents invalid quantity " time="0.016081447">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; prevents quantities exceeding available seats" time="0.024255194">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; prevents booking sold-out events" time="0.013243971">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; prevents booking past events" time="0.011925333">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; submits the selected ticket quantity" time="0.069141086">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; displays the booking reference" time="0.048242717">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; uses the server total in confirmation" time="0.042524764">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; closes without submitting when cancelled" time="0.031762747">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; closes the successful confirmation" time="0.031190639">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; prevents duplicate submissions while booking" time="0.048558016">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; displays backend ticket validation errors" time="0.024770503">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; displays backend business rule errors" time="0.019828461">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; allows retry after a definitive validation failure" time="0.060458071">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; does not encourage retry after an ambiguous network failure" time="0.030107284">
+        </testcase>
+        <testcase classname="src/features/bookings/BookingDialog.test.tsx" name="BookingDialog &gt; does not expose internal server error details" time="0.024504479">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/bookings/MyBookingsPage.test.tsx" timestamp="2026-12-13T04:41:49.455Z" hostname="codespaces-e60284" tests="19" failures="0" errors="0" skipped="0" time="1.161586617">
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; renders the personal booking history heading" time="0.130517838">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; shows the initial loading state" time="0.054295064">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; retrieves personal bookings with the access token" time="0.033012239">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; stores booking history in the user-scoped cache" time="0.032398069">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; displays confirmed and cancelled bookings" time="0.044773993">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; displays the empty booking state" time="0.021252218">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; allows navigation to events from the empty state" time="0.057068795">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; displays history retrieval errors" time="0.022110871">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; retries failed history retrieval" time="0.060592278">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; refreshes booking history manually" time="0.057428801">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; opens a cancellation confirmation dialog" time="0.042160224">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; dismisses cancellation without modifying the booking" time="0.056926679">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; submits authenticated cancellation requests" time="0.079388763">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; refreshes history after successful cancellation" time="0.067877143">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; invalidates event inventory caches after cancellation" time="0.068443135">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; prevents duplicate cancellation submissions" time="0.070228913">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; displays backend cancellation validation errors" time="0.12479612">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; blocks another attempt after an ambiguous network failure" time="0.05194077">
+        </testcase>
+        <testcase classname="src/features/bookings/MyBookingsPage.test.tsx" name="MyBookingsPage &gt; does not expose internal server error information" time="0.072569732">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/bookings/bookingUtils.test.ts" timestamp="2026-12-13T04:41:49.464Z" hostname="codespaces-e60284" tests="33" failures="0" errors="0" skipped="0" time="0.065352964">
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; calculates 499.99 × 2 exactly" time="0.004909613">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; calculates 0.10 × 3 exactly" time="0.00044992">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; calculates 149.95 × 4 exactly" time="0.000277177">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; calculates 0.00 × 5 exactly" time="0.0002788">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; calculates 100 × 2 exactly" time="0.000282528">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; calculates 10.5 × 3 exactly" time="0.000250387">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; calculates 499.99 × 0 exactly" time="0.000233856">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; calculates 99999999.99 × 2147483647 exactly" time="0.000264574">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; rejects invalid quantity -1" time="0.001901609">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; rejects invalid quantity 1.5" time="0.000368769">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; rejects invalid quantity NaN" time="0.000315549">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; rejects invalid quantity Infinity" time="0.000329636">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; rejects invalid price abc" time="0.000444179">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; rejects invalid price -1.00" time="0.000334434">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; rejects invalid price 1.234" time="0.000340286">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="calculateBookingTotal &gt; rejects invalid price " time="0.00036988">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="formatBookingTotal &gt; formats INR prices" time="0.0241086">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="formatBookingTotal &gt; uses Indian digit grouping" time="0.00041237">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="formatBookingTotal &gt; preserves precision for large totals" time="0.000387483">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; accepts quantity 1 within inventory" time="0.000645915">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; accepts quantity 10 within inventory" time="0.000288969">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; accepts quantity 100 within inventory" time="0.000198401">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; rejects invalid quantity " time="0.000442346">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; rejects invalid quantity 0" time="0.000207647">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; rejects invalid quantity -1" time="0.000280704">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; rejects invalid quantity 1.5" time="0.000258022">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; rejects invalid quantity abc" time="0.000247312">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; rejects invalid quantity 1e2" time="0.000228075">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; rejects invalid quantity 9007199254740992" time="0.000204903">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; rejects quantities exceeding inventory" time="0.000260527">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; rejects sold-out events" time="0.000259955">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; rejects events that have already started" time="0.000285893">
+        </testcase>
+        <testcase classname="src/features/bookings/bookingUtils.test.ts" name="validateTicketQuantity &gt; rejects booking at the exact start time" time="0.000240119">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/bookings/cancellationUtils.test.ts" timestamp="2026-12-13T04:41:49.476Z" hostname="codespaces-e60284" tests="4" failures="0" errors="0" skipped="0" time="0.013231537">
+        <testcase classname="src/features/bookings/cancellationUtils.test.ts" name="canCancelBooking &gt; allows confirmed upcoming bookings" time="0.002533669">
+        </testcase>
+        <testcase classname="src/features/bookings/cancellationUtils.test.ts" name="canCancelBooking &gt; rejects already cancelled bookings" time="0.00038572">
+        </testcase>
+        <testcase classname="src/features/bookings/cancellationUtils.test.ts" name="canCancelBooking &gt; rejects events starting at 2000-01-01T00:00:00Z" time="0.000235039">
+        </testcase>
+        <testcase classname="src/features/bookings/cancellationUtils.test.ts" name="canCancelBooking &gt; rejects events starting at 2030-01-01T00:00:00Z" time="0.000289651">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/bookings/useBookEvent.test.tsx" timestamp="2026-12-13T04:41:49.478Z" hostname="codespaces-e60284" tests="6" failures="0" errors="0" skipped="0" time="0.065523763">
+        <testcase classname="src/features/bookings/useBookEvent.test.tsx" name="useBookEvent &gt; submits authenticated booking requests" time="0.033973914">
+        </testcase>
+        <testcase classname="src/features/bookings/useBookEvent.test.tsx" name="useBookEvent &gt; invalidates event listings and searches" time="0.006396339">
+        </testcase>
+        <testcase classname="src/features/bookings/useBookEvent.test.tsx" name="useBookEvent &gt; invalidates personal booking history" time="0.003138137">
+        </testcase>
+        <testcase classname="src/features/bookings/useBookEvent.test.tsx" name="useBookEvent &gt; does not retry failed booking mutations" time="0.004290108">
+        </testcase>
+        <testcase classname="src/features/bookings/useBookEvent.test.tsx" name="useBookEvent &gt; refreshes stale inventory after booking failure" time="0.004791664">
+        </testcase>
+        <testcase classname="src/features/bookings/useBookEvent.test.tsx" name="useBookEvent &gt; rejects booking requests without a session" time="0.002845541">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/events/EventCard.test.tsx" timestamp="2026-12-13T04:41:49.481Z" hostname="codespaces-e60284" tests="21" failures="0" errors="0" skipped="0" time="0.46821595">
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; renders event information" time="0.15054532">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; renders the formatted event date and time" time="0.019795149">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; displays available status" time="0.01142774">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; displays limited seat availability" time="0.01315813">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; uses the singular label for one remaining seat" time="0.010046913">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; passes the selected event to the booking handler" time="0.052144891">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; allows booking limited-seat events" time="0.018310207">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; disables sold-out events" time="0.021047866">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; disables past events regardless of inventory" time="0.01052566">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; disables booking at the exact event start time" time="0.00920061">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; updates availability when event inventory changes" time="0.019639368">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; displays free ticket prices" time="0.008380974">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; renders category concert" time="0.01057939">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; renders category sports" time="0.011623917">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; renders category theatre" time="0.009946512">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventCard &gt; renders category other" time="0.007220187">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventGrid &gt; renders one card for each event" time="0.024603273">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventGrid &gt; preserves event order" time="0.016672219">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventGrid &gt; provides responsive grid classes" time="0.007194419">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventGrid &gt; forwards the selected event to the parent" time="0.021430652">
+        </testcase>
+        <testcase classname="src/features/events/EventCard.test.tsx" name="EventGrid &gt; handles empty event collections" time="0.002225253">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/events/EventFilters.test.tsx" timestamp="2026-12-13T04:41:49.489Z" hostname="codespaces-e60284" tests="12" failures="0" errors="0" skipped="0" time="0.944522504">
+        <testcase classname="src/features/events/EventFilters.test.tsx" name="EventFilters &gt; renders all seven filter fields" time="0.069759185">
+        </testcase>
+        <testcase classname="src/features/events/EventFilters.test.tsx" name="EventFilters &gt; starts with an empty category selection" time="0.01925495">
+        </testcase>
+        <testcase classname="src/features/events/EventFilters.test.tsx" name="EventFilters &gt; does not search automatically while typing" time="0.166002331">
+        </testcase>
+        <testcase classname="src/features/events/EventFilters.test.tsx" name="EventFilters &gt; submits combined name, venue and category filters" time="0.199952181">
+        </testcase>
+        <testcase classname="src/features/events/EventFilters.test.tsx" name="EventFilters &gt; submits decimal price ranges" time="0.106666258">
+        </testcase>
+        <testcase classname="src/features/events/EventFilters.test.tsx" name="EventFilters &gt; submits inclusive date ranges" time="0.036010676">
+        </testcase>
+        <testcase classname="src/features/events/EventFilters.test.tsx" name="EventFilters &gt; rejects reversed price ranges" time="0.068121993">
+        </testcase>
+        <testcase classname="src/features/events/EventFilters.test.tsx" name="EventFilters &gt; rejects negative price values" time="0.045579479">
+        </testcase>
+        <testcase classname="src/features/events/EventFilters.test.tsx" name="EventFilters &gt; rejects reversed date ranges" time="0.027706362">
+        </testcase>
+        <testcase classname="src/features/events/EventFilters.test.tsx" name="EventFilters &gt; clears validation errors when filters are edited" time="0.076081964">
+        </testcase>
+        <testcase classname="src/features/events/EventFilters.test.tsx" name="EventFilters &gt; resets filter fields and notifies the parent" time="0.100782583">
+        </testcase>
+        <testcase classname="src/features/events/EventFilters.test.tsx" name="EventFilters &gt; submits empty parameters when no filters are selected" time="0.018469935">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/events/EventsPage.test.tsx" timestamp="2026-12-13T04:41:49.494Z" hostname="codespaces-e60284" tests="25" failures="0" errors="0" skipped="0" time="2.544981522">
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; renders the catalogue heading" time="0.139431074">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; displays the initial loading state" time="0.080919991">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; retrieves and displays backend events" time="0.050945873">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; displays a singular event count" time="0.038475366">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; displays multiple events and their count" time="0.06085546">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; displays an empty state when no events exist" time="0.048297262">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; displays normalized API errors" time="0.046841391">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; allows retry after initial retrieval fails" time="0.114728827">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; refreshes the displayed inventory" time="0.108950852">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; preserves existing data if refreshing fails" time="0.057102674">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; selects an available event" time="0.105200692">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; allows the event selection to be dismissed" time="0.109322585">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; prevents selecting sold-out events" time="0.05179594">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage &gt; prevents selecting past events" time="0.035385709">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage search integration &gt; does not execute searches on initial page load" time="0.039402447">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage search integration &gt; retrieves matching events after filters are applied" time="0.165319344">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage search integration &gt; displays a filtered-results indicator" time="0.088860553">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage search integration &gt; displays an empty search result state" time="0.126324691">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage search integration &gt; displays search request failures" time="0.114613926">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage search integration &gt; allows failed searches to be retried" time="0.133030929">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage search integration &gt; restores the unfiltered catalogue after reset" time="0.165560894">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage search integration &gt; refreshes active search results instead of the full catalogue" time="0.141686728">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage search integration &gt; does not execute a new search until edited filters are applied" time="0.308564908">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage search integration &gt; returns to the full catalogue when empty filters are applied" time="0.105803417">
+        </testcase>
+        <testcase classname="src/features/events/EventsPage.test.tsx" name="EventsPage booking integration &gt; books tickets and refreshes catalogue inventory" time="0.097016355">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/events/eventFilters.test.ts" timestamp="2026-12-13T04:41:49.502Z" hostname="codespaces-e60284" tests="21" failures="0" errors="0" skipped="0" time="0.019379442">
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; accepts empty filters" time="0.003283278">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; omits empty parameters" time="0.000427528">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; trims text search values" time="0.000381402">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; omits whitespace-only search values" time="0.00035869">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; preserves category values" time="0.000312343">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; preserves decimal price values including zero" time="0.000322652">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; converts start date to local midnight" time="0.000314236">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; includes the final millisecond of the end date" time="0.000263382">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; rejects invalid price -1" time="0.00060016">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; rejects invalid price abc" time="0.000235059">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; rejects invalid price 1.234" time="0.000211946">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; rejects invalid price 1e5" time="0.000146033">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; rejects invalid price 100000000" time="0.000134621">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; accepts equal minimum and maximum prices" time="0.00025174">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; rejects reversed price ranges" time="0.000361916">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; rejects reversed date ranges" time="0.000266668">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; accepts equal start and end dates" time="0.000255767">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; detects active filters" time="0.000413842">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; recognizes zero as an active price filter" time="0.000196707">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; detects an empty filter collection" time="0.000173023">
+        </testcase>
+        <testcase classname="src/features/events/eventFilters.test.ts" name="event filter utilities &gt; ignores empty and undefined parameters" time="0.000172722">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/events/eventKeys.test.ts" timestamp="2026-12-13T04:41:49.513Z" hostname="codespaces-e60284" tests="11" failures="0" errors="0" skipped="0" time="0.016364996">
+        <testcase classname="src/features/events/eventKeys.test.ts" name="eventKeys &gt; defines the root event query key" time="0.003073657">
+        </testcase>
+        <testcase classname="src/features/events/eventKeys.test.ts" name="eventKeys &gt; defines the event listing prefix" time="0.000561338">
+        </testcase>
+        <testcase classname="src/features/events/eventKeys.test.ts" name="eventKeys &gt; includes user identity in listing keys" time="0.000347017">
+        </testcase>
+        <testcase classname="src/features/events/eventKeys.test.ts" name="eventKeys &gt; supports unauthenticated listing keys" time="0.000383195">
+        </testcase>
+        <testcase classname="src/features/events/eventKeys.test.ts" name="eventKeys &gt; defines the event search prefix" time="0.000330176">
+        </testcase>
+        <testcase classname="src/features/events/eventKeys.test.ts" name="eventKeys &gt; includes search parameters and user identity" time="0.000307113">
+        </testcase>
+        <testcase classname="src/features/events/eventKeys.test.ts" name="eventKeys &gt; isolates listing keys between users" time="0.000285863">
+        </testcase>
+        <testcase classname="src/features/events/eventKeys.test.ts" name="eventKeys &gt; isolates search keys between users" time="0.000249976">
+        </testcase>
+        <testcase classname="src/features/events/eventKeys.test.ts" name="eventKeys &gt; distinguishes different search filters" time="0.000435292">
+        </testcase>
+        <testcase classname="src/features/events/eventKeys.test.ts" name="eventKeys &gt; generates equivalent keys for identical filters" time="0.000324445">
+        </testcase>
+        <testcase classname="src/features/events/eventKeys.test.ts" name="eventKeys &gt; preserves decimal price filter values" time="0.000257481">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/events/eventUtils.test.ts" timestamp="2026-12-13T04:41:49.517Z" hostname="codespaces-e60284" tests="37" failures="0" errors="0" skipped="0" time="0.047756968">
+        <testcase classname="src/features/events/eventUtils.test.ts" name="formatCategory &gt; formats concert as Concert" time="0.002701323">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="formatCategory &gt; formats conference as Conference" time="0.000326209">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="formatCategory &gt; formats sports as Sports" time="0.000180758">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="formatCategory &gt; formats theatre as Theatre" time="0.000307163">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="formatCategory &gt; formats other as Other" time="0.00023576">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="formatPrice &gt; formats ticket prices in INR by default" time="0.016240373">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="formatPrice &gt; formats zero-priced tickets" time="0.000468674">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="formatPrice &gt; preserves two decimal places" time="0.000398354">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="formatPrice &gt; supports Indian digit grouping" time="0.000480818">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="formatPrice &gt; supports alternative currencies and locales" time="0.000429552">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="event date and time formatting &gt; formats the event date" time="0.007324251">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="event date and time formatting &gt; formats event time in UTC" time="0.00050885">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="event date and time formatting &gt; supports local timezone conversion" time="0.000461712">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="event date and time formatting &gt; handles date changes across timezones" time="0.00041736">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="event date and time formatting &gt; formats midnight correctly" time="0.000415966">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="hasEventStarted &gt; returns false for future events" time="0.000336488">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="hasEventStarted &gt; returns true for past events" time="0.000260927">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="hasEventStarted &gt; treats the exact event start time as started" time="0.000266467">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="hasEventStarted &gt; handles equivalent timezone offsets" time="0.000293408">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="getEventAvailability &gt; identifies available events" time="0.000340546">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="getEventAvailability &gt; identifies limited availability with 1 seats" time="0.000327291">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="getEventAvailability &gt; identifies limited availability with 5 seats" time="0.000249786">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="getEventAvailability &gt; identifies limited availability with 10 seats" time="0.000248474">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="getEventAvailability &gt; treats eleven seats as available" time="0.000276446">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="getEventAvailability &gt; identifies sold-out events" time="0.000273641">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="getEventAvailability &gt; treats negative inventory as unavailable" time="0.000251589">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="getEventAvailability &gt; identifies past events" time="0.000263502">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="getEventAvailability &gt; prioritizes past status over sold-out status" time="0.00032688">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="canBookEvent &gt; allows booking available events" time="0.000344163">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="canBookEvent &gt; allows booking limited-seat events" time="0.000250938">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="canBookEvent &gt; prevents booking sold-out events" time="0.000248554">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="canBookEvent &gt; prevents booking past events" time="0.000217065">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="canBookEvent &gt; prevents booking at the exact event start time" time="0.00018218">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="getAvailabilityLabel &gt; formats available as Available" time="0.000199082">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="getAvailabilityLabel &gt; formats limited as Limited seats" time="0.000112981">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="getAvailabilityLabel &gt; formats sold_out as Sold out" time="0.000111899">
+        </testcase>
+        <testcase classname="src/features/events/eventUtils.test.ts" name="getAvailabilityLabel &gt; formats past as Event started" time="0.000138659">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/events/useEvents.test.tsx" timestamp="2026-12-13T04:41:49.532Z" hostname="codespaces-e60284" tests="22" failures="0" errors="0" skipped="0" time="0.844032748">
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEvents &gt; does not execute disabled event listings" time="0.025747499">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEvents &gt; retrieves events using the authenticated access token" time="0.060835162">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEvents &gt; exposes loading state while events are being retrieved" time="0.057337112">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEvents &gt; supports empty event collections" time="0.055357517">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEvents &gt; exposes request errors without retrying automatically" time="0.055126409">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEvents &gt; does not fetch events for unauthenticated users" time="0.004054327">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEvents &gt; does not fetch events during authentication initialization" time="0.003123931">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEvents &gt; requires an authenticated user profile" time="0.00316075">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEvents &gt; stores fetched events under the user-specific query key" time="0.058052508">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEvents &gt; reuses fresh cached events" time="0.002293751">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEvents &gt; does not expose another user cached events" time="0.054886398">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEvents &gt; supports manual refetching" time="0.107854616">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEventSearch &gt; requests matching events with supplied filters" time="0.055352849">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEventSearch &gt; supports empty search results" time="0.058108131">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEventSearch &gt; does not execute disabled searches" time="0.00178997">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEventSearch &gt; does not execute searches for guests" time="0.001513084">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEventSearch &gt; does not execute searches during session restoration" time="0.001467509">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEventSearch &gt; requires a user profile before searching" time="0.001604175">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEventSearch &gt; exposes search failures" time="0.054050808">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEventSearch &gt; caches search results separately from event listings" time="0.057605052">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; useEventSearch &gt; fetches new results when search parameters change" time="0.112690278">
+        </testcase>
+        <testcase classname="src/features/events/useEvents.test.tsx" name="event query hooks &gt; invalidates both listing and search queries together" time="0.001259001">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/api/auth.test.ts" timestamp="2026-12-13T04:41:49.542Z" hostname="codespaces-e60284" tests="14" failures="0" errors="0" skipped="0" time="0.021890299">
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; register &gt; sends registration data to the correct endpoint" time="0.003681612">
+        </testcase>
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; register &gt; returns the registered user" time="0.00059478">
+        </testcase>
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; register &gt; supports registration without optional names" time="0.000585964">
+        </testcase>
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; register &gt; propagates registration failures" time="0.001368264">
+        </testcase>
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; login &gt; sends credentials to the login endpoint" time="0.000405728">
+        </testcase>
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; login &gt; returns access and refresh tokens" time="0.000280473">
+        </testcase>
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; login &gt; propagates authentication failures" time="0.000386741">
+        </testcase>
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; refresh &gt; sends the refresh token to the correct endpoint" time="0.000686672">
+        </testcase>
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; refresh &gt; returns the new access token" time="0.000507737">
+        </testcase>
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; refresh &gt; propagates refresh failures" time="0.000466231">
+        </testcase>
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; getProfile &gt; requests the authenticated user profile" time="0.000570225">
+        </testcase>
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; getProfile &gt; returns the customer profile" time="0.000398634">
+        </testcase>
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; getProfile &gt; preserves administrator status from the backend" time="0.000443568">
+        </testcase>
+        <testcase classname="src/lib/api/auth.test.ts" name="authApi &gt; getProfile &gt; propagates profile retrieval failures" time="0.000485496">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/api/bookings.test.ts" timestamp="2026-12-13T04:41:49.546Z" hostname="codespaces-e60284" tests="18" failures="0" errors="0" skipped="0" time="0.021923141">
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; book &gt; posts ticket quantity to the selected event" time="0.003938271">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; book &gt; returns the confirmed booking" time="0.000602434">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; book &gt; preserves decimal monetary values" time="0.000671053">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; book &gt; propagates insufficient inventory errors" time="0.00125345">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; book &gt; propagates past event booking errors" time="0.000450812">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; listMine &gt; requests personal booking history" time="0.00040726">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; listMine &gt; returns personal booking history" time="0.000390969">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; listMine &gt; preserves embedded event details" time="0.000367667">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; listMine &gt; supports an empty booking history" time="0.000484074">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; listMine &gt; preserves confirmed and cancelled bookings" time="0.000461542">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; listMine &gt; propagates booking history failures" time="0.000367275">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; cancel &gt; posts cancellation to the selected booking" time="0.000420255">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; cancel &gt; returns the cancelled booking" time="0.000254655">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; cancel &gt; preserves the cancellation timestamp" time="0.000264683">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; cancel &gt; preserves original booking prices after cancellation" time="0.000411879">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; cancel &gt; propagates repeated cancellation failures" time="0.000360373">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; cancel &gt; propagates booking ownership errors" time="0.000322582">
+        </testcase>
+        <testcase classname="src/lib/api/bookings.test.ts" name="bookingsApi &gt; cancel &gt; propagates cancellation after event start failures" time="0.000363779">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/api/client.test.ts" timestamp="2026-12-13T04:41:49.551Z" hostname="codespaces-e60284" tests="19" failures="0" errors="0" skipped="0" time="0.022227599">
+        <testcase classname="src/lib/api/client.test.ts" name="resolveApiBaseUrl &gt; defaults to the relative API path" time="0.002491921">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="resolveApiBaseUrl &gt; uses the default for an empty environment value" time="0.000363779">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="resolveApiBaseUrl &gt; uses the default for whitespace-only values" time="0.000208299">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="resolveApiBaseUrl &gt; supports a custom backend URL" time="0.000352679">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="resolveApiBaseUrl &gt; removes trailing slashes" time="0.000279712">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="resolveApiBaseUrl &gt; trims surrounding whitespace" time="0.000250989">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="resolveApiBaseUrl &gt; normalizes a relative API path" time="0.000194734">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="createApiClient &gt; creates an independent Axios instance" time="0.001310046">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="createApiClient &gt; uses the default API base URL" time="0.000500474">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="createApiClient &gt; supports a custom API base URL" time="0.000453155">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="createApiClient &gt; configures a finite request timeout" time="0.000552331">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="createApiClient &gt; requests JSON responses" time="0.00039619">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="createApiClient &gt; uses JSON request content by default" time="0.00044435">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="createApiClient &gt; does not enable cross-origin credentials" time="0.00031605">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="createApiClient &gt; does not contain an authorization token initially" time="0.00036966">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="createApiClient &gt; isolates configuration between client instances" time="0.000437266">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="createApiClient &gt; combines the base URL and endpoint correctly" time="0.001693992">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="createApiClient &gt; supports authentication endpoint URLs" time="0.000666875">
+        </testcase>
+        <testcase classname="src/lib/api/client.test.ts" name="createApiClient &gt; exports a shared configured client" time="0.000330347">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/api/errors.test.ts" timestamp="2026-12-13T04:41:49.557Z" hostname="codespaces-e60284" tests="27" failures="0" errors="0" skipped="0" time="0.024967944">
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; normalizes a backend detail message" time="0.004036634">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; normalizes field validation errors" time="0.000865736">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; supports string-valued field errors" time="0.000344783">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; preserves multiple errors for one field" time="0.000412741">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles non-field validation errors" time="0.000384778">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles array-valued detail messages" time="0.000307384">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; provides a fallback validation message" time="0.00026785">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; ignores unsupported validation field values" time="0.000325408">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles authentication failures" time="0.000431535">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles permission failures" time="0.000329435">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles missing resources" time="0.000309137">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles business integrity conflicts" time="0.000367927">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles rate limiting" time="0.000837593">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; ignores invalid retry-after values" time="0.000377685">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; ignores negative retry-after values" time="0.000296764">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; does not expose internal server error details" time="0.000372865">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles service unavailable responses" time="0.000282988">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles network errors" time="0.000299619">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles timeout errors with code ECONNABORTED" time="0.000387303">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles timeout errors with code ETIMEDOUT" time="0.000250918">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles cancelled requests separately" time="0.00033216">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles unexpected JavaScript errors safely" time="0.000340766">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles null errors safely" time="0.000268411">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles unsupported HTTP statuses" time="0.00029479">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles malformed response bodies" time="0.000333923">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; handles null response bodies" time="0.000298527">
+        </testcase>
+        <testcase classname="src/lib/api/errors.test.ts" name="normalizeApiError &gt; rejects prototype-related field names" time="0.000323094">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/api/events.test.ts" timestamp="2026-12-13T04:41:49.564Z" hostname="codespaces-e60284" tests="23" failures="0" errors="0" skipped="0" time="0.023916953">
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; list &gt; requests events with an authorization header" time="0.003887456">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; list &gt; returns the event collection" time="0.000663619">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; list &gt; supports an empty event collection" time="0.000489604">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; list &gt; propagates event listing failures" time="0.00136049">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; search &gt; sends all supported search parameters" time="0.000511684">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; search &gt; supports empty search parameters" time="0.000340406">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; search &gt; preserves decimal price filter values" time="0.000416778">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; search &gt; returns matching events" time="0.00036989">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; search &gt; returns an empty array when no events match" time="0.000464196">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; search &gt; propagates invalid search failures" time="0.000500414">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; create &gt; posts event data with administrator credentials" time="0.000333492">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; create &gt; returns the created event" time="0.000248704">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; create &gt; propagates event creation failures" time="0.000370361">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; update &gt; sends a PUT request to the selected event" time="0.000357196">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; update &gt; does not include seat inventory in the update payload" time="0.000858593">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; update &gt; returns the updated event" time="0.000334344">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; update &gt; propagates event update failures" time="0.000340756">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; remove &gt; sends a DELETE request to the selected event" time="0.000303937">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; remove &gt; returns no value after successful deletion" time="0.000276406">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; remove &gt; propagates event deletion conflicts" time="0.000391841">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; addSeats &gt; posts seat quantity to the selected event" time="0.000437867">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; addSeats &gt; returns the event with updated inventory" time="0.000252712">
+        </testcase>
+        <testcase classname="src/lib/api/events.test.ts" name="eventsApi &gt; addSeats &gt; propagates seat inventory failures" time="0.000308145">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/api/integration.test.ts" timestamp="2026-12-13T04:41:49.571Z" hostname="codespaces-e60284" tests="12" failures="0" errors="0" skipped="0" time="0.206483902">
+        <testcase classname="src/lib/api/integration.test.ts" name="HTTP API integration &gt; serializes login credentials and receives JWT tokens" time="0.077020363">
+        </testcase>
+        <testcase classname="src/lib/api/integration.test.ts" name="HTTP API integration &gt; transmits the Bearer authorization header" time="0.010230867">
+        </testcase>
+        <testcase classname="src/lib/api/integration.test.ts" name="HTTP API integration &gt; serializes event search parameters correctly" time="0.010681268">
+        </testcase>
+        <testcase classname="src/lib/api/integration.test.ts" name="HTTP API integration &gt; serializes numeric ticket quantities" time="0.007118437">
+        </testcase>
+        <testcase classname="src/lib/api/integration.test.ts" name="HTTP API integration &gt; retrieves booking history with embedded event details" time="0.006187479">
+        </testcase>
+        <testcase classname="src/lib/api/integration.test.ts" name="HTTP API integration &gt; sends cancellation without a request body" time="0.006074368">
+        </testcase>
+        <testcase classname="src/lib/api/integration.test.ts" name="HTTP API integration &gt; handles successful deletion without a response body" time="0.004959678">
+        </testcase>
+        <testcase classname="src/lib/api/integration.test.ts" name="HTTP API integration &gt; normalizes real HTTP validation errors" time="0.013901579">
+        </testcase>
+        <testcase classname="src/lib/api/integration.test.ts" name="HTTP API integration &gt; normalizes real HTTP authentication failures" time="0.007225707">
+        </testcase>
+        <testcase classname="src/lib/api/integration.test.ts" name="HTTP API integration &gt; normalizes rate limits and retry-after headers" time="0.008490838">
+        </testcase>
+        <testcase classname="src/lib/api/integration.test.ts" name="HTTP API integration &gt; normalizes network connection failures" time="0.012287204">
+        </testcase>
+        <testcase classname="src/lib/api/integration.test.ts" name="HTTP API integration &gt; does not expose internal server error details" time="0.02101711">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/auth/authenticatedRequest.test.ts" timestamp="2026-12-13T04:41:49.574Z" hostname="codespaces-e60284" tests="18" failures="0" errors="0" skipped="0" time="0.027761207">
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; rejects requests without an authenticated session" time="0.003890061">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; uses the stored access token" time="0.002225775">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; refreshes the access token after a 401 response" time="0.001666651">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; does not refresh after HTTP 400" time="0.00065902">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; does not refresh after HTTP 403" time="0.000531582">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; does not refresh after HTTP 404" time="0.000618515">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; does not refresh after HTTP 409" time="0.000436164">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; does not refresh after HTTP 429" time="0.00050351">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; does not refresh after HTTP 500" time="0.000715536">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; does not refresh after HTTP 503" time="0.000863131">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; does not retry network failures" time="0.000522144">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; propagates unexpected errors" time="0.000429853">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; does not enter an infinite retry loop" time="0.001485914">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; does not retry the operation when refresh fails" time="0.000576647">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; reuses an access token refreshed by another request" time="0.000527745">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; coordinates refresh across simultaneous requests" time="0.001052525">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; does not retry after logout" time="0.000507527">
+        </testcase>
+        <testcase classname="src/lib/auth/authenticatedRequest.test.ts" name="authenticatedRequest &gt; does not retry under a different authenticated user" time="0.000533986">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/auth/sessionEvents.test.ts" timestamp="2026-12-13T04:41:49.581Z" hostname="codespaces-e60284" tests="6" failures="0" errors="0" skipped="0" time="0.016512911">
+        <testcase classname="src/lib/auth/sessionEvents.test.ts" name="session expiry notifications &gt; notifies subscribed listeners" time="0.003331358">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionEvents.test.ts" name="session expiry notifications &gt; notifies multiple subscribers" time="0.000588608">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionEvents.test.ts" name="session expiry notifications &gt; does not notify unsubscribed listeners" time="0.000603787">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionEvents.test.ts" name="session expiry notifications &gt; supports repeated unsubscription" time="0.000396229">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionEvents.test.ts" name="session expiry notifications &gt; supports notification without subscribers" time="0.001121794">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionEvents.test.ts" name="session expiry notifications &gt; supports listeners unsubscribing during notification" time="0.000532093">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/auth/sessionLifecycle.test.ts" timestamp="2026-12-13T04:41:49.583Z" hostname="codespaces-e60284" tests="9" failures="0" errors="0" skipped="0" time="0.025570676">
+        <testcase classname="src/lib/auth/sessionLifecycle.test.ts" name="session lifecycle &gt; notifies listeners when the current session expires" time="0.003720915">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionLifecycle.test.ts" name="session lifecycle &gt; does not expire a replacement session" time="0.001748373">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionLifecycle.test.ts" name="session lifecycle &gt; notifies listeners only once for an expired session" time="0.000541441">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionLifecycle.test.ts" name="session lifecycle &gt; notifies listeners when token refresh fails" time="0.001906088">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionLifecycle.test.ts" name="session lifecycle &gt; expires the session after a second unauthorized response" time="0.001972853">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionLifecycle.test.ts" name="session lifecycle &gt; rejects successful responses from logged-out sessions" time="0.000726295">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionLifecycle.test.ts" name="session lifecycle &gt; rejects successful responses from replaced sessions" time="0.000671113">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionLifecycle.test.ts" name="session lifecycle &gt; rejects successful retried responses after logout" time="0.000693264">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionLifecycle.test.ts" name="session lifecycle &gt; normalizes session expiry as an authentication error" time="0.000726837">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/auth/sessionRefresh.test.ts" timestamp="2026-12-13T04:41:49.585Z" hostname="codespaces-e60284" tests="11" failures="0" errors="0" skipped="0" time="0.022304342">
+        <testcase classname="src/lib/auth/sessionRefresh.test.ts" name="refreshSession &gt; rejects refresh when no session exists" time="0.003851319">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionRefresh.test.ts" name="refreshSession &gt; sends the stored refresh token" time="0.00223948">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionRefresh.test.ts" name="refreshSession &gt; returns and persists the refreshed access token" time="0.000977675">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionRefresh.test.ts" name="refreshSession &gt; shares one refresh request across concurrent callers" time="0.000629044">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionRefresh.test.ts" name="refreshSession &gt; allows subsequent refresh operations" time="0.000704055">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionRefresh.test.ts" name="refreshSession &gt; clears the session after refresh failure" time="0.000858823">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionRefresh.test.ts" name="refreshSession &gt; clears the session after an invalid refresh response" time="0.000528216">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionRefresh.test.ts" name="refreshSession &gt; does not restore a session after logout" time="0.000465949">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionRefresh.test.ts" name="refreshSession &gt; does not overwrite a replacement session" time="0.000833906">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionRefresh.test.ts" name="refreshSession &gt; does not clear a replacement session on refresh failure" time="0.000709384">
+        </testcase>
+        <testcase classname="src/lib/auth/sessionRefresh.test.ts" name="refreshSession &gt; rejects all concurrent callers when refresh fails" time="0.000494814">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/auth/tokenStorage.test.ts" timestamp="2026-12-13T04:41:49.589Z" hostname="codespaces-e60284" tests="36" failures="0" errors="0" skipped="0" time="0.025837888">
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; returns null when no session exists" time="0.002912286">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; stores authentication tokens" time="0.001410833">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; retrieves stored authentication tokens" time="0.000411138">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; retrieves the access token independently" time="0.000531763">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; retrieves the refresh token independently" time="0.000370391">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; returns null access token without a session" time="0.000194703">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; returns null refresh token without a session" time="0.000228687">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; replaces tokens when a new session is stored" time="0.000309999">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; updates only the access token during refresh" time="0.000506115">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; does not create a session during access token refresh" time="0.000319426">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; clears authentication tokens during logout" time="0.000404996">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; allows repeated session clearing" time="0.000184524">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; preserves unrelated session storage values" time="0.000258573">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; does not persist tokens in local storage" time="0.000174626">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: {invalid-json" time="0.000261539">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: " time="0.000256348">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: null" time="0.000268832">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: 42" time="0.000244626">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: &quot;invalid&quot;" time="0.000146003">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: []" time="0.000212768">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: {}" time="0.000299299">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: {&quot;access&quot;:&quot;token&quot;}" time="0.000174666">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: {&quot;refresh&quot;:&quot;token&quot;}" time="0.000201867">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: {&quot;access&quot;:123,&quot;refresh&quot;:&quot;token&quot;}" time="0.00018188">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: {&quot;access&quot;:&quot;token&quot;,&quot;refresh&quot;:false}" time="0.000129442">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: {&quot;access&quot;:&quot;&quot;,&quot;refresh&quot;:&quot;token&quot;}" time="0.000165639">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: {&quot;access&quot;:&quot;token&quot;,&quot;refresh&quot;:&quot;&quot;}" time="0.000134291">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: {&quot;access&quot;:&quot;   &quot;,&quot;refresh&quot;:&quot;token&quot;}" time="0.000240629">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; removes invalid stored session: {&quot;access&quot;:&quot;token&quot;,&quot;refresh&quot;:&quot;   &quot;}" time="0.000133259">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; discards unexpected stored fields" time="0.000258102">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; stores only authentication token fields" time="0.000281666">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; rejects invalid token pairs: {&quot;access&quot;:&quot;&quot;,&quot;refresh&quot;:&quot;token&quot;}" time="0.001100053">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; rejects invalid token pairs: {&quot;access&quot;:&quot;token&quot;,&quot;refresh&quot;:&quot;&quot;}" time="0.000191848">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; rejects invalid token pairs: {&quot;access&quot;:&quot; &quot;,&quot;refresh&quot;:&quot;token&quot;}" time="0.000172462">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; rejects invalid token pairs: {&quot;access&quot;:&quot;token&quot;,&quot;refresh&quot;:&quot; &quot;}" time="0.000170839">
+        </testcase>
+        <testcase classname="src/lib/auth/tokenStorage.test.ts" name="tokenStorage &gt; preserves an existing session after invalid refresh" time="0.000331078">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/types/api.test.ts" timestamp="2026-12-13T04:41:49.599Z" hostname="codespaces-e60284" tests="15" failures="0" errors="0" skipped="0" time="0.017140894">
+        <testcase classname="src/types/api.test.ts" name="Authentication API contracts &gt; defines login request and response types" time="0.002235222">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="Authentication API contracts &gt; defines refresh request and response types" time="0.000315479">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="Authentication API contracts &gt; separates registration requests from responses" time="0.000184935">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="Authentication API contracts &gt; defines authenticated user profile fields" time="0.000317252">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="Event API contracts &gt; supports only backend event categories" time="0.000181058">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="Event API contracts &gt; defines event response fields" time="0.000261248">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="Event API contracts &gt; excludes server-generated fields from creation requests" time="0.000157363">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="Event API contracts &gt; excludes seat inventory from update requests" time="0.00017149">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="Event API contracts &gt; defines optional event search parameters" time="0.000256849">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="Event API contracts &gt; requires numeric ticket and seat quantities" time="0.000231823">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="Booking API contracts &gt; supports only backend booking statuses" time="0.000209801">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="Booking API contracts &gt; defines booking response fields" time="0.000150742">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="Booking API contracts &gt; defines embedded event details" time="0.000141574">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="Booking API contracts &gt; extends booking history with event details" time="0.000156362">
+        </testcase>
+        <testcase classname="src/types/api.test.ts" name="API error contracts &gt; accepts untrusted backend error fields" time="0.00013879">
+        </testcase>
+    </testsuite>
+</testsuites>

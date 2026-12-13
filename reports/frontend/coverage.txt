@@ -1,0 +1,75 @@
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   97.02 |    94.65 |   96.98 |   96.98 |                   
+ src               |     100 |      100 |     100 |     100 |                   
+  App.tsx          |     100 |      100 |     100 |     100 |                   
+ src/app           |     100 |      100 |     100 |     100 |                   
+  AppProviders.tsx |     100 |      100 |     100 |     100 |                   
+  AppRoutes.tsx    |     100 |      100 |     100 |     100 |                   
+  ...icatedApp.tsx |     100 |      100 |     100 |     100 |                   
+  queryClient.ts   |     100 |      100 |     100 |     100 |                   
+ ...ponents/layout |     100 |      100 |     100 |     100 |                   
+  AdminLayout.tsx  |     100 |      100 |     100 |     100 |                   
+  Brand.tsx        |     100 |      100 |     100 |     100 |                   
+  ...merHeader.tsx |     100 |      100 |     100 |     100 |                   
+  ...merLayout.tsx |     100 |      100 |     100 |     100 |                   
+  Footer.tsx       |     100 |      100 |     100 |     100 |                   
+  ...Container.tsx |     100 |      100 |     100 |     100 |                   
+ src/components/ui |   97.87 |     97.1 |     100 |   97.87 |                   
+  Button.tsx       |     100 |      100 |     100 |     100 |                   
+  Dialog.tsx       |   94.44 |    86.66 |     100 |   94.44 | 30                
+  EmptyState.tsx   |     100 |      100 |     100 |     100 |                   
+  ErrorState.tsx   |     100 |      100 |     100 |     100 |                   
+  FormField.tsx    |     100 |      100 |     100 |     100 |                   
+  Input.tsx        |     100 |      100 |     100 |     100 |                   
+  LoadingState.tsx |     100 |      100 |     100 |     100 |                   
+  Select.tsx       |     100 |      100 |     100 |     100 |                   
+  useFormField.ts  |     100 |      100 |     100 |     100 |                   
+ ...features/admin |   93.06 |    92.61 |      90 |   92.89 |                   
+  ...boardPage.tsx |   83.33 |       70 |   66.66 |   81.81 | 24,81             
+  ...ventsPage.tsx |   76.19 |    91.66 |   71.42 |   76.19 | 74-75,112,278-287 
+  ...ionDialog.tsx |    92.1 |     92.5 |     100 |    92.1 | 56,72,79          
+  ...ormDialog.tsx |   97.95 |    92.85 |     100 |   97.82 | 84                
+  ...EventUtils.ts |   97.22 |    97.77 |     100 |   97.22 | 127               
+  ...dminEvents.ts |     100 |      100 |     100 |     100 |                   
+ src/features/auth |   98.01 |    92.59 |     100 |   97.95 |                   
+  AuthContext.ts   |     100 |      100 |     100 |     100 |                   
+  AuthProvider.tsx |   98.07 |    85.71 |     100 |   98.07 | 112               
+  LoginPage.tsx    |   97.61 |    93.75 |     100 |    97.5 | 37                
+  RegisterPage.tsx |   98.07 |    95.45 |     100 |      98 | 91                
+ ...tures/bookings |   94.65 |    90.26 |   97.36 |   94.61 |                   
+  BookingCard.tsx  |     100 |      100 |     100 |     100 |                   
+  ...ingDialog.tsx |   93.93 |    94.11 |     100 |   93.93 | 75,88             
+  ...ingDialog.tsx |   86.36 |    76.47 |     100 |   86.36 | 42,46-47          
+  ...kingsPage.tsx |   96.42 |    86.36 |   92.85 |   96.29 | 36                
+  bookingKeys.ts   |     100 |      100 |     100 |     100 |                   
+  bookingUtils.ts  |     100 |      100 |     100 |     100 |                   
+  useBookEvent.ts  |     100 |      100 |     100 |     100 |                   
+  useBookings.ts   |    90.9 |    71.42 |     100 |    90.9 | 49                
+ ...eatures/events |   99.15 |    97.24 |   97.95 |   99.13 |                   
+  EventCard.tsx    |     100 |     87.5 |     100 |     100 | 141               
+  EventFilters.tsx |     100 |      100 |     100 |     100 |                   
+  EventGrid.tsx    |     100 |      100 |     100 |     100 |                   
+  EventsPage.tsx   |   95.65 |    93.33 |      90 |   95.45 | 42                
+  eventFilters.ts  |     100 |      100 |     100 |     100 |                   
+  eventKeys.ts     |     100 |      100 |     100 |     100 |                   
+  eventUtils.ts    |     100 |      100 |     100 |     100 |                   
+  useEvents.ts     |     100 |      100 |     100 |     100 |                   
+ src/lib/api       |   98.96 |    95.58 |     100 |   98.96 |                   
+  auth.ts          |     100 |      100 |     100 |     100 |                   
+  bookings.ts      |     100 |      100 |     100 |     100 |                   
+  client.ts        |     100 |      100 |     100 |     100 |                   
+  errors.ts        |   98.27 |    95.45 |     100 |   98.27 | 147               
+  events.ts        |     100 |      100 |     100 |     100 |                   
+ src/lib/auth      |   98.78 |    95.83 |     100 |   98.78 |                   
+  ...tedRequest.ts |     100 |      100 |     100 |     100 |                   
+  sessionEvents.ts |     100 |      100 |     100 |     100 |                   
+  ...ionRefresh.ts |   96.15 |    83.33 |     100 |   96.15 | 55                
+  tokenStorage.ts  |     100 |      100 |     100 |     100 |                   
+ src/pages         |     100 |      100 |     100 |     100 |                   
+  RoutePages.tsx   |     100 |      100 |     100 |     100 |                   
+ src/types         |       0 |        0 |       0 |       0 |                   
+  api.ts           |       0 |        0 |       0 |       0 |                   
+-------------------|---------|----------|---------|---------|-------------------

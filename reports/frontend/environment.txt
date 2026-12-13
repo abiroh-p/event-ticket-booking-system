@@ -1,0 +1,64 @@
+Evently frontend release verification
+===================================
+
+Verification date (UTC):
+Sun Dec 13 04:38:57 UTC 2026
+
+Source revision:
+74b5d005c076de65e7af80c20fd1fe5465cf6131
+
+Working tree:
+?? ../reports/frontend/
+
+Operating system:
+Linux codespaces-e60284 6.8.0-1070-azure #78~22.04.1-Ubuntu SMP Thu Sep 24 18:46:45 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+Node.js:
+v24.24.0
+
+npm:
+11.21.3
+
+Available CPUs:
+2
+
+Memory:
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       2.8Gi       147Mi        94Mi       5.2Gi       4.9Gi
+Swap:             0B          0B          0B
+
+Dependency versions:
+frontend@0.0.0 /workspaces/event-ticket-booking-system/frontend
+├── @eslint/js@10.0.1
+├── @tailwindcss/vite@4.3.5
+├── @tanstack/react-query@5.108.7
+├── @testing-library/dom@10.4.2
+├── @testing-library/jest-dom@8.0.0
+├── @testing-library/react@16.3.3
+├── @testing-library/user-event@14.6.15
+├── @types/node@26.6.12
+├── @types/react-dom@19.3.0
+├── @types/react@19.3.3
+├── @vitejs/plugin-react@6.3.1
+├── @vitest/coverage-v8@5.1.2
+├── axios@1.22.0
+├── eslint-plugin-react-hooks@7.1.1
+├── eslint-plugin-react-refresh@0.5.8
+├── eslint@10.17.0
+├── globals@17.15.0
+├── jsdom@31.2.0
+├── lucide-react@1.91.0
+├── msw@3.0.10
+├── react-dom@19.3.1
+├── react-router-dom@7.18.7
+├── react@19.3.1
+├── tailwindcss@4.3.5
+├── typescript-eslint@8.75.0
+├── typescript@6.0.3
+├── vite@8.4.2
+└── vitest@5.1.2
+
+
+Dependency manifest hashes:
+d747f4c2c96650bbd183c0d2e7b2f86edbce627a62fb081a1a6f9dc604897925  package.json
+891be772eb86ccbb9bbf3887d84ab2c4044438b0344c62cd9af610a0e23b7ce2  package-lock.json

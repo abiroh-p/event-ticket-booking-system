@@ -1,0 +1,160 @@
+
+> frontend@0.0.0 test:coverage
+> vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=../reports/frontend/junit.xml
+
+
+ RUN  v5.1.2 /workspaces/event-ticket-booking-system/frontend
+      Coverage enabled with v8
+
+ ✓ src/features/auth/RegisterPage.test.tsx (28 tests) 5924ms
+   ✓ RegisterPage (28)
+     ✓ rejects malformed email addresses 308ms
+     ✓ rejects mismatched passwords 314ms
+     ✓ submits valid registration data 409ms
+     ✓ trims email and name values 382ms
+     ✓ does not send password confirmation to the API 324ms
+     ✓ does not automatically authenticate registered users 343ms
+     ✓ displays a loading state and prevents duplicate submission 381ms
+ ✓ src/features/auth/LoginPage.test.tsx (22 tests) 2865ms
+ ✓ src/features/events/EventsPage.test.tsx (25 tests) 2545ms
+   ✓ EventsPage search integration (10)
+     ✓ does not execute a new search until edited filters are applied 309ms
+ ✓ src/features/admin/AdminEventsPage.test.tsx (21 tests) 1979ms
+   ✓ administrator portal (21)
+     ✓ creates an event and refreshes the catalogue 393ms
+ ✓ src/app/AuthenticatedApp.test.tsx (19 tests) 1436ms
+   ✓ AuthenticatedApp login integration (1)
+     ✓ authenticates and redirects after successful login 306ms
+   ✓ AuthenticatedApp registration integration (1)
+     ✓ registers a customer and redirects to login 326ms
+ ✓ src/features/bookings/MyBookingsPage.test.tsx (19 tests) 1162ms
+ ✓ src/features/events/EventFilters.test.tsx (12 tests) 945ms
+ ✓ src/features/events/useEvents.test.tsx (22 tests) 844ms
+ ✓ src/features/bookings/BookingDialog.test.tsx (22 tests) 794ms
+ ✓ src/components/layout/AdminLayout.test.tsx (27 tests) 905ms
+ ✓ src/components/layout/CustomerHeader.mobile.test.tsx (14 tests) 635ms
+ ✓ src/features/auth/AuthProvider.test.tsx (21 tests) 465ms
+ ✓ src/app/AppRoutes.test.tsx (21 tests) 551ms
+ ✓ src/features/events/EventCard.test.tsx (21 tests) 468ms
+ ✓ src/components/layout/CustomerLayout.test.tsx (18 tests) 403ms
+ ✓ src/components/layout/CustomerHeader.test.tsx (21 tests) 407ms
+ ✓ src/components/ui/Select.test.tsx (18 tests) 453ms
+ ✓ src/components/ui/Input.test.tsx (17 tests) 341ms
+ ✓ src/lib/api/integration.test.ts (12 tests) 206ms
+ ✓ src/features/bookings/BookingCard.test.tsx (5 tests) 333ms
+ ✓ src/components/ui/Button.test.tsx (14 tests) 302ms
+ ✓ src/components/ui/ErrorState.test.tsx (16 tests) 277ms
+ ✓ src/components/layout/Footer.test.tsx (8 tests) 237ms
+ ✓ src/components/ui/EmptyState.test.tsx (13 tests) 227ms
+ ✓ src/components/layout/Brand.test.tsx (10 tests) 250ms
+ ✓ src/components/layout/PageContainer.test.tsx (10 tests) 146ms
+ ✓ src/components/ui/Dialog.test.tsx (8 tests) 211ms
+ ✓ src/App.test.tsx (4 tests) 203ms
+ ✓ src/app/AppProviders.test.tsx (4 tests) 143ms
+ ✓ src/components/ui/LoadingState.test.tsx (8 tests) 157ms
+ ✓ src/features/events/eventUtils.test.ts (37 tests) 48ms
+ ✓ src/features/bookings/useBookEvent.test.tsx (6 tests) 66ms
+ ✓ src/features/admin/useAdminEvents.test.tsx (1 test) 43ms
+ ✓ src/features/bookings/bookingUtils.test.ts (33 tests) 65ms
+ ✓ src/lib/api/client.test.ts (19 tests) 22ms
+ ✓ src/lib/auth/authenticatedRequest.test.ts (18 tests) 28ms
+ ✓ src/lib/auth/tokenStorage.test.ts (36 tests) 26ms
+ ✓ src/features/admin/adminEventUtils.test.ts (27 tests) 21ms
+ ✓ src/app/queryClient.test.ts (13 tests) 22ms
+ ✓ src/lib/api/events.test.ts (23 tests) 24ms
+ ✓ src/lib/api/errors.test.ts (27 tests) 25ms
+ ✓ src/lib/api/bookings.test.ts (18 tests) 22ms
+ ✓ src/lib/auth/sessionLifecycle.test.ts (9 tests) 26ms
+ ✓ src/lib/api/auth.test.ts (14 tests) 22ms
+ ✓ src/lib/auth/sessionRefresh.test.ts (11 tests) 22ms
+ ✓ src/features/events/eventFilters.test.ts (21 tests) 19ms
+ ✓ src/lib/auth/sessionEvents.test.ts (6 tests) 17ms
+ ✓ src/features/events/eventKeys.test.ts (11 tests) 16ms
+ ✓ src/types/api.test.ts (15 tests) 17ms
+ ✓ src/features/bookings/cancellationUtils.test.ts (4 tests) 13ms
+
+ Test Files  50 passed (50)
+      Tests  829 passed (829)
+   Start at  04:40:18
+   Duration  90.97s (environment 41%, tests 33%, setup 12%, import 11%, worker 2%, transform 1%)
+
+Environment  jsdom was created 50 times · 33.30s total, 41% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JUNIT report written to /workspaces/event-ticket-booking-system/reports/frontend/junit.xml
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   97.02 |    94.65 |   96.98 |   96.98 |                   
+ src               |     100 |      100 |     100 |     100 |                   
+  App.tsx          |     100 |      100 |     100 |     100 |                   
+ src/app           |     100 |      100 |     100 |     100 |                   
+  AppProviders.tsx |     100 |      100 |     100 |     100 |                   
+  AppRoutes.tsx    |     100 |      100 |     100 |     100 |                   
+  ...icatedApp.tsx |     100 |      100 |     100 |     100 |                   
+  queryClient.ts   |     100 |      100 |     100 |     100 |                   
+ ...ponents/layout |     100 |      100 |     100 |     100 |                   
+  AdminLayout.tsx  |     100 |      100 |     100 |     100 |                   
+  Brand.tsx        |     100 |      100 |     100 |     100 |                   
+  ...merHeader.tsx |     100 |      100 |     100 |     100 |                   
+  ...merLayout.tsx |     100 |      100 |     100 |     100 |                   
+  Footer.tsx       |     100 |      100 |     100 |     100 |                   
+  ...Container.tsx |     100 |      100 |     100 |     100 |                   
+ src/components/ui |   97.87 |     97.1 |     100 |   97.87 |                   
+  Button.tsx       |     100 |      100 |     100 |     100 |                   
+  Dialog.tsx       |   94.44 |    86.66 |     100 |   94.44 | 30                
+  EmptyState.tsx   |     100 |      100 |     100 |     100 |                   
+  ErrorState.tsx   |     100 |      100 |     100 |     100 |                   
+  FormField.tsx    |     100 |      100 |     100 |     100 |                   
+  Input.tsx        |     100 |      100 |     100 |     100 |                   
+  LoadingState.tsx |     100 |      100 |     100 |     100 |                   
+  Select.tsx       |     100 |      100 |     100 |     100 |                   
+  useFormField.ts  |     100 |      100 |     100 |     100 |                   
+ ...features/admin |   93.06 |    92.61 |      90 |   92.89 |                   
+  ...boardPage.tsx |   83.33 |       70 |   66.66 |   81.81 | 24,81             
+  ...ventsPage.tsx |   76.19 |    91.66 |   71.42 |   76.19 | 74-75,112,278-287 
+  ...ionDialog.tsx |    92.1 |     92.5 |     100 |    92.1 | 56,72,79          
+  ...ormDialog.tsx |   97.95 |    92.85 |     100 |   97.82 | 84                
+  ...EventUtils.ts |   97.22 |    97.77 |     100 |   97.22 | 127               
+  ...dminEvents.ts |     100 |      100 |     100 |     100 |                   
+ src/features/auth |   98.01 |    92.59 |     100 |   97.95 |                   
+  AuthContext.ts   |     100 |      100 |     100 |     100 |                   
+  AuthProvider.tsx |   98.07 |    85.71 |     100 |   98.07 | 112               
+  LoginPage.tsx    |   97.61 |    93.75 |     100 |    97.5 | 37                
+  RegisterPage.tsx |   98.07 |    95.45 |     100 |      98 | 91                
+ ...tures/bookings |   94.65 |    90.26 |   97.36 |   94.61 |                   
+  BookingCard.tsx  |     100 |      100 |     100 |     100 |                   
+  ...ingDialog.tsx |   93.93 |    94.11 |     100 |   93.93 | 75,88             
+  ...ingDialog.tsx |   86.36 |    76.47 |     100 |   86.36 | 42,46-47          
+  ...kingsPage.tsx |   96.42 |    86.36 |   92.85 |   96.29 | 36                
+  bookingKeys.ts   |     100 |      100 |     100 |     100 |                   
+  bookingUtils.ts  |     100 |      100 |     100 |     100 |                   
+  useBookEvent.ts  |     100 |      100 |     100 |     100 |                   
+  useBookings.ts   |    90.9 |    71.42 |     100 |    90.9 | 49                
+ ...eatures/events |   99.15 |    97.24 |   97.95 |   99.13 |                   
+  EventCard.tsx    |     100 |     87.5 |     100 |     100 | 141               
+  EventFilters.tsx |     100 |      100 |     100 |     100 |                   
+  EventGrid.tsx    |     100 |      100 |     100 |     100 |                   
+  EventsPage.tsx   |   95.65 |    93.33 |      90 |   95.45 | 42                
+  eventFilters.ts  |     100 |      100 |     100 |     100 |                   
+  eventKeys.ts     |     100 |      100 |     100 |     100 |                   
+  eventUtils.ts    |     100 |      100 |     100 |     100 |                   
+  useEvents.ts     |     100 |      100 |     100 |     100 |                   
+ src/lib/api       |   98.96 |    95.58 |     100 |   98.96 |                   
+  auth.ts          |     100 |      100 |     100 |     100 |                   
+  bookings.ts      |     100 |      100 |     100 |     100 |                   
+  client.ts        |     100 |      100 |     100 |     100 |                   
+  errors.ts        |   98.27 |    95.45 |     100 |   98.27 | 147               
+  events.ts        |     100 |      100 |     100 |     100 |                   
+ src/lib/auth      |   98.78 |    95.83 |     100 |   98.78 |                   
+  ...tedRequest.ts |     100 |      100 |     100 |     100 |                   
+  sessionEvents.ts |     100 |      100 |     100 |     100 |                   
+  ...ionRefresh.ts |   96.15 |    83.33 |     100 |   96.15 | 55                
+  tokenStorage.ts  |     100 |      100 |     100 |     100 |                   
+ src/pages         |     100 |      100 |     100 |     100 |                   
+  RoutePages.tsx   |     100 |      100 |     100 |     100 |                   
+ src/types         |       0 |        0 |       0 |       0 |                   
+  api.ts           |       0 |        0 |       0 |       0 |                   
+-------------------|---------|----------|---------|---------|-------------------

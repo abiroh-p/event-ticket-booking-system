@@ -1,0 +1,15 @@
+TypeScript verification
+
+> frontend@0.0.0 typecheck
+> tsc -b
+
+
+ESLint verification
+
+> frontend@0.0.0 lint
+> eslint .
+
+
+Git whitespace verification
+
+All quality checks passed.
