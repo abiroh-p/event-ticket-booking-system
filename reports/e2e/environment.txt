@@ -1,0 +1,74 @@
+Evently End-to-End Release Verification
+=======================================
+
+Sun Dec 13 05:36:24 UTC 2026
+
+Source revision:
+74b5d005c076de65e7af80c20fd1fe5465cf6131
+
+Working tree:
+ M ../.gitignore
+A  ../docs/frontend-release.md
+A  e2e/admin.spec.ts
+A  e2e/api-security.spec.ts
+A  e2e/auth.spec.ts
+A  e2e/bookings.spec.ts
+A  e2e/events.spec.ts
+A  e2e/helpers.ts
+A  e2e/smoke.spec.ts
+ M package-lock.json
+ M package.json
+A  playwright.config.ts
+ M src/features/events/EventCard.tsx
+M  src/features/events/EventsPage.test.tsx
+ M src/index.css
+A  ../reports/frontend/SHA256SUMS
+A  ../reports/frontend/build.txt
+A  ../reports/frontend/bundle-sizes.txt
+A  ../reports/frontend/coverage.json
+A  ../reports/frontend/coverage.txt
+A  ../reports/frontend/environment.txt
+A  ../reports/frontend/junit.xml
+A  ../reports/frontend/quality-checks.txt
+A  ../reports/frontend/security-audit.json
+A  ../reports/frontend/security-audit.txt
+A  ../reports/frontend/vitest.txt
+A  ../scripts/seed-e2e.py
+A  ../scripts/start-e2e-backend.sh
+?? ../compose.e2e.yaml
+?? e2e/accessibility.spec.ts
+?? e2e/responsive.spec.ts
+?? ../reports/e2e/
+
+Operating system:
+Linux codespaces-e60284 6.8.0-1070-azure #78~22.04.1-Ubuntu SMP Thu Sep 24 18:46:45 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+CPU count:
+2
+
+Memory:
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       3.2Gi       790Mi       160Mi       4.3Gi       4.6Gi
+Swap:             0B          0B          0B
+
+Node.js:
+v24.24.0
+
+npm:
+11.21.3
+
+Playwright:
+Version 1.66.0
+
+Testing dependencies:
+frontend@0.0.0 /workspaces/event-ticket-booking-system/frontend
+├── @axe-core/playwright@4.14.1
+└── @playwright/test@1.66.0
+
+
+Configuration hashes:
+87d05c72b680d9e3279d7df6ff647413bf781893f7c05d4c227242ab586e6754  playwright.config.ts
+14bc4104c2e4cc5f344bece7b2b5ec2b2b27da8b56668b6e2d0b471b52fd2ca4  package-lock.json
+44b115016acbc047bc75ffa7a1bc18989587288b00d999cb94c97be05c467099  ../compose.e2e.yaml
+e86422f394e8889e4498f0b4838c726702d08d98493b661875459f29267a5caa  ../scripts/start-e2e-backend.sh
+23b08d85f15eaeac78a165a0d29746137f69daff8fe0b6fe1b2a73db8c115a5b  ../scripts/seed-e2e.py

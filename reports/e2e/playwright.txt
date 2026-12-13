@@ -1,0 +1,298 @@
+
+> frontend@0.0.0 test:e2e
+> playwright test
+
+[WebServer]  Container evently-e2e-postgres-e2e-1 Running 
+[WebServer]  Container evently-e2e-postgres-e2e-1 Waiting 
+[WebServer]  Container evently-e2e-postgres-e2e-1 Healthy 
+[WebServer] 8 objects imported automatically (use -v 2 for details).
+[WebServer] 
+[WebServer] PASS: Connected to isolated E2E database.
+[WebServer] Operations to perform:
+[WebServer]   Apply all migrations: accounts, admin, auth, bookings, contenttypes, events, sessions
+[WebServer] Running migrations:
+[WebServer]   No migrations to apply.
+[WebServer] 8 objects imported automatically (use -v 2 for details).
+[WebServer] 
+[WebServer] E2E fixtures initialized.
+[WebServer] Users: 3
+[WebServer] Events: 5
+[WebServer] [13/Dec/2026 05:36:37] "GET /api/schema/ HTTP/1.1" 200 29058
+[WebServer] (node:132619) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 47 tests using 1 worker
+
+(node:132647) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › e2e/accessibility.spec.ts:45:5 › Accessibility verification › checks accessibility of / (2.1s)
+  ✓   2 [chromium] › e2e/accessibility.spec.ts:45:5 › Accessibility verification › checks accessibility of /login (1.6s)
+  ✓   3 [chromium] › e2e/accessibility.spec.ts:45:5 › Accessibility verification › checks accessibility of /register (1.4s)
+[WebServer] [13/Dec/2026 05:36:47] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:36:47] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:36:47] "GET /api/events HTTP/1.1" 200 1116
+  ✓   4 [chromium] › e2e/accessibility.spec.ts:56:3 › Accessibility verification › checks event catalogue accessibility (3.6s)
+[WebServer] [13/Dec/2026 05:36:50] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:36:50] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:36:50] "GET /api/events HTTP/1.1" 200 1116
+  ✓   5 [chromium] › e2e/accessibility.spec.ts:66:3 › Accessibility verification › checks booking dialog accessibility (3.2s)
+[WebServer] [13/Dec/2026 05:36:53] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:36:53] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:36:53] "GET /api/events HTTP/1.1" 200 1116
+[WebServer] [13/Dec/2026 05:36:54] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:36:54] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:36:54] "GET /api/bookings/me HTTP/1.1" 200 2
+  ✓   6 [chromium] › e2e/accessibility.spec.ts:78:3 › Accessibility verification › checks booking history accessibility (3.3s)
+[WebServer] [13/Dec/2026 05:36:57] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:36:57] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:36:57] "GET /api/events HTTP/1.1" 200 1116
+[WebServer] [13/Dec/2026 05:36:58] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:36:58] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:36:58] "GET /api/events HTTP/1.1" 200 1116
+  ✓   7 [chromium] › e2e/accessibility.spec.ts:107:3 › Accessibility verification › checks administrator dashboard accessibility (3.6s)
+[WebServer] [13/Dec/2026 05:37:00] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:00] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:00] "GET /api/events HTTP/1.1" 200 1116
+[WebServer] [13/Dec/2026 05:37:01] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:01] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:01] "GET /api/events HTTP/1.1" 200 1116
+  ✓   8 [chromium] › e2e/accessibility.spec.ts:121:3 › Accessibility verification › checks administrator event management accessibility (3.7s)
+[WebServer] [13/Dec/2026 05:37:04] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:04] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:04] "GET /api/events HTTP/1.1" 200 1116
+[WebServer] [13/Dec/2026 05:37:05] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:05] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:05] "GET /api/events HTTP/1.1" 200 1116
+  ✓   9 [chromium] › e2e/accessibility.spec.ts:133:3 › Accessibility verification › checks create event dialog accessibility (3.6s)
+[WebServer] [13/Dec/2026 05:37:08] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:08] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:08] "GET /api/events HTTP/1.1" 200 1116
+  ✓  10 [chromium] › e2e/accessibility.spec.ts:148:3 › Accessibility verification › restores keyboard focus after closing a booking dialog (2.4s)
+[WebServer] [13/Dec/2026 05:37:10] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:10] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:10] "GET /api/events HTTP/1.1" 200 1116
+  ✓  11 [chromium] › e2e/accessibility.spec.ts:173:3 › Accessibility verification › contains keyboard focus inside the booking dialog (2.8s)
+[WebServer] [13/Dec/2026 05:37:13] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:13] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:13] "GET /api/events HTTP/1.1" 200 1116
+[WebServer] [13/Dec/2026 05:37:14] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:14] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:14] "GET /api/events HTTP/1.1" 200 1116
+[WebServer] [13/Dec/2026 05:37:15] "POST /api/events HTTP/1.1" 201 286
+[WebServer] [13/Dec/2026 05:37:15] "GET /api/events HTTP/1.1" 200 1403
+[WebServer] [13/Dec/2026 05:37:15] "PUT /api/events/6 HTTP/1.1" 200 290
+[WebServer] [13/Dec/2026 05:37:15] "GET /api/events HTTP/1.1" 200 1407
+[WebServer] [13/Dec/2026 05:37:16] "POST /api/events/6/add-seats HTTP/1.1" 200 290
+[WebServer] [13/Dec/2026 05:37:16] "GET /api/events HTTP/1.1" 200 1407
+[WebServer] [13/Dec/2026 05:37:18] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:18] "GET /api/auth/me HTTP/1.1" 200 98
+[WebServer] [13/Dec/2026 05:37:18] "GET /api/events HTTP/1.1" 200 1407
+[WebServer] [13/Dec/2026 05:37:19] "DELETE /api/events/6 HTTP/1.1" 204 0
+[WebServer] [13/Dec/2026 05:37:19] "GET /api/events HTTP/1.1" 200 1116
+[WebServer] [13/Dec/2026 05:37:19] "GET /api/auth/me HTTP/1.1" 200 98
+[WebServer] [13/Dec/2026 05:37:19] "GET /api/auth/me HTTP/1.1" 200 98
+[WebServer] [13/Dec/2026 05:37:20] "GET /api/events HTTP/1.1" 200 1116
+  ✓  12 [chromium] › e2e/admin.spec.ts:15:3 › Administrator workflows › creates, edits, adds seats and deletes an event (8.9s)
+[WebServer] [13/Dec/2026 05:37:21] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:22] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:22] "GET /api/events HTTP/1.1" 200 1116
+[WebServer] [13/Dec/2026 05:37:22] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:22] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:23] "GET /api/events HTTP/1.1" 200 1116
+[WebServer] Bad Request: /api/events
+[WebServer] [13/Dec/2026 05:37:23] "POST /api/events HTTP/1.1" 400 64
+[WebServer] [13/Dec/2026 05:37:23] "GET /api/events HTTP/1.1" 200 1116
+  ✓  13 [chromium] › e2e/admin.spec.ts:182:3 › Administrator workflows › rejects duplicate event codes (3.7s)
+[WebServer] [13/Dec/2026 05:37:25] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:25] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:25] "GET /api/events HTTP/1.1" 200 1116
+[WebServer] [13/Dec/2026 05:37:26] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:26] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:26] "GET /api/events HTTP/1.1" 200 1116
+[WebServer] [13/Dec/2026 05:37:27] "POST /api/events HTTP/1.1" 201 285
+[WebServer] [13/Dec/2026 05:37:27] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:37:29] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:29] "GET /api/auth/me HTTP/1.1" 200 98
+[WebServer] [13/Dec/2026 05:37:29] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:37:30] "POST /api/events/7/book HTTP/1.1" 201 167
+[WebServer] [13/Dec/2026 05:37:30] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:37:30] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] Conflict: /api/events/7
+[WebServer] [13/Dec/2026 05:37:31] "DELETE /api/events/7 HTTP/1.1" 409 59
+[WebServer] [13/Dec/2026 05:37:31] "GET /api/events HTTP/1.1" 200 1402
+  ✓  14 [chromium] › e2e/admin.spec.ts:226:3 › Administrator workflows › prevents deleting an event with booking history (7.6s)
+[WebServer] Unauthorized: /api/events
+[WebServer] [13/Dec/2026 05:37:31] "GET /api/events HTTP/1.1" 401 58
+  ✓  15 [chromium] › e2e/api-security.spec.ts:10:3 › Backend authorization through browser session › rejects unauthenticated event requests (36ms)
+[WebServer] [13/Dec/2026 05:37:33] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:33] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:33] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] Forbidden: /api/events
+[WebServer] [13/Dec/2026 05:37:34] "POST /api/events HTTP/1.1" 403 63
+  ✓  16 [chromium] › e2e/api-security.spec.ts:18:3 › Backend authorization through browser session › rejects event creation by an ordinary customer (2.2s)
+[WebServer] [13/Dec/2026 05:37:35] "POST /api/auth/register HTTP/1.1" 201 116
+[WebServer] [13/Dec/2026 05:37:37] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:37] "GET /api/auth/me HTTP/1.1" 200 133
+[WebServer] [13/Dec/2026 05:37:37] "GET /api/events HTTP/1.1" 200 1402
+  ✓  17 [chromium] › e2e/auth.spec.ts:12:3 › Authentication and authorization › registers a customer and signs in (3.5s)
+[WebServer] Unauthorized: /api/auth/login
+[WebServer] [13/Dec/2026 05:37:39] "POST /api/auth/login HTTP/1.1" 401 63
+  ✓  18 [chromium] › e2e/auth.spec.ts:39:3 › Authentication and authorization › rejects incorrect credentials (2.1s)
+[WebServer] [13/Dec/2026 05:37:41] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:41] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:41] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:37:42] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:42] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:42] "GET /api/events HTTP/1.1" 200 1402
+  ✓  19 [chromium] › e2e/auth.spec.ts:69:3 › Authentication and authorization › restores authentication after browser reload (2.9s)
+[WebServer] [13/Dec/2026 05:37:43] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:44] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:44] "GET /api/events HTTP/1.1" 200 1402
+  ✓  20 [chromium] › e2e/auth.spec.ts:83:3 › Authentication and authorization › signs out and clears stored authentication (2.6s)
+[WebServer] [13/Dec/2026 05:37:46] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:46] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:46] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:37:47] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:47] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:48] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:48] "GET /api/auth/me HTTP/1.1" 200 97
+  ✓  21 [chromium] › e2e/auth.spec.ts:99:3 › Authentication and authorization › denies customer access to administrator routes (3.1s)
+[WebServer] [13/Dec/2026 05:37:50] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:50] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:50] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:37:50] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:50] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:37:51] "GET /api/events HTTP/1.1" 200 1402
+  ✓  22 [chromium] › e2e/auth.spec.ts:120:3 › Authentication and authorization › allows an administrator to access the dashboard (2.8s)
+[WebServer] [13/Dec/2026 05:37:52] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:52] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:52] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] Unauthorized: /api/auth/me
+[WebServer] [13/Dec/2026 05:37:53] "GET /api/auth/me HTTP/1.1" 401 172
+[WebServer] Unauthorized: /api/auth/me
+[WebServer] [13/Dec/2026 05:37:53] "GET /api/auth/me HTTP/1.1" 401 172
+[WebServer] [13/Dec/2026 05:37:53] "POST /api/auth/refresh HTTP/1.1" 200 244
+[WebServer] [13/Dec/2026 05:37:53] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:53] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:53] "GET /api/events HTTP/1.1" 200 1402
+  ✓  23 [chromium] › e2e/auth.spec.ts:138:3 › Authentication and authorization › refreshes an invalid access token using a valid refresh token (3.0s)
+[WebServer] [13/Dec/2026 05:37:55] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:55] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:55] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:37:56] "POST /api/events/1/book HTTP/1.1" 201 167
+[WebServer] [13/Dec/2026 05:37:56] "GET /api/events HTTP/1.1" 200 1401
+[WebServer] [13/Dec/2026 05:37:57] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:57] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:37:57] "GET /api/bookings/me HTTP/1.1" 200 342
+[WebServer] [13/Dec/2026 05:37:59] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:37:59] "GET /api/auth/me HTTP/1.1" 200 98
+[WebServer] [13/Dec/2026 05:37:59] "GET /api/events HTTP/1.1" 200 1401
+[WebServer] [13/Dec/2026 05:38:00] "GET /api/auth/me HTTP/1.1" 200 98
+[WebServer] [13/Dec/2026 05:38:00] "GET /api/auth/me HTTP/1.1" 200 98
+[WebServer] [13/Dec/2026 05:38:00] "GET /api/bookings/me HTTP/1.1" 200 340
+[WebServer] [13/Dec/2026 05:38:00] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:00] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:01] "GET /api/bookings/me HTTP/1.1" 200 342
+[WebServer] [13/Dec/2026 05:38:01] "POST /api/bookings/2/cancel HTTP/1.1" 200 192
+[WebServer] [13/Dec/2026 05:38:01] "GET /api/bookings/me HTTP/1.1" 200 367
+[WebServer] [13/Dec/2026 05:38:02] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:02] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:02] "GET /api/events HTTP/1.1" 200 1402
+  ✓  24 [chromium] › e2e/bookings.spec.ts:11:3 › Customer bookings › books tickets, verifies history, and restores inventory on cancellation (8.4s)
+[WebServer] [13/Dec/2026 05:38:04] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:04] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:04] "GET /api/events HTTP/1.1" 200 1402
+  ✓  25 [chromium] › e2e/bookings.spec.ts:178:3 › Customer bookings › rejects invalid ticket quantities before submission (3.2s)
+[WebServer] [13/Dec/2026 05:38:07] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:07] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:07] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:38:07] "POST /api/events/4/book HTTP/1.1" 201 163
+[WebServer] [13/Dec/2026 05:38:08] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:38:08] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:08] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:08] "GET /api/bookings/me HTTP/1.1" 200 691
+[WebServer] [13/Dec/2026 05:38:09] "POST /api/bookings/3/cancel HTTP/1.1" 200 188
+[WebServer] [13/Dec/2026 05:38:09] "GET /api/bookings/me HTTP/1.1" 200 716
+  ✓  26 [chromium] › e2e/bookings.spec.ts:217:3 › Customer bookings › books and cancels a free event (3.9s)
+[WebServer] [13/Dec/2026 05:38:11] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:11] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:11] "GET /api/events HTTP/1.1" 200 1402
+  ✓  27 [chromium] › e2e/events.spec.ts:18:3 › Event discovery › displays upcoming events and excludes past events (2.2s)
+[WebServer] [13/Dec/2026 05:38:13] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:13] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:13] "GET /api/events HTTP/1.1" 200 1402
+  ✓  28 [chromium] › e2e/events.spec.ts:33:3 › Event discovery › prevents booking sold-out events (2.0s)
+[WebServer] [13/Dec/2026 05:38:15] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:15] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:15] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:38:15] "GET /api/events/search?name=Technology HTTP/1.1" 200 290
+  ✓  29 [chromium] › e2e/events.spec.ts:46:3 › Event discovery › searches events by name and resets filters (2.5s)
+[WebServer] [13/Dec/2026 05:38:17] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:17] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:17] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:38:18] "GET /api/events/search?category=concert HTTP/1.1" 200 276
+  ✓  30 [chromium] › e2e/events.spec.ts:71:3 › Event discovery › filters events by category (2.2s)
+[WebServer] [13/Dec/2026 05:38:20] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:20] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:20] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:38:20] "GET /api/events/search?name=Nonexistent-E2E-Event HTTP/1.1" 200 2
+  ✓  31 [chromium] › e2e/events.spec.ts:88:3 › Event discovery › displays empty search results (2.4s)
+[WebServer] [13/Dec/2026 05:38:22] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:22] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:22] "GET /api/events HTTP/1.1" 200 1402
+  ✓  32 [chromium] › e2e/responsive.spec.ts:30:5 › Responsive layouts › customer catalogue fits mobile (1.9s)
+[WebServer] [13/Dec/2026 05:38:24] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:24] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:38:24] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:38:25] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:38:25] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:38:25] "GET /api/events HTTP/1.1" 200 1402
+  ✓  33 [chromium] › e2e/responsive.spec.ts:47:5 › Responsive layouts › administrator table fits mobile (2.3s)
+[WebServer] [13/Dec/2026 05:38:26] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:26] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:26] "GET /api/events HTTP/1.1" 200 1402
+  ✓  34 [chromium] › e2e/responsive.spec.ts:30:5 › Responsive layouts › customer catalogue fits tablet (1.9s)
+[WebServer] [13/Dec/2026 05:38:28] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:28] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:38:28] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:38:29] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:38:29] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:38:29] "GET /api/events HTTP/1.1" 200 1402
+  ✓  35 [chromium] › e2e/responsive.spec.ts:47:5 › Responsive layouts › administrator table fits tablet (2.6s)
+[WebServer] [13/Dec/2026 05:38:31] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:31] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:31] "GET /api/events HTTP/1.1" 200 1402
+  ✓  36 [chromium] › e2e/responsive.spec.ts:30:5 › Responsive layouts › customer catalogue fits desktop (2.3s)
+[WebServer] [13/Dec/2026 05:38:33] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:33] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:38:33] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:38:34] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:38:34] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:38:34] "GET /api/events HTTP/1.1" 200 1402
+  ✓  37 [chromium] › e2e/responsive.spec.ts:47:5 › Responsive layouts › administrator table fits desktop (2.6s)
+[WebServer] [13/Dec/2026 05:38:36] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:36] "GET /api/auth/me HTTP/1.1" 200 97
+[WebServer] [13/Dec/2026 05:38:36] "GET /api/events HTTP/1.1" 200 1402
+  ✓  38 [chromium] › e2e/responsive.spec.ts:67:3 › Responsive layouts › booking dialog remains inside the mobile viewport (2.4s)
+[WebServer] [13/Dec/2026 05:38:38] "POST /api/auth/login HTTP/1.1" 200 489
+[WebServer] [13/Dec/2026 05:38:38] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:38:38] "GET /api/events HTTP/1.1" 200 1402
+[WebServer] [13/Dec/2026 05:38:38] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:38:38] "GET /api/auth/me HTTP/1.1" 200 93
+[WebServer] [13/Dec/2026 05:38:39] "GET /api/events HTTP/1.1" 200 1402
+  ✓  39 [chromium] › e2e/responsive.spec.ts:113:3 › Responsive layouts › administrator creation form remains usable on mobile (2.3s)
+  ✓  40 [chromium] › e2e/smoke.spec.ts:4:3 › Application smoke tests › renders the Evently home page (944ms)
+  ✓  41 [chromium] › e2e/smoke.spec.ts:26:3 › Application smoke tests › renders the login page (987ms)
+  ✓  42 [chromium] › e2e/smoke.spec.ts:45:3 › Application smoke tests › renders the registration page (966ms)
+  ✓  43 [chromium] › e2e/smoke.spec.ts:61:5 › Application smoke tests › protects /events from guests (915ms)
+  ✓  44 [chromium] › e2e/smoke.spec.ts:61:5 › Application smoke tests › protects /bookings from guests (923ms)
+  ✓  45 [chromium] › e2e/smoke.spec.ts:61:5 › Application smoke tests › protects /admin from guests (958ms)
+  ✓  46 [chromium] › e2e/smoke.spec.ts:61:5 › Application smoke tests › protects /admin/events from guests (1.0s)
+  ✓  47 [chromium] › e2e/smoke.spec.ts:75:3 › Application smoke tests › renders the home page on a mobile viewport (746ms)
+
+  47 passed (2.2m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

@@ -1,0 +1,10 @@
+{
+  "total": 47,
+  "passed": 47,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "browser": "chromium",
+  "workers": 1,
+  "retries": 0
+}

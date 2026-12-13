@@ -1,0 +1,112 @@
+<testsuites id="" name="" tests="47" failures="0" skipped="0" errors="0" time="133.68481899999998">
+<testsuite name="accessibility.spec.ts" timestamp="2026-12-13T05:36:39.076Z" hostname="chromium" tests="11" failures="0" skipped="0" time="31.41" errors="0">
+<testcase name="Accessibility verification › checks accessibility of /" classname="accessibility.spec.ts" time="2.079">
+</testcase>
+<testcase name="Accessibility verification › checks accessibility of /login" classname="accessibility.spec.ts" time="1.649">
+</testcase>
+<testcase name="Accessibility verification › checks accessibility of /register" classname="accessibility.spec.ts" time="1.439">
+</testcase>
+<testcase name="Accessibility verification › checks event catalogue accessibility" classname="accessibility.spec.ts" time="3.633">
+</testcase>
+<testcase name="Accessibility verification › checks booking dialog accessibility" classname="accessibility.spec.ts" time="3.205">
+</testcase>
+<testcase name="Accessibility verification › checks booking history accessibility" classname="accessibility.spec.ts" time="3.319">
+</testcase>
+<testcase name="Accessibility verification › checks administrator dashboard accessibility" classname="accessibility.spec.ts" time="3.578">
+</testcase>
+<testcase name="Accessibility verification › checks administrator event management accessibility" classname="accessibility.spec.ts" time="3.714">
+</testcase>
+<testcase name="Accessibility verification › checks create event dialog accessibility" classname="accessibility.spec.ts" time="3.621">
+</testcase>
+<testcase name="Accessibility verification › restores keyboard focus after closing a booking dialog" classname="accessibility.spec.ts" time="2.417">
+</testcase>
+<testcase name="Accessibility verification › contains keyboard focus inside the booking dialog" classname="accessibility.spec.ts" time="2.756">
+</testcase>
+</testsuite>
+<testsuite name="admin.spec.ts" timestamp="2026-12-13T05:36:39.076Z" hostname="chromium" tests="3" failures="0" skipped="0" time="20.151" errors="0">
+<testcase name="Administrator workflows › creates, edits, adds seats and deletes an event" classname="admin.spec.ts" time="8.888">
+</testcase>
+<testcase name="Administrator workflows › rejects duplicate event codes" classname="admin.spec.ts" time="3.651">
+</testcase>
+<testcase name="Administrator workflows › prevents deleting an event with booking history" classname="admin.spec.ts" time="7.612">
+</testcase>
+</testsuite>
+<testsuite name="api-security.spec.ts" timestamp="2026-12-13T05:36:39.076Z" hostname="chromium" tests="2" failures="0" skipped="0" time="2.258" errors="0">
+<testcase name="Backend authorization through browser session › rejects unauthenticated event requests" classname="api-security.spec.ts" time="0.036">
+</testcase>
+<testcase name="Backend authorization through browser session › rejects event creation by an ordinary customer" classname="api-security.spec.ts" time="2.222">
+</testcase>
+</testsuite>
+<testsuite name="auth.spec.ts" timestamp="2026-12-13T05:36:39.076Z" hostname="chromium" tests="7" failures="0" skipped="0" time="19.961" errors="0">
+<testcase name="Authentication and authorization › registers a customer and signs in" classname="auth.spec.ts" time="3.483">
+</testcase>
+<testcase name="Authentication and authorization › rejects incorrect credentials" classname="auth.spec.ts" time="2.095">
+</testcase>
+<testcase name="Authentication and authorization › restores authentication after browser reload" classname="auth.spec.ts" time="2.944">
+</testcase>
+<testcase name="Authentication and authorization › signs out and clears stored authentication" classname="auth.spec.ts" time="2.558">
+</testcase>
+<testcase name="Authentication and authorization › denies customer access to administrator routes" classname="auth.spec.ts" time="3.126">
+</testcase>
+<testcase name="Authentication and authorization › allows an administrator to access the dashboard" classname="auth.spec.ts" time="2.803">
+</testcase>
+<testcase name="Authentication and authorization › refreshes an invalid access token using a valid refresh token" classname="auth.spec.ts" time="2.952">
+</testcase>
+</testsuite>
+<testsuite name="bookings.spec.ts" timestamp="2026-12-13T05:36:39.076Z" hostname="chromium" tests="3" failures="0" skipped="0" time="15.42" errors="0">
+<testcase name="Customer bookings › books tickets, verifies history, and restores inventory on cancellation" classname="bookings.spec.ts" time="8.384">
+</testcase>
+<testcase name="Customer bookings › rejects invalid ticket quantities before submission" classname="bookings.spec.ts" time="3.162">
+</testcase>
+<testcase name="Customer bookings › books and cancels a free event" classname="bookings.spec.ts" time="3.874">
+</testcase>
+</testsuite>
+<testsuite name="events.spec.ts" timestamp="2026-12-13T05:36:39.076Z" hostname="chromium" tests="5" failures="0" skipped="0" time="11.408" errors="0">
+<testcase name="Event discovery › displays upcoming events and excludes past events" classname="events.spec.ts" time="2.236">
+</testcase>
+<testcase name="Event discovery › prevents booking sold-out events" classname="events.spec.ts" time="2.016">
+</testcase>
+<testcase name="Event discovery › searches events by name and resets filters" classname="events.spec.ts" time="2.528">
+</testcase>
+<testcase name="Event discovery › filters events by category" classname="events.spec.ts" time="2.198">
+</testcase>
+<testcase name="Event discovery › displays empty search results" classname="events.spec.ts" time="2.43">
+</testcase>
+</testsuite>
+<testsuite name="responsive.spec.ts" timestamp="2026-12-13T05:36:39.076Z" hostname="chromium" tests="8" failures="0" skipped="0" time="18.295" errors="0">
+<testcase name="Responsive layouts › customer catalogue fits mobile" classname="responsive.spec.ts" time="1.885">
+</testcase>
+<testcase name="Responsive layouts › administrator table fits mobile" classname="responsive.spec.ts" time="2.315">
+</testcase>
+<testcase name="Responsive layouts › customer catalogue fits tablet" classname="responsive.spec.ts" time="1.92">
+</testcase>
+<testcase name="Responsive layouts › administrator table fits tablet" classname="responsive.spec.ts" time="2.57">
+</testcase>
+<testcase name="Responsive layouts › customer catalogue fits desktop" classname="responsive.spec.ts" time="2.3">
+</testcase>
+<testcase name="Responsive layouts › administrator table fits desktop" classname="responsive.spec.ts" time="2.621">
+</testcase>
+<testcase name="Responsive layouts › booking dialog remains inside the mobile viewport" classname="responsive.spec.ts" time="2.398">
+</testcase>
+<testcase name="Responsive layouts › administrator creation form remains usable on mobile" classname="responsive.spec.ts" time="2.286">
+</testcase>
+</testsuite>
+<testsuite name="smoke.spec.ts" timestamp="2026-12-13T05:36:39.076Z" hostname="chromium" tests="8" failures="0" skipped="0" time="7.444" errors="0">
+<testcase name="Application smoke tests › renders the Evently home page" classname="smoke.spec.ts" time="0.944">
+</testcase>
+<testcase name="Application smoke tests › renders the login page" classname="smoke.spec.ts" time="0.987">
+</testcase>
+<testcase name="Application smoke tests › renders the registration page" classname="smoke.spec.ts" time="0.966">
+</testcase>
+<testcase name="Application smoke tests › protects /events from guests" classname="smoke.spec.ts" time="0.915">
+</testcase>
+<testcase name="Application smoke tests › protects /bookings from guests" classname="smoke.spec.ts" time="0.923">
+</testcase>
+<testcase name="Application smoke tests › protects /admin from guests" classname="smoke.spec.ts" time="0.958">
+</testcase>
+<testcase name="Application smoke tests › protects /admin/events from guests" classname="smoke.spec.ts" time="1.005">
+</testcase>
+<testcase name="Application smoke tests › renders the home page on a mobile viewport" classname="smoke.spec.ts" time="0.746">
+</testcase>
+</testsuite>
+</testsuites>
