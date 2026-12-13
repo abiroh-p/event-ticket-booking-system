@@ -1,9 +1,150 @@
+import type { ReactNode } from 'react'
+import {
+  Navigate,
+  Route,
+  Routes,
+} from 'react-router-dom'
+
+import { AdminLayout } from '../components/layout/AdminLayout'
+import { CustomerLayout } from '../components/layout/CustomerLayout'
+
+import {
+  AccessDeniedPage,
+  HomePage,
+  NotFoundPage,
+  PlaceholderPage,
+} from '../pages/RoutePages'
+
 export interface AppRoutesProps {
   isAuthenticated?: boolean
   isAdmin?: boolean
   onLogout?: () => void
 }
 
-export function AppRoutes(_props: AppRoutesProps) {
-  return <main>Evently</main>
+export function AppRoutes({
+  isAuthenticated = false,
+  isAdmin = false,
+  onLogout,
+}: AppRoutesProps) {
+  function customerPage(
+    children: ReactNode,
+    containerSize: 'standard' | 'narrow' = 'standard',
+  ) {
+    return (
+      <CustomerLayout
+        isAuthenticated={isAuthenticated}
+        isAdmin={isAdmin}
+        onLogout={onLogout}
+        containerSize={containerSize}
+      >
+        {children}
+      </CustomerLayout>
+    )
+  }
+
+  function authenticatedPage(children: ReactNode) {
+    if (!isAuthenticated) {
+      return <Navigate to="/login" replace />
+    }
+
+    return customerPage(children)
+  }
+
+  function guestPage(children: ReactNode) {
+    if (isAuthenticated) {
+      return <Navigate to="/events" replace />
+    }
+
+    return customerPage(children, 'narrow')
+  }
+
+  function administratorPage(children: ReactNode) {
+    if (!isAuthenticated) {
+      return <Navigate to="/login" replace />
+    }
+
+    if (!isAdmin) {
+      return customerPage(<AccessDeniedPage />)
+    }
+
+    return (
+      <AdminLayout onLogout={onLogout}>
+        {children}
+      </AdminLayout>
+    )
+  }
+
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={customerPage(<HomePage />)}
+      />
+
+      <Route
+        path="/login"
+        element={guestPage(
+          <PlaceholderPage
+            title="Sign in"
+            description="Sign in to your Evently account."
+          />,
+        )}
+      />
+
+      <Route
+        path="/register"
+        element={guestPage(
+          <PlaceholderPage
+            title="Create an account"
+            description="Join Evently to discover and book events."
+          />,
+        )}
+      />
+
+      <Route
+        path="/events"
+        element={authenticatedPage(
+          <PlaceholderPage
+            title="Upcoming events"
+            description="Discover your next great experience."
+          />,
+        )}
+      />
+
+      <Route
+        path="/bookings"
+        element={authenticatedPage(
+          <PlaceholderPage
+            title="My bookings"
+            description="View and manage your event tickets."
+          />,
+        )}
+      />
+
+      <Route
+        path="/admin"
+        element={administratorPage(
+          <PlaceholderPage
+            title="Administration overview"
+            description="Manage Evently events and ticket inventory."
+          />,
+        )}
+      />
+
+      <Route
+        path="/admin/events"
+        element={administratorPage(
+          <PlaceholderPage
+            title="Manage events"
+            description="Create, update and manage events."
+          />,
+        )}
+      />
+
+      <Route
+        path="*"
+        element={customerPage(<NotFoundPage />)}
+      />
+    </Routes>
+  )
 }
