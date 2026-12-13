@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { LockKeyhole } from 'lucide-react'
 
 import { Button } from '../../components/ui/Button'
@@ -15,6 +15,10 @@ interface LoginErrors {
 
 export function LoginPage() {
   const { login } = useAuth()
+
+  const location = useLocation()
+  const registrationSuccess =
+    location.state?.registrationSuccess === true
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -101,6 +105,15 @@ export function LoginPage() {
           onSubmit={handleSubmit}
           className="flex flex-col gap-5"
         >
+          {registrationSuccess && (
+            <div
+              role="status"
+              className="rounded-lg border border-green-200 bg-success-soft p-3 text-sm text-success"
+            >
+              Account created successfully. You can now sign in.
+            </div>
+          )}
+
           {generalError && (
             <div
               role="alert"

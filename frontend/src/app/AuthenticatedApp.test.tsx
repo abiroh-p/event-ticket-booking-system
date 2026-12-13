@@ -353,3 +353,64 @@ describe('AuthenticatedApp login integration', () => {
     ).toBeInTheDocument()
   })
 })
+
+describe('AuthenticatedApp registration integration', () => {
+  beforeEach(() => {
+    sessionStorage.clear()
+    vi.resetAllMocks()
+  })
+
+  it('registers a customer and redirects to login', async () => {
+    const user = userEvent.setup()
+
+    vi.mocked(authApi.register).mockResolvedValue({
+      id: profile.id,
+      email: profile.email,
+      first_name: '',
+      last_name: '',
+    })
+
+    renderApplication('/register')
+
+    await screen.findByRole('heading', {
+      name: 'Create an account',
+    })
+
+    await user.type(
+      screen.getByLabelText(/^Email address\s*\*?$/i),
+      profile.email,
+    )
+
+    await user.type(
+      screen.getByLabelText(/^Password\s*\*?$/i),
+      'ExamplePassword123!',
+    )
+
+    await user.type(
+      screen.getByLabelText(/^Confirm password\s*\*?$/i),
+      'ExamplePassword123!',
+    )
+
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Create account',
+      }),
+    )
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Sign in',
+      }),
+    ).toBeInTheDocument()
+
+    expect(
+      screen.getByText(
+        'Account created successfully. You can now sign in.',
+      ),
+    ).toBeInTheDocument()
+
+    expect(authApi.register).toHaveBeenCalledTimes(1)
+    expect(authApi.login).not.toHaveBeenCalled()
+    expect(tokenStorage.getTokens()).toBeNull()
+  })
+})
